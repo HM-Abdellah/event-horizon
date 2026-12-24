@@ -40,9 +40,9 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 - [x] Add unit tests for reference values, scaling, threshold behavior, invalid inputs, and mass-independent classification.
 - [x] Build the responsive Photon Sphere Experiment UI with mass and dimensionless impact-parameter controls; no synthetic photon paths are presented.
 - [x] Add component and responsive browser coverage for the new experiment.
-- [x] Verify dependency audit, TypeScript, ESLint, unit/component tests, production build, Playwright, artifact upload, and GitHub Pages deployment in [Actions run #83](https://github.com/HM-Abdellah/event-horizon/actions/runs/51661534877).
-- [ ] Add interactive graphs that expose computed data and remain usable on mobile and with assistive technology.
-- [ ] Add a clearly scoped weak-field gravitational-lensing experiment.
+- [x] Verify dependency audit, TypeScript, ESLint, unit/component tests, production build, Playwright, artifact upload, and GitHub Pages deployment for the combined Phase 2 experience in [Actions run #100](https://github.com/HM-Abdellah/event-horizon/actions/runs/51663213412).
+- [x] Add a computed SVG graph to the weak-field lensing experiment, with live selected-input marker, logarithmic axes, and an accessible reference table.
+- [x] Add a separately scoped weak-field gravitational-lensing Scientific Core model and responsive experiment UI, with explicit approximation limits.
 - [ ] Complete the broader Phase 2 acceptance review, including manual accessibility verification of new experiment controls and outputs.
 
 ## Phase 3 — Relativistic Simulation
