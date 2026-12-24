@@ -1,50 +1,93 @@
-# Initial Application Architecture
+# Application Architecture
 
-**Status:** Accepted direction; implementation details remain subject to repository-level verification.
+**Architecture:** Static-first, feature-oriented Hybrid Architecture  
+**Status:** Implemented foundation; further capabilities are added only when required by a feature.
 
 ## Product delivery constraint
 
-The public application must be accessible worldwide through a normal browser URL, without requiring visitors to clone the repository, install software, create an account, configure secrets, or run a local server.
+The public application must be accessible from a normal browser URL without requiring visitors to clone the repository, install software, create an account, configure secrets, or run a server.
 
-The initial deployment target is GitHub Pages. Therefore, the public application is a static, client-side web application.
+The deployment target is GitHub Pages. The application is therefore a static, client-side web application.
 
-## Architecture
+Live URL: https://hm-abdellah.github.io/event-horizon/
 
-- **Application:** React + TypeScript, built with Vite.
-- **Product organization:** Hybrid architecture: feature-oriented modules supported by shared UI and technical infrastructure.
-- **Scientific computation:** TypeScript modules running in the browser.
-- **Visualization:** Plotly for 2D plots; Three.js / React Three Fiber for selected 3D scenes.
-- **Verification:** Python may be used offline to independently check scientific calculations.
-- **Hosting:** GitHub Pages, deployed through GitHub Actions.
-- **Persistence:** No server-side database in the initial release. Browser-local persistence may be introduced only where useful.
+## Technology and responsibility boundaries
 
-## Dependency boundaries
+| Area | Current choice | Responsibility |
+|---|---|---|
+| UI | React | Composition and interaction |
+| Language | TypeScript | Application and scientific code |
+| Build | Vite | Development server and static production build |
+| Scientific Core | Framework-independent TypeScript | Physical calculations and input-domain validation |
+| Styling | CSS, shared custom properties | Visual system and responsive compositions |
+| Unit/component tests | Vitest + Testing Library | Scientific and UI behavior |
+| Browser tests | Playwright | Responsive layouts and real browser interaction |
+| Static analysis | ESLint | Code-quality checks |
+| Hosting | GitHub Pages | Public static website |
+| CI/CD | GitHub Actions | Audit, test, build, and deployment |
 
-1. Application composition owns routing, providers, and global layouts.
-2. Feature modules own feature-specific UI, interaction, and presentation logic.
-3. Shared modules contain genuinely reusable UI primitives and utilities.
-4. Infrastructure contains technical adapters such as API clients or rendering helpers when they are actually needed.
-5. Scientific calculations must not live inside React components or visualization code.
-6. Shared and infrastructure modules must not depend on feature implementations.
-7. Avoid circular dependencies and premature abstractions.
+Python is reserved for offline independent scientific verification. A runtime Python server is not part of the initial product architecture.
+
+## Hybrid frontend organization
+
+The code is organized around product features, with shared foundations:
+
+- `src/app/`: application composition and page-level shell.
+- `src/features/`: feature-owned controls, presentation, and interactions.
+- `src/scientific-core/`: physical constants, unit conventions, validation, and model calculations.
+- `src/styles/`: design tokens and global styles.
+- `docs/`: architecture, design, roadmap, and scientific specifications.
+
+Shared and infrastructure modules must not depend on feature implementations. Scientific calculations must not live inside React components or presentation code. Avoid circular dependencies and abstractions without a demonstrated need.
+
+## Current runtime flow
+
+```text
+Visitor input
+    ↓
+React feature UI
+    ↓
+Input-domain validation
+    ↓
+Framework-independent Scientific Core
+    ↓
+Typed model outputs in SI units
+    ↓
+Formatted result presentation and explanatory diagram
+```
+
+The current Schwarzschild feature calculates synchronously in the browser because the model is computationally small. Web Workers, a server, and state-management frameworks are not justified by the current requirements.
+
+## Scientific visualization boundary
+
+The current radial illustration is an SVG schematic of the ratio between the photon-sphere and Schwarzschild radii. It is not ray tracing, a spacetime embedding, or a computed accretion-disk image.
+
+Future visualization libraries such as Plotly or Three.js are optional implementation choices, not requirements to install before a feature needs them. Visualization components consume computed data; they do not reimplement physics.
 
 ## Static-hosting constraints
 
-- No mandatory runtime backend.
-- No secrets or private API keys in browser code.
-- No essential feature may depend on a paid external service.
-- Configure Vite's base path for the repository deployment URL.
-- Use routing compatible with static hosting; a hash-based router is the initial safe option unless deployment configuration proves another strategy reliable.
-- Verify direct navigation, refresh behavior, asset paths, and the deployed build.
+- No mandatory runtime backend or database.
+- No private API keys or secrets in browser code.
+- No essential feature may depend on a paid service.
+- Vite uses the repository base path `/event-horizon/` for production.
+- Current navigation uses page anchors; no client-side router is needed yet.
+- If multiple routes are introduced later, routing and refresh behavior must be verified against GitHub Pages before adoption.
+- Direct page load, refresh, asset paths, and the published build are part of deployment verification.
 
-## Responsive requirement
+## Responsive and accessibility requirements
 
-Desktop, tablet, and mobile are first-class targets. Layouts must adapt to available space and input method rather than merely shrinking the desktop interface.
+Desktop, tablet, and mobile are first-class targets. The interface adapts layout and navigation to available space rather than merely shrinking a desktop canvas.
 
-Every feature must be checked for overflow, readable typography, touch interaction, chart usability, canvas resizing, and reduced-motion preferences.
+The browser test suite checks representative viewport widths from 320px to 1440px for:
+- Visible primary navigation and page content.
+- Unexpected horizontal overflow.
+- The core mass-control interaction and resulting scientific output.
+- Invalid input feedback.
 
-Reducing rendering quality on constrained devices must not silently change the underlying scientific calculation.
+Every later feature must add appropriate layout, touch interaction, focus visibility, chart/canvas resizing, reduced-motion, and accessibility checks.
 
-## Complexity policy
+Reducing rendering quality on constrained devices must not silently change scientific calculations.
 
-Do not add a backend, database, state-management framework, worker system, or abstraction layer without a demonstrated requirement. Prefer the smallest architecture that preserves scientific correctness, testability, accessibility, and maintainability.
+## Dependency and complexity policy
+
+Keep dependencies purposeful and audited. Use the smallest architecture that preserves scientific correctness, accessibility, testability, and maintainability. Add a runtime service, data store, worker, visualization framework, or abstraction only when a specific feature demonstrates the need.
