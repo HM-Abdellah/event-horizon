@@ -407,7 +407,8 @@ export default function WeakFieldLensingExperiment() {
           className="lensing-graph"
           viewBox="0 0 720 270"
           role="img"
-          aria-labelledby="lensing-graph-title lensing-graph-description"
+          aria-labelledby="lensing-graph-title"
+          aria-describedby="lensing-graph-description"
         >
           <title id="lensing-graph-title">
             Weak-field deflection estimate versus impact parameter
