@@ -1,6 +1,6 @@
 # Phase 2 — Interactive Physics Laboratory
 
-**Status:** The first Photon Sphere Experiment is implemented, automatically tested, and deployed. The remaining Phase 2 work is interactive graphs, weak-field lensing, and broader acceptance verification.  
+**Status:** Photon Sphere and Weak-Field Gravitational Lensing experiments are implemented, automatically tested, and deployed. The lensing experiment includes a computed SVG graph and accessible reference table. Remaining work is broader Phase 2 acceptance verification.  
 **Product objective:** move from reading about black-hole physics to running transparent, scientifically bounded experiments in the browser.
 
 ## 1. Product direction
@@ -65,9 +65,9 @@ GitHub Actions [run #83](https://github.com/HM-Abdellah/event-horizon/actions/ru
 - GitHub Pages artifact upload: passed.
 - GitHub Pages deployment: passed.
 
-## 3. Subsequent experiment — Weak-field gravitational lensing
+## 3. Implemented experiment — Weak-field gravitational lensing
 
-After the photon-sphere experiment is verified, add a separate weak-field lensing experiment.
+The separate weak-field lensing experiment is implemented in `src/features/experiments/weak-field-lensing/` and its scientific calculation is isolated in `src/scientific-core/black-holes/schwarzschildWeakFieldLensing.ts`. Its scientific contract is documented in [Schwarzschild Weak-Field Lensing](scientific/schwarzschild-weak-field-lensing.md).
 
 For a light ray passing a point mass with impact parameter `b`, the leading weak-field deflection angle is:
 
@@ -79,7 +79,7 @@ Strong-field lensing, photon winding, and actual ray trajectories require the ge
 
 ## 4. Interactive graphs
 
-Graphs should be introduced when they help answer a physical question, not as decoration.
+The weak-field lensing experiment now includes a computed SVG graph that answers a specific physical question: how does the leading-order deflection estimate vary with dimensionless impact parameter? The graph is generated from Scientific Core results, not from a second copy of the equation.
 
 Initial useful relationships include:
 - How `r_ph` and `b_crit` scale with black-hole mass.
@@ -115,18 +115,19 @@ No charting dependency is selected in advance. Start with SVG/CSS or the smalles
 
 ### Milestone 2.2 — Graphs and weak-field lensing
 
-- [ ] Add computed-data graphs with accessible equivalents.
-- [ ] Specify and implement the weak-field lensing approximation as a separate model.
-- [ ] Test dimensional consistency, limiting behavior, and validity boundaries.
-- [ ] Explain why the approximation is not a strong-field ray-tracing solution.
+- [x] Add a computed SVG graph with logarithmic axes, a live selected-input marker, and an accessible reference table.
+- [x] Specify and implement the weak-field lensing approximation as a separate Scientific Core model.
+- [x] Test reference angles, equivalence of formula forms, mass scaling at fixed dimensionless impact parameter, inverse impact-parameter scaling, invalid inputs, and non-representable outputs.
+- [x] Explain the approximation's conservative educational guide and why it is not a strong-field ray-tracing solution.
+- [x] Add component and responsive browser coverage for the lensing experiment.
 
 ### Milestone 2.3 — Phase 2 acceptance
 
-- [ ] Scientific review of every equation, assumption, and displayed unit.
-- [ ] Independent reference checks and automated unit/component/browser tests for all new experiments.
-- [ ] Manual phone and desktop checks for each new experiment.
-- [ ] Keyboard and screen-reader checks for new controls, graph summaries, and computed results.
-- [ ] Verify the production build and GitHub Pages deployment after all Phase 2 features are complete.
+- [x] Source-level scientific review of the photon-sphere and weak-field lensing equations, assumptions, input domains, and displayed units; the weak-field guide is explicitly labelled as conservative and not a rigorous error bound.
+- [x] Add reference and invariant tests plus component and browser tests for both experiments.
+- [ ] Manual phone and desktop checks of both experiments, including graph readability and control behavior.
+- [ ] Keyboard-only and screen-reader checks for new controls, graph summaries, and computed results.
+- [x] Verify dependency audit, TypeScript, ESLint, 59 unit/component tests, production build, 13 Playwright tests, Pages artifact upload, and GitHub Pages deployment in [Actions run #100](https://github.com/HM-Abdellah/event-horizon/actions/runs/51663213412).
 
 ## 6. Architecture constraints
 
