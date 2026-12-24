@@ -61,7 +61,7 @@ export default function App() {
           <p className="eyebrow">
             <span className="status-dot" /> AN INTERACTIVE COMPUTATIONAL LABORATORY
           </p>
-          <h1>
+          <h1 aria-label="Beyond the event horizon">
             Beyond the
             <br />
             <span>event horizon.</span>
