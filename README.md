@@ -2,7 +2,7 @@
 
 **An Interactive Computational Laboratory for Black Hole Physics.**
 
-EVENT HORIZON is an open-source, browser-based scientific exploration platform focused on black-hole physics. It aims to make physical models explorable through interactive parameters, transparent equations, numerical calculations, and scientific visualizations.
+EVENT HORIZON is a public, browser-based scientific exploration platform focused on black-hole physics. It aims to make physical models explorable through interactive parameters, transparent equations, numerical calculations, and scientific visualizations.
 
 ## Project goals
 
