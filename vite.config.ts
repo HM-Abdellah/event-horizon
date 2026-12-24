@@ -9,5 +9,6 @@ export default defineConfig(({ mode }) => ({
     globals: true,
     environment: "jsdom",
     clearMocks: true,
+    include: ["src/**/*.test.{ts,tsx}"],
   },
 }));
