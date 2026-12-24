@@ -28,6 +28,11 @@ describe("BlackHoleExploration", () => {
     fireEvent.click(screen.getByRole("button", { name: "ISCO" }));
     expect(screen.getByRole("heading", { name: "Innermost stable circular orbit" })).toBeTruthy();
     expect(screen.getByText("3.0 rₛ")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "ACCRETION DISK" }));
+    expect(screen.getByRole("heading", { name: "Accretion disk" })).toBeTruthy();
+    expect(screen.getByText("3.8 rₛ")).toBeTruthy();
+    expect(screen.getByText(/not a hydrodynamic simulation/i)).toBeTruthy();
   });
 
   it("exposes working orbit, marker, zoom, and reset controls", () => {
