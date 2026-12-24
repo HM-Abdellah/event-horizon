@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { PointerEvent } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
 import "./BlackHoleExploration.css";
 
 type RegionId = "horizon" | "photon-sphere" | "isco" | "disk";
@@ -402,6 +402,30 @@ export default function BlackHoleExploration() {
     setZoom(1);
   };
 
+  const handleKeyDown = (event: KeyboardEvent<HTMLCanvasElement>) => {
+    const step = 0.12;
+    switch (event.key) {
+      case "ArrowLeft":
+        cameraRef.current.yaw -= step;
+        break;
+      case "ArrowRight":
+        cameraRef.current.yaw += step;
+        break;
+      case "ArrowUp":
+        cameraRef.current.pitch = Math.max(0.25, cameraRef.current.pitch - step);
+        break;
+      case "ArrowDown":
+        cameraRef.current.pitch = Math.min(1.38, cameraRef.current.pitch + step);
+        break;
+      case "Home":
+        resetCamera();
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+  };
+
   return (
     <section className="black-hole-exploration" id="overview" aria-labelledby="exploration-title">
       <div className="exploration-copy">
@@ -422,7 +446,10 @@ export default function BlackHoleExploration() {
           <canvas
             ref={canvasRef}
             className="black-hole-canvas"
-            aria-label="Interactive three-dimensional schematic of a Schwarzschild black hole with an accretion disk and orbital markers. Drag to orbit the camera."
+            aria-label="Interactive three-dimensional schematic of a Schwarzschild black hole with an accretion disk and orbital markers. Drag to orbit. Use arrow keys to rotate and Home to reset."
+            aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home"
+            tabIndex={0}
+            onKeyDown={handleKeyDown}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
@@ -439,7 +466,7 @@ export default function BlackHoleExploration() {
           <div className="scene-scale" aria-hidden="true"><span /> EVENT HORIZON</div>
         </div>
 
-        <div className="scene-controls" aria-label="Scene controls">
+        <div className="scene-controls" role="group" aria-label="Scene controls">
           <button
             type="button"
             className={autoRotate ? "scene-control is-active" : "scene-control"}
@@ -476,7 +503,7 @@ export default function BlackHoleExploration() {
         </div>
 
         <div className="region-explorer">
-          <div className="region-selector" aria-label="Explore a black hole region">
+          <div className="region-selector" role="group" aria-label="Explore a black hole region">
             {REGIONS.map((region) => (
               <button
                 key={region.id}
