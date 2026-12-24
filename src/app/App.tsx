@@ -1,3 +1,5 @@
+import SchwarzschildExplorer from "../features/experiments/schwarzschild/SchwarzschildExplorer";
+
 const navigation = [
   { label: "Overview", href: "#overview" },
   { label: "Explore", href: "#explore" },
@@ -116,7 +118,7 @@ export default function App() {
           </p>
         </div>
 
-        <div className="capability-grid" id="laboratory">
+        <div className="capability-grid">
           {capabilities.map((item) => (
             <article className="capability-card" key={item.index}>
               <div className="card-topline">
@@ -130,6 +132,8 @@ export default function App() {
           ))}
         </div>
       </section>
+
+      <SchwarzschildExplorer />
 
       <footer className="site-footer">
         <a className="footer-brand" href="#overview">EVENT HORIZON</a>
