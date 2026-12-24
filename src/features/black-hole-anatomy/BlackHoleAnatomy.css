@@ -45,11 +45,42 @@
 }
 .anatomy-svg {
   display: block;
-  width: 100%;
+  width: min(100%, 380px);
   height: auto;
   margin: 12px auto;
   overflow: visible;
 }
+.anatomy-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px 14px;
+  margin: 8px 0 16px;
+}
+.anatomy-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #aab6c6;
+  font-size: 10px;
+}
+.anatomy-legend strong {
+  margin-left: auto;
+  color: #dce5f0;
+  font: 9px var(--mono);
+  white-space: nowrap;
+}
+.anatomy-legend i {
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.anatomy-legend .legend-isco { color: #8291a5; border-style: dashed; }
+.anatomy-legend .legend-photon { color: var(--cyan); border-style: dashed; }
+.anatomy-legend .legend-horizon { color: var(--amber); background: rgb(242 166 90 / 18%); }
+.anatomy-legend .legend-singularity { color: #d5dce6; background: #020308; }
 .anatomy-isco-ring {
   fill: rgb(137 149 168 / 2%);
   stroke: #8291a5;
@@ -70,13 +101,6 @@
 .anatomy-singularity { stroke: rgb(232 237 245 / 55%); stroke-width: 1; }
 .anatomy-axis { stroke: rgb(137 149 168 / 16%); stroke-width: .8; stroke-dasharray: 2 6; }
 .anatomy-center-point { fill: #fff; }
-.anatomy-leader { fill: none; stroke-width: 1; }
-.anatomy-leader.is-isco { stroke: #8291a5; }
-.anatomy-leader.is-photon { stroke: var(--cyan); }
-.anatomy-leader.is-horizon { stroke: var(--amber); }
-.anatomy-leader.is-singularity { stroke: #d5dce6; }
-.anatomy-svg-label { fill: #e2e8f0; font: 11px var(--font-mono); }
-.anatomy-svg-note { fill: #8391a5; font: 9px var(--font-mono); }
 .anatomy-diagram figcaption {
   padding-top: 14px;
   border-top: 1px solid var(--line);
@@ -193,7 +217,9 @@
   .anatomy-heading { margin-bottom: 24px; }
   .anatomy-diagram { padding: 14px; }
   .anatomy-diagram-topline { font-size: 7px; }
-  .anatomy-svg { margin: 8px auto; }
+  .anatomy-svg { width: min(100%, 300px); margin: 8px auto; }
+  .anatomy-legend { grid-template-columns: 1fr; gap: 9px; }
+  .anatomy-legend span { font-size: 10px; }
   .anatomy-details { grid-template-columns: 1fr; }
   .anatomy-card { padding: 17px; }
   .anatomy-accretion-note { grid-template-columns: 28px minmax(0, 1fr); gap: 12px; }
