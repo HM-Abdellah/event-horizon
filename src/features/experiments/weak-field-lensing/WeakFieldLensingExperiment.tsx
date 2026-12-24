@@ -113,6 +113,32 @@ export default function WeakFieldLensingExperiment() {
     }
   }, [isValidMass, mass]);
 
+  const referenceRows = useMemo(() => {
+    if (!isValidMass) {
+      return [];
+    }
+
+    try {
+      const gravitationalParameter =
+        nominalSolarMassesToGravitationalParameter(mass);
+      const schwarzschild =
+        calculateSchwarzschildProperties(gravitationalParameter);
+
+      return [10, 100, 1_000].map((sampleQ) => {
+        const sample = calculateSchwarzschildWeakFieldDeflection(
+          gravitationalParameter,
+          sampleQ * schwarzschild.schwarzschildRadiusMeters,
+        );
+        return {
+          q: sampleQ,
+          angle: sample.deflectionAngleRadians,
+        };
+      });
+    } catch {
+      return [];
+    }
+  }, [isValidMass, mass]);
+
   const graphPath = graph
     .map((point) => graphX(point.q) + "," + graphY(point.angle))
     .join(" ");
@@ -459,15 +485,17 @@ export default function WeakFieldLensingExperiment() {
               </tr>
             </thead>
             <tbody>
-              {[
-                { q: 10, angle: 0.2, note: "Outside guide" },
-                { q: 100, angle: 0.02, note: "Guide threshold" },
-                { q: 1_000, angle: 0.002, note: "Conservative guide" },
-              ].map((point) => (
+              {referenceRows.map((point) => (
                 <tr key={point.q}>
                   <td>{point.q.toLocaleString("en")}</td>
                   <td>{formatAngle(point.angle)}</td>
-                  <td>{point.note}</td>
+                  <td>
+                    {point.q < CONSERVATIVE_Q
+                      ? "Outside guide"
+                      : point.q === CONSERVATIVE_Q
+                        ? "Guide threshold"
+                        : "Conservative guide"}
+                  </td>
                 </tr>
               ))}
             </tbody>
