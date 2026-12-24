@@ -1,17 +1,15 @@
 # Phase 2 — Interactive Physics Laboratory
 
-**Status:** The scientific contract for the first experiment is complete; feature implementation has not started.  
+**Status:** Photon Sphere Experiment implementation committed; automated verification pending.  
 **Product objective:** move from reading about black-hole physics to running transparent, scientifically bounded experiments in the browser.
 
 ## 1. Product direction
 
-Phase 2 should make the existing Scientific Core directly explorable. A visitor should be able to change a meaningful physical parameter, see the calculated result, understand the equation and assumptions, and distinguish computed output from explanatory artwork.
+Phase 2 makes the existing Scientific Core directly explorable. A visitor changes a meaningful physical parameter, sees the calculated result, understands the equations and assumptions, and can distinguish computed output from explanatory artwork.
 
 The laboratory remains a static-first browser application on GitHub Pages. Scientific calculations stay in the framework-independent TypeScript Scientific Core; React owns controls and presentation. Python may be used for offline independent verification, not as a required runtime service.
 
 ## 2. First vertical slice — Photon Sphere Experiment
-
-The first feature should extend the current Schwarzschild foundation with a real experiment about photon capture and scattering near the photon sphere.
 
 The scientific contract is documented in [Schwarzschild Photon-Sphere Experiment](scientific/schwarzschild-photon-sphere-experiment.md). It derives the critical threshold from the null-geodesic effective potential, specifies the input domain and floating-point boundary behavior, and provides a reference case.
 
@@ -42,26 +40,21 @@ For an incoming photon in this ideal model:
 
 The photon sphere is an **unstable** circular null orbit, not a material shell and not a stable place to park a photon.
 
-### User experience
+### Implemented experiment behavior
 
-The initial experiment should let the visitor:
+The initial vertical slice is committed in the repository and awaits its full CI run.
 
-1. Choose the black-hole mass using the project's documented nominal-solar-mass convention.
-2. Change `β` around the critical value.
-3. See the computed `r_ph`, `b_crit`, physical impact parameter `b`, and the capture/critical/scattering classification.
-4. Inspect the equations, units, assumptions, and explanation of what changes at the threshold.
+It lets visitors select:
+1. Black-hole mass in the existing nominal-solar-mass convention.
+2. Dimensionless impact parameter `β` around the critical value.
 
-Use the dimensionless control as the primary experiment parameter. It makes the transition clear without forcing visitors to reason about very different impact-parameter scales for different black-hole masses.
+It displays the computed photon-sphere radius, critical impact parameter, selected physical impact parameter, and capture/critical/scattering classification. The outcome is classified from the unrounded dimensionless input; no arbitrary tolerance band is introduced.
 
-### Visualization boundary
-
-The first version must **not** draw invented photon trajectories or imply that ray tracing has been implemented. A clear schematic or state visualization may show the capture/critical/scattering regime, provided it is labelled as explanatory and does not pretend to be a numerically integrated path.
-
-Computed values and explanatory artwork must be visually distinguishable.
+The UI explicitly states that it analytically classifies the incoming-photon regime and does not integrate or draw photon trajectories.
 
 ## 3. Subsequent experiment — Weak-field gravitational lensing
 
-After the photon-sphere experiment is scientifically specified and tested, add a separate weak-field lensing experiment.
+After the photon-sphere experiment is verified, add a separate weak-field lensing experiment.
 
 For a light ray passing a point mass with impact parameter `b`, the leading weak-field deflection angle is:
 
@@ -76,18 +69,16 @@ Strong-field lensing, photon winding, and actual ray trajectories require the ge
 Graphs should be introduced when they help answer a physical question, not as decoration.
 
 Initial useful relationships include:
-
 - How `r_ph` and `b_crit` scale with black-hole mass.
-- How the dimensionless ratio `β` determines the photon outcome.
+- How `β` determines the photon outcome.
 - In the lensing experiment, how the weak-field deflection estimate varies with mass and impact parameter within its stated validity range.
 
 Graph requirements:
-
 - Consume calculated Scientific Core output; never duplicate equations inside chart components.
 - Label axes, units, and model assumptions.
 - Provide an accessible text or tabular equivalent for essential values and trends.
 - Resize without clipping on mobile and respect reduced-motion preferences.
-- Keep the numerical calculation unchanged when visual rendering adapts to device capability.
+- Keep numerical calculations unchanged when visual rendering adapts to device capability.
 
 No charting dependency is selected in advance. Start with SVG/CSS or the smallest suitable implementation; adopt a library only if concrete requirements justify it.
 
@@ -102,11 +93,12 @@ No charting dependency is selected in advance. Start with SVG/CSS or the smalles
 
 ### Milestone 2.1 — Photon Sphere Experiment
 
-- [ ] Add pure, typed Scientific Core calculations and domain validation.
-- [ ] Add unit tests for formulas, scaling, threshold behavior, invalid inputs, and reference cases.
-- [ ] Build the React experiment UI as a feature-owned module.
-- [ ] Add responsive, keyboard, focus, reduced-motion, and accessible-output behavior.
-- [ ] Add Playwright coverage for the experiment's important user journeys.
+- [x] Add pure, typed Scientific Core calculations and domain validation.
+- [x] Add unit tests for formulas, scaling, threshold behavior, invalid inputs, and reference cases.
+- [x] Build the React experiment UI as a feature-owned module.
+- [x] Add responsive layout, semantic labels, focus behavior, and accessible outcome announcements.
+- [x] Add component tests and Playwright coverage for the experiment's important user journeys.
+- [ ] Verify TypeScript, lint, unit tests, production build, browser tests, and GitHub Pages deployment in CI.
 
 ### Milestone 2.2 — Graphs and weak-field lensing
 
@@ -130,7 +122,7 @@ No charting dependency is selected in advance. Start with SVG/CSS or the smalles
 - Reuse established physical constants and nominal mass conventions; do not introduce duplicate constants.
 - Prefer small pure functions with explicit units and typed results.
 - Do not add Three.js, a plotting framework, Web Workers, a backend, or a database before a specific requirement demonstrates the need.
-- Preserve the current static hosting constraint: visitors should only need the public website URL.
+- Preserve the static hosting constraint: visitors should only need the public website URL.
 
 ## 7. Explicitly out of scope for Phase 2
 
