@@ -1,7 +1,9 @@
+import BlackHoleAnatomy from "../features/black-hole-anatomy/BlackHoleAnatomy";
 import SchwarzschildExplorer from "../features/experiments/schwarzschild/SchwarzschildExplorer";
 
 const navigation = [
   { label: "Overview", href: "#overview" },
+  { label: "Anatomy", href: "#anatomy" },
   { label: "Explore", href: "#explore" },
   { label: "Laboratory", href: "#laboratory" },
 ];
@@ -132,6 +134,8 @@ export default function App() {
           ))}
         </div>
       </section>
+
+      <BlackHoleAnatomy />
 
       <SchwarzschildExplorer />
 
