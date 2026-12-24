@@ -21,7 +21,7 @@ describe("SchwarzschildExplorer", () => {
 
     fireEvent.change(massInput, { target: { value: "20" } });
 
-    expect(screen.getByText("59,065.0")).toBeTruthy();
+    expect(screen.getByText("59,065")).toBeTruthy();
   });
 
   it("shows validation feedback instead of calculating invalid mass", () => {
