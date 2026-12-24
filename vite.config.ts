@@ -1,12 +1,12 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
-export default defineConfig({
-  // GitHub Pages serves project sites from /<repository-name>/.
-  base: process.env.GITHUB_ACTIONS ? "/event-horizon/" : "/",
+export default defineConfig(({ mode }) => ({
+  // Keep local development at / and deploy the project site under its repository path.
+  base: mode === "production" ? "/event-horizon/" : "/",
   plugins: [react()],
   test: {
     environment: "jsdom",
     clearMocks: true,
   },
-});
+}));
