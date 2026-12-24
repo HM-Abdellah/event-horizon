@@ -34,6 +34,9 @@ for (const viewport of responsiveViewports) {
     await expect(
       page.getByRole("heading", { name: "Photon Sphere Experiment" }),
     ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Weak-Field Gravitational Lensing" }),
+    ).toBeVisible();
 
     const dimensions = await page.evaluate(() => ({
       viewportWidth: document.documentElement.clientWidth,
@@ -149,4 +152,30 @@ test("classifies photon capture, the critical orbit, and scattering", async ({ p
 
   await betaInput.fill("1.5");
   await expect(outcome).toContainText("Photon scattered");
+});
+
+test("updates the weak-field lensing estimate and approximation guidance", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const lensing = page.locator("#weak-field-lensing-experiment");
+  const qInput = lensing.getByRole("spinbutton", {
+    name: "Impact parameter in Schwarzschild radii",
+  });
+
+  await expect(
+    lensing.getByRole("status", { name: "Deflection angle in radians" }),
+  ).toContainText("0.02");
+  await expect(
+    lensing.getByRole("status", { name: "Approximation validity guidance" }),
+  ).toContainText("Within conservative reference range");
+
+  await qInput.fill("50");
+
+  await expect(
+    lensing.getByRole("status", { name: "Deflection angle in radians" }),
+  ).toContainText("0.04");
+  await expect(
+    lensing.getByRole("status", { name: "Approximation validity guidance" }),
+  ).toContainText("Outside conservative reference range");
 });
