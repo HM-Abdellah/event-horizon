@@ -1,6 +1,6 @@
 # Phase 2 — Interactive Physics Laboratory
 
-**Status:** Photon Sphere Experiment implementation committed; automated verification pending.  
+**Status:** The first Photon Sphere Experiment is implemented, automatically tested, and deployed. The remaining Phase 2 work is interactive graphs, weak-field lensing, and broader acceptance verification.  
 **Product objective:** move from reading about black-hole physics to running transparent, scientifically bounded experiments in the browser.
 
 ## 1. Product direction
@@ -42,7 +42,7 @@ The photon sphere is an **unstable** circular null orbit, not a material shell a
 
 ### Implemented experiment behavior
 
-The initial vertical slice is committed in the repository and awaits its full CI run.
+The Photon Sphere Experiment is implemented and deployed.
 
 It lets visitors select:
 1. Black-hole mass in the existing nominal-solar-mass convention.
@@ -51,6 +51,19 @@ It lets visitors select:
 It displays the computed photon-sphere radius, critical impact parameter, selected physical impact parameter, and capture/critical/scattering classification. The outcome is classified from the unrounded dimensionless input; no arbitrary tolerance band is introduced.
 
 The UI explicitly states that it analytically classifies the incoming-photon regime and does not integrate or draw photon trajectories.
+
+### Verification record
+
+GitHub Actions [run #83](https://github.com/HM-Abdellah/event-horizon/actions/runs/51661534877) completed successfully for commit `44b2a21384332771d0a31ae1c6af2cf5899f7eb4`.
+
+- Dependency audit: 0 vulnerabilities.
+- TypeScript typecheck: passed.
+- ESLint: passed.
+- Unit/component tests: 7 test files passed (42 tests total).
+- Production build: passed.
+- Playwright: 12/12 tests passed, including six responsive widths from 320 to 1440 CSS pixels and capture/critical/scattering interaction.
+- GitHub Pages artifact upload: passed.
+- GitHub Pages deployment: passed.
 
 ## 3. Subsequent experiment — Weak-field gravitational lensing
 
@@ -96,9 +109,9 @@ No charting dependency is selected in advance. Start with SVG/CSS or the smalles
 - [x] Add pure, typed Scientific Core calculations and domain validation.
 - [x] Add unit tests for formulas, scaling, threshold behavior, invalid inputs, and reference cases.
 - [x] Build the React experiment UI as a feature-owned module.
-- [x] Add responsive layout, semantic labels, focus behavior, and accessible outcome announcements.
+- [x] Add responsive layout, semantic labels, focus styling inherited from the global design system, and accessible outcome announcements.
 - [x] Add component tests and Playwright coverage for the experiment's important user journeys.
-- [ ] Verify TypeScript, lint, unit tests, production build, browser tests, and GitHub Pages deployment in CI.
+- [x] Verify dependency audit, typecheck, lint, tests, production build, responsive browser tests, artifact upload, and deployment in Actions run #83.
 
 ### Milestone 2.2 — Graphs and weak-field lensing
 
@@ -110,10 +123,10 @@ No charting dependency is selected in advance. Start with SVG/CSS or the smalles
 ### Milestone 2.3 — Phase 2 acceptance
 
 - [ ] Scientific review of every equation, assumption, and displayed unit.
-- [ ] Independent reference checks and automated unit/component/browser tests.
+- [ ] Independent reference checks and automated unit/component/browser tests for all new experiments.
 - [ ] Manual phone and desktop checks for each new experiment.
 - [ ] Keyboard and screen-reader checks for new controls, graph summaries, and computed results.
-- [ ] Verify the production build and GitHub Pages deployment.
+- [ ] Verify the production build and GitHub Pages deployment after all Phase 2 features are complete.
 
 ## 6. Architecture constraints
 
