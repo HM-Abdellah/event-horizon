@@ -15,7 +15,7 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 
 ## Phase 1 — The Black Hole Experience
 
-**Status: In progress — connected learning path deployed; acceptance review conditionally passed, physical-device sign-off pending.**
+**Status: Completed — functional acceptance closed on 2026-12-24.** See [Phase 1 Acceptance Review and Closeout](phase-1-acceptance-review.md).
 
 - [x] Public main website and responsive primary navigation.
 - [x] Black Hole Introduction: definition, observational evidence, formation pathways, and explicit scientific uncertainties.
@@ -24,16 +24,21 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 - [x] Schwarzschild Explorer integrated into the same experience.
 - [x] Connected learning sequence from Introduction → Anatomy → Schwarzschild Explorer.
 - [x] Responsive browser coverage and component tests for the anatomy and introduction sections.
-- [x] Complete source-level review of content, navigation, responsive implementation, and accessibility foundations; add keyboard skip navigation.
-- [x] Add a documented Phase 1 acceptance review and browser-level skip-navigation coverage.
-- [ ] Complete physical-device and assistive-technology sign-off (see [Phase 1 Acceptance Review](phase-1-acceptance-review.md)).
+- [x] Source-level review of content, navigation, responsive implementation, and accessibility foundations; keyboard skip navigation added.
+- [x] Phase 1 acceptance review documented.
+- [x] Current automated pipeline and GitHub Pages deployment passed in Actions run #68.
+- [x] Project owner confirmed basic functional use on phone and desktop, including phone portrait/landscape orientation.
+- [ ] Deferred follow-up: complete keyboard-only and screen-reader verification. No full WCAG conformance claim is made.
 
 ## Phase 2 — Interactive Physics Laboratory
 
-- Parameter explorers.
-- Photon-sphere exploration.
-- Gravitational-lensing experiments.
-- Interactive graphs and validated calculations.
+**Status: In progress — planning baseline established; implementation not yet started.** See [Phase 2 Engineering Plan](phase-2-plan.md).
+
+- [ ] Define and validate the photon-sphere experiment, including the critical impact parameter and its physical domain.
+- [ ] Build a dedicated Photon Sphere Experiment with a dimensionless impact-parameter control and capture/critical/scattering outcomes.
+- [ ] Add interactive graphs that expose computed data and remain usable on mobile and with assistive technology.
+- [ ] Add a clearly scoped weak-field gravitational-lensing experiment.
+- [ ] Add feature-specific scientific specifications, independent reference checks, unit tests, and browser tests.
 
 ## Phase 3 — Relativistic Simulation
 
