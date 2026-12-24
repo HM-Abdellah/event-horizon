@@ -12,7 +12,7 @@ describe("BlackHoleIntroduction", () => {
       }),
     ).toBeTruthy();
     expect(
-      screen.getByText(/bounded by an event horizon/i),
+      screen.getByText(/the defining feature is this causal boundary/i),
     ).toBeTruthy();
     expect(
       screen.getByText(/not a hard shell or a surface made of matter/i),
