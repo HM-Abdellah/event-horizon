@@ -4,16 +4,18 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 
 ## Phase 0 — Project Foundation
 
-**Status:** Engineering closeout; completion requires the acceptance gate in [phase-0-closeout.md](phase-0-closeout.md).
+**Status: Completed.** See [Phase 0 Engineering Closeout](phase-0-closeout.md) for the verified acceptance results.
 
 - Public repository and development workflow.
 - Static-first application architecture and GitHub Pages deployment.
 - Hybrid frontend structure and shared design tokens.
 - Scientific Core conventions and first validated model.
 - Responsive behavior and automated browser checks.
-- Dependency audit, CI quality gates, and project documentation.
+- Dependency audit, reproducible npm installs, CI quality gates, and project documentation.
 
 ## Phase 1 — The Black Hole Experience
+
+**Next phase.**
 
 - Main website and navigation.
 - Black-hole introduction and anatomy.
