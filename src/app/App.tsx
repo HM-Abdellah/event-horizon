@@ -36,6 +36,7 @@ const capabilities = [
 export default function App() {
   return (
     <main>
+      <a className="skip-link" href="#overview">Skip to main content</a>
       <header className="site-header">
         <a className="brand" href="#overview" aria-label="Event Horizon home">
           <span className="brand-mark" aria-hidden="true">
