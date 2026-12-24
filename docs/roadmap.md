@@ -32,13 +32,14 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 
 ## Phase 2 — Interactive Physics Laboratory
 
-**Status: In progress — planning baseline established; implementation not yet started.** See [Phase 2 Engineering Plan](phase-2-plan.md).
+**Status: In progress — first experiment's scientific contract completed; implementation is next.** See [Phase 2 Engineering Plan](phase-2-plan.md).
 
-- [ ] Define and validate the photon-sphere experiment, including the critical impact parameter and its physical domain.
-- [ ] Build a dedicated Photon Sphere Experiment with a dimensionless impact-parameter control and capture/critical/scattering outcomes.
+- [x] Review the Schwarzschild null-geodesic effective potential and derive the photon-sphere critical impact parameter.
+- [x] Document the photon-sphere experiment's equations, assumptions, input domain, floating-point boundary behavior, reference case, and sources in [its scientific specification](scientific/schwarzschild-photon-sphere-experiment.md).
+- [ ] Implement the dedicated Photon Sphere Experiment with a dimensionless impact-parameter control and capture/critical/scattering outcomes.
 - [ ] Add interactive graphs that expose computed data and remain usable on mobile and with assistive technology.
 - [ ] Add a clearly scoped weak-field gravitational-lensing experiment.
-- [ ] Add feature-specific scientific specifications, independent reference checks, unit tests, and browser tests.
+- [ ] Add feature-specific independent reference checks, unit tests, component tests, and browser tests.
 
 ## Phase 3 — Relativistic Simulation
 
