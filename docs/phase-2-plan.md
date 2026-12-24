@@ -1,6 +1,6 @@
 # Phase 2 — Interactive Physics Laboratory
 
-**Status: Planning baseline — implementation has not started.**  
+**Status:** The scientific contract for the first experiment is complete; feature implementation has not started.  
 **Product objective:** move from reading about black-hole physics to running transparent, scientifically bounded experiments in the browser.
 
 ## 1. Product direction
@@ -13,6 +13,8 @@ The laboratory remains a static-first browser application on GitHub Pages. Scien
 
 The first feature should extend the current Schwarzschild foundation with a real experiment about photon capture and scattering near the photon sphere.
 
+The scientific contract is documented in [Schwarzschild Photon-Sphere Experiment](scientific/schwarzschild-photon-sphere-experiment.md). It derives the critical threshold from the null-geodesic effective potential, specifies the input domain and floating-point boundary behavior, and provides a reference case.
+
 ### Scientific model
 
 The experiment is scoped to an ideal Schwarzschild black hole:
@@ -21,22 +23,22 @@ The experiment is scoped to an ideal Schwarzschild black hole:
 - Incoming light is represented by null geodesics arriving from the asymptotically flat region.
 - No accretion flow, plasma, spin, or external matter is included.
 
-For mass parameter (M), gravitational constant (G), and speed of light (c):
+Use the gravitational parameter `μ = GM`. The photon-sphere radius and critical impact parameter are:
 
-- Photon-sphere radius: (r_{ph} = 3GM/c^2).
-- Critical impact parameter: (b_{crit} = 3\sqrt{3}GM/c^2).
+- `r_ph = 3μ/c²`
+- `b_crit = 3√3 μ/c²`
 
 Define the dimensionless impact parameter:
 
-`\beta = b / b_{crit}`
+`β = b / b_crit`
 
 For an incoming photon in this ideal model:
 
 | Regime | Condition | Physical interpretation |
 |---|---:|---|
-| Capture | `\beta < 1` | The photon is captured by the black hole. |
-| Critical | `\beta = 1` | The limiting trajectory asymptotically approaches the unstable circular photon orbit. |
-| Scattering | `\beta > 1` | The photon is deflected and returns to the asymptotically flat region. |
+| Capture | `0 < β < 1` | The photon is captured by the black hole. |
+| Critical | `β = 1` | The limiting trajectory asymptotically approaches the unstable circular photon orbit. |
+| Scattering | `β > 1` | The photon is deflected and returns to the asymptotically flat region. |
 
 The photon sphere is an **unstable** circular null orbit, not a material shell and not a stable place to park a photon.
 
@@ -45,8 +47,8 @@ The photon sphere is an **unstable** circular null orbit, not a material shell a
 The initial experiment should let the visitor:
 
 1. Choose the black-hole mass using the project's documented nominal-solar-mass convention.
-2. Change `\beta` around the critical value.
-3. See the computed `r_{ph}`, `b_{crit}`, physical impact parameter `b`, and the capture/critical/scattering classification.
+2. Change `β` around the critical value.
+3. See the computed `r_ph`, `b_crit`, physical impact parameter `b`, and the capture/critical/scattering classification.
 4. Inspect the equations, units, assumptions, and explanation of what changes at the threshold.
 
 Use the dimensionless control as the primary experiment parameter. It makes the transition clear without forcing visitors to reason about very different impact-parameter scales for different black-hole masses.
@@ -61,9 +63,9 @@ Computed values and explanatory artwork must be visually distinguishable.
 
 After the photon-sphere experiment is scientifically specified and tested, add a separate weak-field lensing experiment.
 
-For a light ray passing a point mass with impact parameter (b), the leading weak-field deflection angle is:
+For a light ray passing a point mass with impact parameter `b`, the leading weak-field deflection angle is:
 
-`\alpha \approx 4GM/(bc^2)`
+`α ≈ 4μ/(bc²)`
 
 This is an approximation for a weak gravitational field / small deflection regime. The UI must explain the validity limits and prevent the approximation from being presented as accurate in the strong-field region near the photon sphere.
 
@@ -75,8 +77,8 @@ Graphs should be introduced when they help answer a physical question, not as de
 
 Initial useful relationships include:
 
-- How `r_{ph}` and `b_{crit}` scale with black-hole mass.
-- How the dimensionless ratio `\beta` determines the photon outcome.
+- How `r_ph` and `b_crit` scale with black-hole mass.
+- How the dimensionless ratio `β` determines the photon outcome.
 - In the lensing experiment, how the weak-field deflection estimate varies with mass and impact parameter within its stated validity range.
 
 Graph requirements:
@@ -93,10 +95,10 @@ No charting dependency is selected in advance. Start with SVG/CSS or the smalles
 
 ### Milestone 2.0 — Scientific contract
 
-- [ ] Review primary references for the Schwarzschild null-geodesic effective potential and critical impact parameter.
-- [ ] Write a feature-specific scientific specification with definitions, units, domain, limiting behavior, and source citations.
-- [ ] Independently verify reference cases and the dimensionless threshold.
-- [ ] Decide how floating-point values near the critical boundary are classified and tested.
+- [x] Review primary references for the Schwarzschild null-geodesic effective potential and critical impact parameter.
+- [x] Write a feature-specific scientific specification with definitions, units, domain, limiting behavior, and source citations.
+- [x] Independently cross-check the critical impact parameter using the effective-potential threshold and `b_crit = r_ph / sqrt(f(r_ph))`; calculate the nominal-solar-mass reference case.
+- [x] Specify exact critical-boundary classification using a dimensionless input and no arbitrary tolerance band.
 
 ### Milestone 2.1 — Photon Sphere Experiment
 
