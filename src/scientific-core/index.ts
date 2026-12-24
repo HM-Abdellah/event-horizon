@@ -18,3 +18,10 @@ export type {
 export {
   nominalSolarMassesToGravitationalParameter,
 } from "./units/massUnits";
+
+export {
+  calculateSchwarzschildWeakFieldDeflection,
+} from "./black-holes/schwarzschildWeakFieldLensing";
+export type {
+  SchwarzschildWeakFieldDeflectionResult,
+} from "./black-holes/schwarzschildWeakFieldLensing";
