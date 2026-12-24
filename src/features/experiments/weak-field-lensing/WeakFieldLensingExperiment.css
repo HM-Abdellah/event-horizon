@@ -1,0 +1,362 @@
+.lensing-section {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 76px clamp(22px, 5.5vw, 84px) 82px;
+  border-top: 1px solid var(--line);
+}
+.lensing-heading { max-width: 760px; margin-bottom: 34px; }
+.lensing-heading h2 {
+  margin: 12px 0;
+  font: 500 clamp(34px, 4.5vw, 54px)/1.08 var(--display);
+  letter-spacing: -.055em;
+}
+.lensing-heading > p:last-child {
+  max-width: 640px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+.lensing-panel {
+  display: grid;
+  grid-template-columns: minmax(260px, .78fr) minmax(0, 1.42fr);
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgb(16 23 37 / 88%), rgb(8 11 20 / 94%));
+}
+.lensing-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 22px;
+  padding: clamp(20px, 3vw, 34px);
+  border-right: 1px solid var(--line);
+}
+.lensing-controls-heading,
+.lensing-results-topline,
+.lensing-graph-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lensing-controls-heading { grid-column: 1 / -1; }
+.lensing-field { min-width: 0; }
+.lensing-field > label {
+  display: block;
+  margin-bottom: 9px;
+  color: #bbc6d5;
+  font-size: 11px;
+}
+.lensing-number-wrap {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  border: 1px solid rgb(66 214 232 / 34%);
+  background: rgb(4 9 17 / 65%);
+}
+.lensing-number-wrap:focus-within { outline: 2px solid rgb(66 214 232 / 22%); }
+.lensing-number-wrap input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 0;
+  outline: 0;
+  color: var(--white);
+  background: transparent;
+  font: 600 17px var(--mono);
+}
+.lensing-number-wrap > span {
+  padding: 0 12px;
+  color: #8291a5;
+  font: 10px var(--mono);
+  white-space: nowrap;
+}
+.lensing-field-help,
+.lensing-field-error {
+  min-height: 30px;
+  margin: 9px 0 0;
+  color: #8190a4;
+  font-size: 10px;
+  line-height: 1.65;
+}
+.lensing-field-error { min-height: 18px; color: #8290a3; }
+.lensing-field-error.is-visible { color: #ffbd8a; }
+.lensing-field > .lensing-range-label {
+  margin: 16px 0 5px;
+  color: #b9c4d3;
+}
+.lensing-range {
+  width: 100%;
+  margin: 12px 0 4px;
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+.lensing-range:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 5px;
+}
+.lensing-range-limits {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #77869a;
+  font: 8px var(--mono);
+}
+.lensing-assumption {
+  display: flex;
+  gap: 10px;
+  margin-top: 2px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.lensing-assumption p {
+  margin: 0;
+  color: #8794a7;
+  font-size: 10px;
+  line-height: 1.7;
+}
+.lensing-assumption strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #d8e0eb;
+  font-weight: 500;
+}
+.lensing-results { min-width: 0; padding: clamp(20px, 3vw, 34px); }
+.lensing-results-topline {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  color: #8190a4;
+  font: 9px var(--mono);
+  letter-spacing: .12em;
+}
+.lensing-validity {
+  margin-top: 16px;
+  padding: 17px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--muted);
+  background: rgb(4 9 17 / 42%);
+}
+.lensing-validity--reference { border-left-color: var(--cyan); }
+.lensing-validity--caution { border-left-color: var(--amber); }
+.lensing-validity strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #dce6f2;
+  font: 500 14px var(--display);
+}
+.lensing-validity--reference strong { color: var(--cyan); }
+.lensing-validity--caution strong { color: #f2c18e; }
+.lensing-validity p {
+  margin: 0;
+  color: #96a3b5;
+  font-size: 10px;
+  line-height: 1.7;
+}
+.lensing-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.lensing-metric {
+  min-width: 0;
+  min-height: 134px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  background: rgb(4 9 17 / 42%);
+}
+.lensing-metric > span {
+  color: #7e8da1;
+  font: 8px var(--mono);
+  letter-spacing: .07em;
+}
+.lensing-metric h3 {
+  margin: 15px 0 8px;
+  color: #c7d1df;
+  font: 500 12px var(--display);
+}
+.lensing-metric output {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--white);
+  font: 500 clamp(18px, 2vw, 25px) var(--mono);
+  letter-spacing: -.05em;
+}
+.lensing-metric output small {
+  margin-left: 6px;
+  color: var(--cyan);
+  font: 9px var(--mono);
+  letter-spacing: 0;
+}
+.lensing-metric p {
+  margin: 9px 0 0;
+  color: #8190a4;
+  font: 9px var(--mono);
+}
+.lensing-graph-disclaimer {
+  margin: 13px 0 0;
+  color: #68788d;
+  font: 8px var(--mono);
+  letter-spacing: .06em;
+  line-height: 1.7;
+  text-align: right;
+}
+.lensing-graph-panel {
+  margin-top: 18px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--line);
+  background: rgb(16 23 37 / 38%);
+}
+.lensing-graph-heading h3 {
+  margin: 9px 0 0;
+  font: 500 19px var(--display);
+}
+.lensing-graph-copy {
+  max-width: 700px;
+  margin: 14px 0 4px;
+  color: #8e9bad;
+  font-size: 11px;
+  line-height: 1.75;
+}
+.lensing-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+  overflow: visible;
+}
+.lensing-graph-grid {
+  stroke: rgb(137 149 168 / 18%);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+.lensing-graph-axis {
+  stroke: rgb(180 195 215 / 42%);
+  stroke-width: 1;
+}
+.lensing-graph-line {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lensing-graph-marker {
+  fill: var(--amber);
+  stroke: var(--space);
+  stroke-width: 2;
+}
+.lensing-graph-labels {
+  fill: #91a0b4;
+  font: 10px var(--mono);
+}
+.lensing-graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: #91a0b4;
+  font: 9px var(--mono);
+}
+.lensing-graph-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lensing-graph-legend i {
+  width: 18px;
+  height: 2px;
+  background: var(--cyan);
+}
+.lensing-graph-legend .lensing-legend-marker {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.lensing-data-summary {
+  display: grid;
+  grid-template-columns: minmax(180px, .8fr) minmax(0, 1.2fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.lensing-data-summary p {
+  margin: 0;
+  color: #8e9bad;
+  font-size: 10px;
+  line-height: 1.75;
+}
+.lensing-data-summary strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #d8e0eb;
+  font-weight: 500;
+}
+.lensing-data-summary table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #aab7c8;
+  font: 9px var(--mono);
+  text-align: left;
+}
+.lensing-data-summary th,
+.lensing-data-summary td {
+  padding: 9px 7px;
+  border-bottom: 1px solid var(--line);
+}
+.lensing-data-summary th { color: var(--cyan); font-weight: 500; }
+.lensing-data-summary td { overflow-wrap: anywhere; }
+.lensing-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+.lensing-notes article {
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: rgb(16 23 37 / 38%);
+}
+.lensing-notes h3 {
+  margin: 10px 0 8px;
+  font: 500 16px var(--display);
+}
+.lensing-notes p {
+  margin: 0;
+  color: #8e9bad;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.lensing-source-note {
+  margin: 18px 0 0;
+  color: #68788d;
+  font: 9px var(--mono);
+  line-height: 1.7;
+}
+@media (max-width: 900px) {
+  .lensing-panel { grid-template-columns: 1fr; }
+  .lensing-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .lensing-controls-heading,
+  .lensing-assumption { grid-column: 1 / -1; }
+}
+@media (max-width: 650px) {
+  .lensing-section { padding-top: 58px; padding-bottom: 62px; }
+  .lensing-heading { margin-bottom: 25px; }
+  .lensing-controls,
+  .lensing-results { padding: 19px; }
+  .lensing-controls,
+  .lensing-metrics,
+  .lensing-notes,
+  .lensing-data-summary { grid-template-columns: 1fr; }
+  .lensing-controls-heading,
+  .lensing-assumption { grid-column: auto; }
+  .lensing-metric { min-height: 122px; }
+  .lensing-graph-heading { align-items: flex-start; flex-direction: column; }
+  .lensing-graph-labels { font-size: 9px; }
+  .lensing-data-summary table { font-size: 8px; }
+}
