@@ -15,13 +15,16 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 
 ## Phase 1 — The Black Hole Experience
 
-**Next phase.**
+**Status: In progress — first educational slice deployed.**
 
-- Main website and navigation.
-- Black-hole introduction and anatomy.
-- Schwarzschild model exploration.
-- Event Horizon Explorer.
-- Responsive scientific explanations and diagrams.
+- [x] Public main website and responsive primary navigation.
+- [x] Black Hole Anatomy: event horizon, photon sphere, ISCO, classical singularity, and accretion-disk distinction.
+- [x] Scientifically specified radial schematic with Schwarzschild radius ratios.
+- [x] Schwarzschild Explorer integrated into the same experience.
+- [x] Responsive browser coverage and component tests for the anatomy section.
+- [ ] Expand the introductory learning path with a clear explanation of what black holes are and how they are studied.
+- [ ] Refine the transition between conceptual explanation, anatomy, and interactive exploration.
+- [ ] Complete the Phase 1 acceptance review across content, accessibility, and real-device presentation.
 
 ## Phase 2 — Interactive Physics Laboratory
 
