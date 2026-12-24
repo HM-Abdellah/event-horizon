@@ -44,7 +44,7 @@ for (const viewport of responsiveViewports) {
       dimensions.documentWidth,
       `unexpected horizontal overflow at ${viewport.width}px`,
     ).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
-  }
+  });
 }
 
 test("provides a visible keyboard skip link to the main content", async ({ page }) => {
