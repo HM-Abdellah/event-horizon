@@ -14,7 +14,7 @@ The website is deployed on GitHub Pages. Visitors can open it directly in a mode
 
 **Phase 0 — Project Foundation: completed.**  
 **Phase 1 — The Black Hole Experience: functionally accepted and closed.**  
-**Phase 2 — Interactive Physics Laboratory: planning baseline established; implementation has not started.**
+**Phase 2 — Interactive Physics Laboratory: scientific contract for its first experiment completed; implementation is next.**
 
 The current educational experience includes:
 
@@ -27,7 +27,7 @@ The calculations run in the browser through a framework-independent TypeScript S
 
 Phase 1's automated pipeline and GitHub Pages deployment passed in [GitHub Actions run #68](https://github.com/HM-Abdellah/event-horizon/actions/runs/51659433052). The project owner confirmed basic functional use on phone and desktop. Full keyboard-only and screen-reader verification remains a documented accessibility follow-up; no complete WCAG conformance claim is made.
 
-Phase 2 begins with a dedicated Photon Sphere Experiment using the Schwarzschild critical impact parameter, followed by a carefully scoped weak-field gravitational-lensing experiment. See the [Phase 2 Engineering Plan](docs/phase-2-plan.md).
+Phase 2 begins with a dedicated Photon Sphere Experiment using the Schwarzschild critical impact parameter. Its equations, assumptions, numerical boundary policy, reference case, and sources are documented in the [Photon-Sphere Experiment Scientific Specification](docs/scientific/schwarzschild-photon-sphere-experiment.md). The next step is implementation in the Scientific Core and React feature UI. A weak-field gravitational-lensing experiment follows as a separate, explicitly bounded model. See the [Phase 2 Engineering Plan](docs/phase-2-plan.md).
 
 ## Technology
 
@@ -48,7 +48,7 @@ Every implemented model must state its physical scope, equations, variables, uni
 
 The current Schwarzschild model represents an ideal, spherically symmetric, non-rotating, uncharged black hole. Hawking temperature is identified as a semiclassical theoretical result, not a direct observation of an astrophysical black hole.
 
-See the [Black-Hole Introduction notes](docs/scientific/black-hole-introduction.md) and [Schwarzschild model specification](docs/scientific/schwarzschild-model.md).
+See the [Black-Hole Introduction notes](docs/scientific/black-hole-introduction.md), [Schwarzschild model specification](docs/scientific/schwarzschild-model.md), and [Photon-Sphere Experiment specification](docs/scientific/schwarzschild-photon-sphere-experiment.md).
 
 ## Development
 
