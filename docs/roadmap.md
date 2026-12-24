@@ -15,7 +15,7 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 
 ## Phase 1 — The Black Hole Experience
 
-**Status: In progress — connected introductory learning path deployed.**
+**Status: In progress — connected learning path deployed; acceptance review conditionally passed, physical-device sign-off pending.**
 
 - [x] Public main website and responsive primary navigation.
 - [x] Black Hole Introduction: definition, observational evidence, formation pathways, and explicit scientific uncertainties.
@@ -24,7 +24,9 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 - [x] Schwarzschild Explorer integrated into the same experience.
 - [x] Connected learning sequence from Introduction → Anatomy → Schwarzschild Explorer.
 - [x] Responsive browser coverage and component tests for the anatomy and introduction sections.
-- [ ] Complete the Phase 1 acceptance review across content, accessibility, and real-device presentation.
+- [x] Complete source-level review of content, navigation, responsive implementation, and accessibility foundations; add keyboard skip navigation.
+- [x] Add a documented Phase 1 acceptance review and browser-level skip-navigation coverage.
+- [ ] Complete physical-device and assistive-technology sign-off (see [Phase 1 Acceptance Review](phase-1-acceptance-review.md)).
 
 ## Phase 2 — Interactive Physics Laboratory
 
