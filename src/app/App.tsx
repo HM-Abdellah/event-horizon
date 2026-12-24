@@ -1,3 +1,4 @@
+import BlackHoleExploration from "../features/black-hole-exploration/BlackHoleExploration";
 import BlackHoleAnatomy from "../features/black-hole-anatomy/BlackHoleAnatomy";
 import BlackHoleIntroduction from "../features/black-hole-introduction/BlackHoleIntroduction";
 import SchwarzschildExplorer from "../features/experiments/schwarzschild/SchwarzschildExplorer";
@@ -5,7 +6,7 @@ import PhotonSphereExperiment from "../features/experiments/photon-sphere/Photon
 import WeakFieldLensingExperiment from "../features/experiments/weak-field-lensing/WeakFieldLensingExperiment";
 
 const navigation = [
-  { label: "Overview", href: "#overview" },
+  { label: "Explore", href: "#overview" },
   { label: "Learn", href: "#introduction" },
   { label: "Anatomy", href: "#anatomy" },
   { label: "Laboratory", href: "#laboratory" },
@@ -57,62 +58,12 @@ export default function App() {
           ))}
         </nav>
 
-        <a className="header-link" href="#laboratory">
-          ENTER THE LAB <span aria-hidden="true">↗</span>
+        <a className="header-link" href="#overview">
+          START EXPLORING <span aria-hidden="true">↗</span>
         </a>
       </header>
 
-      <section className="hero" id="overview">
-        <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="status-dot" /> AN INTERACTIVE COMPUTATIONAL LABORATORY
-          </p>
-          <h1 aria-label="Beyond the event horizon">
-            Beyond the
-            <br />
-            <span>event horizon.</span>
-          </h1>
-          <p className="hero-description">
-            Explore the physics of black holes through interactive models,
-            transparent mathematics, and scientific visualization.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#introduction">
-              Start learning <span aria-hidden="true">→</span>
-            </a>
-            <a className="text-link" href="#laboratory">
-              Explore the laboratory
-            </a>
-          </div>
-          <div className="hero-meta">
-            <span>THEORETICAL PHYSICS</span>
-            <span className="meta-divider" />
-            <span>COMPUTATIONAL EXPLORATION</span>
-          </div>
-        </div>
-
-        <div className="cosmos-visual" role="img" aria-label="Conceptual artistic depiction of a black hole and its accretion disk; not a numerical simulation.">
-          <div className="cosmos-grid" />
-          <div className="orbit orbit-outer" />
-          <div className="orbit orbit-inner" />
-          <div className="accretion-disk" />
-          <div className="black-hole">
-            <div className="black-hole-core" />
-          </div>
-          <div className="visual-label label-top">
-            <span>01 / OBJECT</span>
-            <strong>BLACK HOLE</strong>
-          </div>
-          <div className="visual-label label-bottom">
-            <span>VISUAL STUDY</span>
-            <strong>SCHWARZSCHILD MODEL</strong>
-          </div>
-          <div className="visual-crosshair" />
-        </div>
-        <p className="visual-disclaimer">
-          CONCEPTUAL ART DIRECTION · NOT A PHYSICAL SIMULATION
-        </p>
-      </section>
+      <BlackHoleExploration />
 
       <section className="intro-section" id="explore">
         <div className="section-heading">
