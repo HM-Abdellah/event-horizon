@@ -1,15 +1,19 @@
-# Phase 1 — Acceptance Review
+# Phase 1 — Acceptance Review and Closeout
 
-**Review status: CONDITIONAL PASS — physical-device sign-off remains open.**  
-**Review basis:** repository source review, semantic/accessibility inspection, responsive CSS inspection, and the latest GitHub Actions evidence available at review time.
+**Status: ACCEPTED — functional release gate closed.**  
+**Accessibility follow-up: OPEN — full keyboard-only and screen-reader verification has not been completed.**  
+**Acceptance date: 2026-12-24.**
 
-## Scope reviewed
+## Acceptance basis
 
-- Main navigation and the Overview → Introduction → Anatomy → Schwarzschild Explorer journey.
-- Introductory black-hole explanations and observational methods.
-- Schwarzschild anatomy diagram, labels, equations, and model caveats.
-- Interactive Schwarzschild mass input, logarithmic slider, computed outputs, and invalid-input state.
-- Responsive layout rules, keyboard focus styles, reduced-motion handling, and automated browser coverage.
+This closeout combines the repository review, automated verification, and the project owner's manual functional feedback.
+
+- Reviewed the main navigation and the Overview → Introduction → Anatomy → Schwarzschild Explorer journey.
+- Reviewed scientific explanations, the Schwarzschild anatomy schematic, model assumptions, equations, and the explorer's input/output behavior.
+- Reviewed responsive layouts, keyboard focus styling, reduced-motion handling, and automated browser coverage.
+- Added a keyboard-accessible “Skip to main content” link and a Playwright check for its focus and navigation behavior.
+- The project owner confirmed that the website works on a phone and desktop; phone orientation was changed between portrait and landscape without a reported functional problem.
+- GitHub Actions run [#68](https://github.com/HM-Abdellah/event-horizon/actions/runs/51659433052) completed successfully for commit `cc477432eacd8f38caf33abe4c9486478227a992`.
 
 ## Acceptance findings
 
@@ -26,34 +30,31 @@
 - The anatomy section explicitly scopes its radii to the ideal Schwarzschild solution.
 - The explorer identifies its assumptions (static, non-rotating, uncharged) and labels Hawking temperature as a semiclassical result.
 - The singularity is described as a limit of classical general relativity, not as a verified description of quantum-gravity physics.
-- These statements are appropriate for the current educational scope; future experiments still require their own source-backed validation and numerical tests.
+- Future experiments still require their own source-backed validation and numerical tests.
 
-### Responsive implementation — CODE REVIEW PASS; DEVICE SIGN-OFF PENDING
+### Responsive behavior — FUNCTIONAL ACCEPTANCE
 
-- Layouts use responsive grid/flex reflow and explicit breakpoints for narrow mobile, tablet, and desktop.
-- The main navigation remains visible on mobile; its header action is intentionally hidden at widths of 360px and below.
-- The explorer controls and output cards reflow into a single-column layout on narrow screens.
-- Existing Playwright coverage checks 320, 360, 390, 768, 1024, and 1440 CSS-pixel widths for horizontal overflow.
-- Browser viewport emulation does not establish physical-device behavior. Real-device checks are still required for touch behavior, browser chrome/safe areas, text scaling, font loading, and perceived readability.
+- The implementation uses responsive grid/flex reflow and breakpoints for narrow mobile, tablet, and desktop.
+- Existing Playwright coverage checks 320, 360, 390, 768, 1024, and 1440 CSS-pixel widths for horizontal overflow and core interactions.
+- The project owner manually confirmed that the website works on a phone and desktop, including changing the phone orientation between portrait and landscape.
+- This is functional feedback, not a claim that every browser, device, zoom level, or assistive technology has been tested.
 
-### Accessibility — IMPROVEMENT IMPLEMENTED
+### Automated verification — PASS
 
-- Existing semantic section headings, labelled form controls, SVG titles/descriptions, visible keyboard focus, and reduced-motion CSS were reviewed.
-- Added a keyboard-accessible “Skip to main content” link before the site header.
-- Added a Playwright check that tabs to the skip link, verifies focus visibility, and follows it to the Overview section.
-- Automated checks are not a substitute for screen-reader testing or a full WCAG audit. Small uppercase metadata labels should receive a visual legibility check on real displays.
+Run #68 completed with a successful conclusion on commit `cc477432eacd8f38caf33abe4c9486478227a992`. The build job passed dependency audit, TypeScript/lint/unit tests, production build, Playwright Chromium installation, responsive browser tests, and Pages artifact upload. The deploy job also completed successfully.
 
-## Remaining manual sign-off
+## Deferred accessibility follow-up
 
-Do not close Phase 1 until these checks are performed on at least one real phone and one desktop browser:
+The functional Phase 1 gate is closed, but this project does **not** claim a complete WCAG audit or completed screen-reader verification.
 
-- [ ] Phone: verify the header/navigation, all section transitions, and the explorer controls using touch.
-- [ ] Phone: verify no clipped text, horizontal scrolling, overlapping labels, or browser safe-area issues.
-- [ ] Phone: increase system/browser text size and confirm essential content remains usable.
-- [ ] Desktop: keyboard-only pass through navigation, skip link, mass input, slider, and section links.
-- [ ] Screen reader: verify landmarks, heading order, form labels, error announcement, and computed output announcement.
-- [ ] Confirm the live Pages deployment visually after the final CI run.
+- [ ] Complete a desktop keyboard-only pass through navigation, skip link, mass input, slider, and section links.
+- [ ] Test with at least one screen reader (for example, Android TalkBack or desktop NVDA): landmarks, heading order, form labels, invalid-input feedback, and computed-output announcements.
+- [ ] Check enlarged text and the legibility of small uppercase metadata labels on a real display.
+
+These items remain tracked follow-up work. They do not block the start of Phase 2, but must be addressed before making a formal accessibility-conformance claim.
 
 ## Gate decision
 
-The source-level and automated review is suitable for a **conditional pass**. Phase 1 remains **in progress** until the physical-device and assistive-technology checks above are completed. No claim of physical-device verification is made by this review.
+**Phase 1 is accepted and closed for functional product progression.** The connected educational experience is deployed, the current automated pipeline is green, and the project owner reports successful basic use on phone and desktop.
+
+The accessibility items above remain explicitly open. Closing Phase 1 does not imply that they were tested or passed.
