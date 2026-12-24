@@ -14,13 +14,13 @@ The website is deployed on GitHub Pages. Visitors can open it directly in a mode
 
 The project has completed its Phase 0 foundation gate and is entering Phase 1 — The Black Hole Experience.
 
-The first working scientific feature is the **Schwarzschild Explorer**. It lets visitors change an idealized black hole's mass and inspect:
+The first Phase 1 experience now combines **Black Hole Anatomy** with the **Schwarzschild Explorer**.
 
-- Schwarzschild event-horizon radius.
-- Photon-sphere radius.
-- Semiclassical Hawking temperature.
+- Black Hole Anatomy explains the event horizon, photon sphere, innermost stable circular orbit (ISCO), classical singularity, and the distinction between a black hole and its surrounding accretion disk.
+- Its radial diagram shows the correct Schwarzschild ratios and is explicitly labeled as a coordinate schematic, not a perspective rendering or simulation.
+- Schwarzschild Explorer lets visitors change an idealized black hole's mass and inspect the event-horizon radius, photon-sphere radius, and semiclassical Hawking temperature.
 
-The calculations run in the browser through a framework-independent TypeScript Scientific Core. The displayed radial diagram is explicitly schematic; it is not a spacetime embedding or a photon ray-tracing simulation.
+The calculations run in the browser through a framework-independent TypeScript Scientific Core. Every diagram states whether it is schematic or computed; no decorative artwork is presented as a physical simulation.
 
 ## Technology
 
