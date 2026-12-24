@@ -1,12 +1,14 @@
 # Phase 0 — Engineering Closeout
 
-**Purpose:** Record the concrete acceptance gate for moving from project foundation into Phase 1.
+**Status: COMPLETED**  
+**Verified commit:** `96225424fb044613acfa7461abd5f272fac95c3b`  
+**CI run:** [GitHub Actions #47 — success](https://github.com/HM-Abdellah/event-horizon/actions/runs/51655968904)
 
 ## Product delivery decisions
 
 - [x] Public repository: https://github.com/HM-Abdellah/event-horizon
-- [x] Static public website: https://hm-abdellah.github.io/event-horizon/
-- [x] GitHub Pages is deployed through GitHub Actions.
+- [x] Public static website deployed on GitHub Pages: https://hm-abdellah.github.io/event-horizon/
+- [x] GitHub Actions builds and deploys the static site.
 - [x] Visitors do not need to clone the repository, install tools, sign in, or configure a backend.
 - [x] The initial product has no required runtime server, database, private API key, or paid service.
 
@@ -31,24 +33,25 @@
 - [x] Invalid and non-finite inputs rejected.
 - [x] Unit, reference-value, scaling, and model-domain tests added.
 
-## Quality and deployment gate
+## Quality and deployment verification
 
-The final Phase 0 gate is complete only when the current `main` commit satisfies all of the following:
+All checks below were completed on the verified commit above:
 
-- [ ] Dependency audit has no moderate, high, or critical advisories.
-- [ ] TypeScript check passes.
-- [ ] ESLint passes.
-- [ ] Unit and component test suite passes.
-- [ ] Production build passes.
-- [ ] Playwright browser tests pass at 320, 360, 390, 768, 1024, and 1440 CSS pixels.
-- [ ] Browser test confirms that changing mass updates the scientific outputs.
-- [ ] Browser test confirms invalid input is rejected without stale results.
-- [ ] GitHub Pages deployment succeeds from the same verified commit.
-- [ ] The generated npm lockfile is committed and CI uses `npm ci`.
+- [x] Committed `package-lock.json`; CI installs with `npm ci`.
+- [x] Dependency audit: `npm audit --audit-level=moderate` reported **0 vulnerabilities**.
+- [x] TypeScript strict check passed.
+- [x] ESLint passed.
+- [x] Unit and component tests: **17 passed** across 3 test files.
+- [x] Production build passed with Vite 8.
+- [x] Playwright Chromium browser tests: **8 passed**.
+- [x] Responsive checks passed at 320, 360, 390, 768, 1024, and 1440 CSS pixels with no horizontal overflow.
+- [x] Browser test confirmed changing mass updates the scientific outputs.
+- [x] Browser test confirmed invalid input is rejected without stale results.
+- [x] GitHub Pages deployment succeeded from the same verified commit.
 
 ## Explicit non-goals for Phase 0
 
-The following are not required to close Phase 0 and must not be added merely to make the architecture look more sophisticated:
+The following are intentionally not required to close Phase 0:
 
 - Runtime Python/FastAPI backend.
 - Database or user accounts.
@@ -57,6 +60,8 @@ The following are not required to close Phase 0 and must not be added merely to 
 - Quantum-gravity research implementation.
 - A custom domain or paid hosting.
 
-## Phase 1 entry condition
+## Phase 1 entry decision
 
-Phase 1 may begin after the current `main` commit passes the complete quality and deployment gate above. Phase 1 then expands the product experience with black-hole anatomy, scientific explanations, and a coherent Schwarzschild exploration flow.
+**Phase 0 is closed.** The project has a reproducible development setup, documented architecture and scientific conventions, a working first scientific feature, responsive browser verification, dependency auditing, and a successful public deployment.
+
+The next phase is **Phase 1 — The Black Hole Experience**: expand the product with black-hole anatomy, scientific explanations, and a coherent Schwarzschild exploration experience.
