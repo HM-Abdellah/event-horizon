@@ -1,3 +1,5 @@
+import "./BlackHoleAnatomy.css";
+
 const anatomyLayers = [
   {
     number: "01",
@@ -58,7 +60,7 @@ export default function BlackHoleAnatomy() {
           </div>
           <svg
             className="anatomy-svg"
-            viewBox="0 0 560 360"
+            viewBox="0 0 320 320"
             role="img"
             aria-labelledby="anatomy-diagram-title anatomy-diagram-description"
           >
@@ -66,47 +68,24 @@ export default function BlackHoleAnatomy() {
               Characteristic radii around a Schwarzschild black hole
             </title>
             <desc id="anatomy-diagram-description">
-              A radial schematic with the event horizon at radius r s, the
-              photon sphere at one and a half r s, and the innermost stable
-              circular orbit at three r s. The center marks the classical
-              singularity. The circles show radial ratios, not physical
-              surfaces or a perspective rendering.
+              Concentric radial markers: the event horizon is one unit,
+              the photon sphere is one and a half units, and the innermost
+              stable circular orbit is three units. The center marks the
+              classical singularity. This is a radial coordinate schematic.
             </desc>
-
-            <defs>
-              <radialGradient id="anatomy-core-gradient">
-                <stop offset="0%" stopColor="#000000" />
-                <stop offset="75%" stopColor="#000000" />
-                <stop offset="100%" stopColor="#42d6e8" stopOpacity=".18" />
-              </radialGradient>
-            </defs>
-
-            <g className="anatomy-rings">
-              <circle cx="170" cy="178" r="126" className="anatomy-isco-ring" />
-              <circle cx="170" cy="178" r="63" className="anatomy-photon-ring" />
-              <circle cx="170" cy="178" r="42" className="anatomy-horizon-ring" />
-              <circle cx="170" cy="178" r="10" className="anatomy-singularity" fill="url(#anatomy-core-gradient)" />
-            </g>
-
-            <path d="M44 178 H296 M170 52 V304" className="anatomy-axis" />
-            <circle cx="170" cy="178" r="2.5" className="anatomy-center-point" />
-
-            <path d="M170 52 L294 52 L326 78" className="anatomy-leader is-isco" />
-            <text x="338" y="75" className="anatomy-svg-label">ISCO</text>
-            <text x="338" y="91" className="anatomy-svg-note">3 rs</text>
-
-            <path d="M233 178 L298 178 L326 151" className="anatomy-leader is-photon" />
-            <text x="338" y="149" className="anatomy-svg-label">Photon sphere</text>
-            <text x="338" y="165" className="anatomy-svg-note">1.5 rs</text>
-
-            <path d="M212 178 L294 218 L326 218" className="anatomy-leader is-horizon" />
-            <text x="338" y="216" className="anatomy-svg-label">Event horizon</text>
-            <text x="338" y="232" className="anatomy-svg-note">1 rs</text>
-
-            <path d="M170 188 L260 286 L326 286" className="anatomy-leader is-singularity" />
-            <text x="338" y="284" className="anatomy-svg-label">r = 0</text>
-            <text x="338" y="300" className="anatomy-svg-note">Classical singularity</text>
+            <circle cx="160" cy="160" r="120" className="anatomy-isco-ring" />
+            <circle cx="160" cy="160" r="60" className="anatomy-photon-ring" />
+            <circle cx="160" cy="160" r="40" className="anatomy-horizon-ring" />
+            <circle cx="160" cy="160" r="9" className="anatomy-singularity" />
+            <path d="M28 160 H292 M160 28 V292" className="anatomy-axis" />
+            <circle cx="160" cy="160" r="2.5" className="anatomy-center-point" />
           </svg>
+          <div className="anatomy-legend" aria-label="Diagram legend">
+            <span><i className="legend-isco" /> ISCO <strong>3 rₛ</strong></span>
+            <span><i className="legend-photon" /> Photon sphere <strong>1.5 rₛ</strong></span>
+            <span><i className="legend-horizon" /> Event horizon <strong>1 rₛ</strong></span>
+            <span><i className="legend-singularity" /> Classical singularity <strong>r = 0</strong></span>
+          </div>
           <figcaption>
             The radii are drawn in the correct Schwarzschild ratio. The
             diagram is a coordinate-radius schematic, not a view from space
