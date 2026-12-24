@@ -35,11 +35,11 @@ describe("App", () => {
     ).toBeTruthy();
   });
 
-  it("clearly distinguishes conceptual artwork from a simulation", () => {
+  it("clearly distinguishes the interactive visual model from physical simulations", () => {
     render(<App />);
 
     expect(
-      screen.getByText(/not a physical simulation/i),
+      screen.getByText(/not a fluid simulation or relativistic ray-tracing result/i),
     ).toBeTruthy();
   });
 });
