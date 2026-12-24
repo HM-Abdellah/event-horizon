@@ -184,6 +184,12 @@ test("lets visitors explore scene controls and select a Schwarzschild region", a
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
+  const canvas = page.getByLabel(/interactive three-dimensional schematic/i);
+  await canvas.focus();
+  await expect(canvas).toBeFocused();
+  await canvas.press("ArrowRight");
+  await canvas.press("Home");
+
   await expect(page.getByRole("button", { name: "Pause orbit" })).toBeVisible();
   await page.getByRole("button", { name: "Pause orbit" }).click();
   await expect(page.getByRole("button", { name: "Auto orbit" })).toHaveAttribute("aria-pressed", "false");
@@ -196,13 +202,9 @@ test("lets visitors explore scene controls and select a Schwarzschild region", a
   await expect(page.getByRole("button", { name: "Show orbits" })).toHaveAttribute("aria-pressed", "false");
 
   const zoom = page.getByRole("slider", { name: "Scene zoom" });
-  await zoom.evaluate((element) => {
-    const input = element as HTMLInputElement;
-    input.value = "1.3";
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    input.dispatchEvent(new Event("change", { bubbles: true }));
-  });
-  await expect(zoom).toHaveValue("1.3");
+  await zoom.focus();
+  await zoom.press("ArrowRight");
+  await expect(zoom).toHaveValue("1.01");
 
   await page.getByRole("button", { name: /reset view/i }).click();
   await expect(zoom).toHaveValue("1");
