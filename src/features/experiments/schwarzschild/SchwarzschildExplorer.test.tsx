@@ -9,7 +9,7 @@ describe("SchwarzschildExplorer", () => {
     expect(screen.getByText("Schwarzschild radius")).toBeTruthy();
     expect(screen.getByText("Photon-sphere radius")).toBeTruthy();
     expect(screen.getByText("Hawking temperature")).toBeTruthy();
-    expect(screen.getByText("29,532.5")).toBeTruthy();
+    expect(screen.getByRole("status", { name: "Schwarzschild radius in kilometres" }).textContent).toContain("29.53");
   });
 
   it("updates the computed results when the mass changes", () => {
@@ -21,7 +21,7 @@ describe("SchwarzschildExplorer", () => {
 
     fireEvent.change(massInput, { target: { value: "20" } });
 
-    expect(screen.getByText("59,065")).toBeTruthy();
+    expect(screen.getByRole("status", { name: "Schwarzschild radius in kilometres" }).textContent).toContain("59.07");
   });
 
   it("shows validation feedback instead of calculating invalid mass", () => {
