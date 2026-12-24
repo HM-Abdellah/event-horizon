@@ -6,6 +6,7 @@ export default defineConfig(({ mode }) => ({
   base: mode === "production" ? "/event-horizon/" : "/",
   plugins: [react()],
   test: {
+    globals: true,
     environment: "jsdom",
     clearMocks: true,
   },
