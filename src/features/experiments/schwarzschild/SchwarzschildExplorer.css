@@ -166,6 +166,17 @@
 .equation-notes h3 { margin: 10px 0 8px; font: 500 16px var(--display); }
 .equation-notes p { margin: 0; color: #8e9bad; font-size: 11px; line-height: 1.8; }
 .experiment-source-note { margin: 18px 0 0; color: #68788d; font: 9px var(--mono); line-height: 1.7; }
+.experiment-next-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--cyan);
+  font: 9px var(--mono);
+  letter-spacing: .07em;
+}
+.experiment-next-link:hover { color: var(--white); }
 
 @media (max-width: 900px) {
   .experiment-panel { grid-template-columns: 1fr; }

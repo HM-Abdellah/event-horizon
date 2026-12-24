@@ -258,6 +258,9 @@ export default function SchwarzschildExplorer() {
         Constants and conventions: CODATA 2022 and IAU 2015 Resolution B3.
         See the scientific model documentation in the repository.
       </p>
+      <a className="experiment-next-link" href="#photon-sphere-experiment">
+        NEXT EXPERIMENT: PHOTON CAPTURE &amp; SCATTERING <span aria-hidden="true">↗</span>
+      </a>
     </section>
   );
 }

@@ -31,6 +31,9 @@ for (const viewport of responsiveViewports) {
     await expect(
       navigation.getByRole("link", { name: "Laboratory" }),
     ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Photon Sphere Experiment" }),
+    ).toBeVisible();
 
     const dimensions = await page.evaluate(() => ({
       viewportWidth: document.documentElement.clientWidth,
@@ -41,7 +44,7 @@ for (const viewport of responsiveViewports) {
       dimensions.documentWidth,
       `unexpected horizontal overflow at ${viewport.width}px`,
     ).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
-  });
+  }
 }
 
 test("provides a visible keyboard skip link to the main content", async ({ page }) => {
@@ -128,4 +131,20 @@ test("rejects an out-of-range mass without showing stale results", async ({ page
   await expect(
     page.getByLabel("Schwarzschild radius in kilometres"),
   ).toHaveText("—km");
+});
+
+test("classifies photon capture, the critical orbit, and scattering", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const betaInput = page.getByLabel("Dimensionless impact parameter β");
+  const outcome = page.getByRole("status", { name: "Photon outcome" });
+
+  await expect(outcome).toContainText("Critical trajectory");
+
+  await betaInput.fill("0.5");
+  await expect(outcome).toContainText("Photon captured");
+
+  await betaInput.fill("1.5");
+  await expect(outcome).toContainText("Photon scattered");
 });

@@ -1,6 +1,7 @@
 import BlackHoleAnatomy from "../features/black-hole-anatomy/BlackHoleAnatomy";
 import BlackHoleIntroduction from "../features/black-hole-introduction/BlackHoleIntroduction";
 import SchwarzschildExplorer from "../features/experiments/schwarzschild/SchwarzschildExplorer";
+import PhotonSphereExperiment from "../features/experiments/photon-sphere/PhotonSphereExperiment";
 
 const navigation = [
   { label: "Overview", href: "#overview" },
@@ -142,6 +143,8 @@ export default function App() {
       <BlackHoleAnatomy />
 
       <SchwarzschildExplorer />
+
+      <PhotonSphereExperiment />
 
       <footer className="site-footer">
         <a className="footer-brand" href="#overview">EVENT HORIZON</a>

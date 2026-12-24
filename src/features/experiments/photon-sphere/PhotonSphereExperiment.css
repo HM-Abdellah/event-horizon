@@ -1,0 +1,303 @@
+.photon-section {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 76px clamp(22px, 5.5vw, 84px) 82px;
+  border-top: 1px solid var(--line);
+}
+.photon-heading { max-width: 720px; margin-bottom: 34px; }
+.photon-heading h2 {
+  margin: 12px 0;
+  font: 500 clamp(34px, 4.5vw, 54px)/1.08 var(--display);
+  letter-spacing: -.055em;
+}
+.photon-heading > p:last-child {
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+.photon-panel {
+  display: grid;
+  grid-template-columns: minmax(260px, .78fr) minmax(0, 1.42fr);
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgb(16 23 37 / 88%), rgb(8 11 20 / 94%));
+}
+.photon-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 22px;
+  padding: clamp(20px, 3vw, 34px);
+  border-right: 1px solid var(--line);
+}
+.photon-controls-heading,
+.photon-results-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.photon-controls-heading { grid-column: 1 / -1; }
+.photon-field { min-width: 0; }
+.photon-field > label {
+  display: block;
+  margin-bottom: 9px;
+  color: #bbc6d5;
+  font-size: 11px;
+}
+.photon-number-wrap {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  border: 1px solid rgb(66 214 232 / 34%);
+  background: rgb(4 9 17 / 65%);
+}
+.photon-number-wrap:focus-within {
+  outline: 2px solid rgb(66 214 232 / 22%);
+}
+.photon-number-wrap input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 0;
+  outline: 0;
+  color: var(--white);
+  background: transparent;
+  font: 600 17px var(--mono);
+}
+.photon-number-wrap > span {
+  padding: 0 12px;
+  color: #8291a5;
+  font: 10px var(--mono);
+  white-space: nowrap;
+}
+.photon-field-help,
+.photon-field-error {
+  min-height: 30px;
+  margin: 9px 0 0;
+  color: #8190a4;
+  font-size: 10px;
+  line-height: 1.65;
+}
+.photon-field-error { min-height: 18px; color: #8290a3; }
+.photon-field-error.is-visible { color: #ffbd8a; }
+.photon-field > .photon-range-label {
+  margin: 16px 0 5px;
+  color: #b9c4d3;
+}
+.photon-range {
+  width: 100%;
+  margin: 12px 0 4px;
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+.photon-range:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 5px;
+}
+.photon-range-limits {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #77869a;
+  font: 8px var(--mono);
+}
+.photon-assumption {
+  display: flex;
+  gap: 10px;
+  margin-top: 2px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.photon-assumption p {
+  margin: 0;
+  color: #8794a7;
+  font-size: 10px;
+  line-height: 1.7;
+}
+.photon-assumption strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #d8e0eb;
+  font-weight: 500;
+}
+.photon-results { min-width: 0; padding: clamp(20px, 3vw, 34px); }
+.photon-results-topline {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  color: #8190a4;
+  font: 9px var(--mono);
+  letter-spacing: .12em;
+}
+.photon-outcome {
+  margin-top: 16px;
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--muted);
+  background: rgb(4 9 17 / 42%);
+}
+.photon-outcome--capture { border-left-color: var(--amber); }
+.photon-outcome--critical { border-left-color: var(--cyan); }
+.photon-outcome--scattering { border-left-color: #9baed0; }
+.photon-outcome--invalid { border-left-color: #8794a7; }
+.photon-outcome h3 {
+  margin: 8px 0;
+  font: 500 20px var(--display);
+}
+.photon-outcome--capture h3 { color: #f2c18e; }
+.photon-outcome--critical h3 { color: var(--cyan); }
+.photon-outcome--scattering h3 { color: #c7d7f0; }
+.photon-outcome p {
+  max-width: 620px;
+  margin: 0;
+  color: #96a3b5;
+  font-size: 11px;
+  line-height: 1.75;
+}
+.photon-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.photon-metric {
+  min-width: 0;
+  min-height: 134px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  background: rgb(4 9 17 / 42%);
+}
+.photon-metric > span {
+  color: #7e8da1;
+  font: 8px var(--mono);
+  letter-spacing: .07em;
+}
+.photon-metric h3 {
+  margin: 15px 0 8px;
+  color: #c7d1df;
+  font: 500 12px var(--display);
+}
+.photon-metric output {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--white);
+  font: 500 clamp(18px, 2vw, 25px) var(--mono);
+  letter-spacing: -.05em;
+}
+.photon-metric output small {
+  margin-left: 6px;
+  color: var(--cyan);
+  font: 9px var(--mono);
+  letter-spacing: 0;
+}
+.photon-metric p {
+  margin: 9px 0 0;
+  color: #8190a4;
+  font: 9px var(--mono);
+}
+.photon-metric-beta output { color: var(--cyan); }
+.photon-threshold {
+  margin-top: 14px;
+  padding: 18px 17px 14px;
+  border: 1px solid var(--line);
+  background: rgb(4 9 17 / 42%);
+}
+.photon-threshold-labels,
+.photon-threshold-values {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #8794a7;
+  font: 8px var(--mono);
+}
+.photon-threshold-labels span:nth-child(2),
+.photon-threshold-values span:nth-child(2) { color: var(--cyan); }
+.photon-threshold-track {
+  position: relative;
+  height: 9px;
+  margin: 17px 0 13px;
+  border: 1px solid rgb(137 149 168 / 20%);
+  background: linear-gradient(
+    90deg,
+    rgb(242 166 90 / 22%) 0 31.03%,
+    rgb(66 214 232 / 14%) 31.03% 31.8%,
+    rgb(155 174 208 / 18%) 31.8% 100%
+  );
+}
+.photon-threshold-critical {
+  position: absolute;
+  top: -6px;
+  left: 31.03%;
+  width: 1px;
+  height: 19px;
+  background: var(--cyan);
+}
+.photon-threshold-current {
+  position: absolute;
+  top: -5px;
+  width: 3px;
+  height: 17px;
+  border: 1px solid var(--space);
+  background: var(--white);
+  transform: translateX(-50%);
+}
+.photon-visual-disclaimer {
+  margin: 10px 0 0;
+  color: #637287;
+  font: 8px var(--mono);
+  letter-spacing: .06em;
+  line-height: 1.7;
+  text-align: right;
+}
+.photon-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+.photon-notes article {
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: rgb(16 23 37 / 38%);
+}
+.photon-notes h3 {
+  margin: 10px 0 8px;
+  font: 500 16px var(--display);
+}
+.photon-notes p {
+  margin: 0;
+  color: #8e9bad;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.photon-source-note {
+  margin: 18px 0 0;
+  color: #68788d;
+  font: 9px var(--mono);
+  line-height: 1.7;
+}
+@media (max-width: 900px) {
+  .photon-panel { grid-template-columns: 1fr; }
+  .photon-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .photon-controls-heading,
+  .photon-assumption { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .photon-section { padding-top: 58px; padding-bottom: 62px; }
+  .photon-heading { margin-bottom: 25px; }
+  .photon-controls,
+  .photon-results { padding: 19px; }
+  .photon-controls,
+  .photon-metrics,
+  .photon-notes { grid-template-columns: 1fr; }
+  .photon-controls-heading,
+  .photon-assumption { grid-column: auto; }
+  .photon-metric { min-height: 122px; }
+  .photon-threshold { padding-right: 12px; padding-left: 12px; }
+  .photon-threshold-labels,
+  .photon-threshold-values { font-size: 7px; }
+}
