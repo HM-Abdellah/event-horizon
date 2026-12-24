@@ -1,10 +1,11 @@
 import BlackHoleAnatomy from "../features/black-hole-anatomy/BlackHoleAnatomy";
+import BlackHoleIntroduction from "../features/black-hole-introduction/BlackHoleIntroduction";
 import SchwarzschildExplorer from "../features/experiments/schwarzschild/SchwarzschildExplorer";
 
 const navigation = [
   { label: "Overview", href: "#overview" },
+  { label: "Learn", href: "#introduction" },
   { label: "Anatomy", href: "#anatomy" },
-  { label: "Explore", href: "#explore" },
   { label: "Laboratory", href: "#laboratory" },
 ];
 
@@ -73,8 +74,8 @@ export default function App() {
             transparent mathematics, and scientific visualization.
           </p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#explore">
-              Discover the project <span aria-hidden="true">→</span>
+            <a className="button button-primary" href="#introduction">
+              Start learning <span aria-hidden="true">→</span>
             </a>
             <a className="text-link" href="#laboratory">
               Explore the laboratory
@@ -134,6 +135,8 @@ export default function App() {
           ))}
         </div>
       </section>
+
+      <BlackHoleIntroduction />
 
       <BlackHoleAnatomy />
 

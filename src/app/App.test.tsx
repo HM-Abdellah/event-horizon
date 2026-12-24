@@ -14,14 +14,24 @@ describe("App", () => {
     ).toBeTruthy();
   });
 
-  it("links the main navigation to the anatomy section", () => {
+  it("links the main navigation to the learning path and anatomy", () => {
     render(<App />);
 
+    expect(
+      screen.getByRole("link", { name: "Learn" }).getAttribute("href"),
+    ).toBe("#introduction");
     expect(
       screen.getByRole("link", { name: "Anatomy" }).getAttribute("href"),
     ).toBe("#anatomy");
     expect(
-      screen.getByRole("heading", { name: /a black hole is not a solid object/i }),
+      screen.getByRole("heading", {
+        name: /a black hole is a region of spacetime/i,
+      }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("heading", {
+        name: /a black hole is not a solid object/i,
+      }),
     ).toBeTruthy();
   });
 
@@ -33,4 +43,3 @@ describe("App", () => {
     ).toBeTruthy();
   });
 });
-

@@ -26,6 +26,9 @@ for (const viewport of responsiveViewports) {
     });
     await expect(navigation).toBeVisible();
     await expect(
+      navigation.getByRole("link", { name: "Learn" }),
+    ).toBeVisible();
+    await expect(
       navigation.getByRole("link", { name: "Laboratory" }),
     ).toBeVisible();
 
@@ -54,6 +57,32 @@ test("opens the Black Hole Anatomy section from the main navigation", async ({ p
   ).toBeVisible();
   await expect(
     page.getByRole("img", { name: /characteristic radii around a schwarzschild black hole/i }),
+  ).toBeVisible();
+});
+
+test("follows the learning path from introduction to the laboratory", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  await page.getByRole("navigation", { name: "Main navigation" })
+    .getByRole("link", { name: "Learn" })
+    .click();
+
+  await expect(
+    page.getByRole("heading", { name: "A black hole is a region of spacetime." }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Gravitational waves" }),
+  ).toBeVisible();
+
+  await page.getByRole("link", { name: /explore black hole anatomy/i }).click();
+  await expect(
+    page.getByRole("heading", { name: /a black hole is not a solid object/i }),
+  ).toBeVisible();
+
+  await page.getByRole("link", { name: /explore the schwarzschild model/i }).click();
+  await expect(
+    page.getByRole("heading", { name: "Schwarzschild Explorer" }),
   ).toBeVisible();
 });
 
@@ -89,4 +118,3 @@ test("rejects an out-of-range mass without showing stale results", async ({ page
     page.getByLabel("Schwarzschild radius in kilometres"),
   ).toHaveText("—km");
 });
-

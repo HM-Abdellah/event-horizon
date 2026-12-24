@@ -12,13 +12,12 @@ The website is deployed on GitHub Pages. Visitors can open it directly in a mode
 
 ## Current status
 
-The project has completed its Phase 0 foundation gate and is entering Phase 1 — The Black Hole Experience.
+The project has completed its Phase 0 foundation gate. Phase 1 — The Black Hole Experience — is in progress, with a connected educational path from the introductory physics to the first interactive model.
 
-The first Phase 1 experience now combines **Black Hole Anatomy** with the **Schwarzschild Explorer**.
-
-- Black Hole Anatomy explains the event horizon, photon sphere, innermost stable circular orbit (ISCO), classical singularity, and the distinction between a black hole and its surrounding accretion disk.
-- Its radial diagram shows the correct Schwarzschild ratios and is explicitly labeled as a coordinate schematic, not a perspective rendering or simulation.
-- Schwarzschild Explorer lets visitors change an idealized black hole's mass and inspect the event-horizon radius, photon-sphere radius, and semiclassical Hawking temperature.
+- **Black Hole Introduction** defines a black hole through its event horizon, explains how astronomers study black holes, and distinguishes established stellar-collapse pathways from open questions about supermassive black-hole seeds.
+- **Black Hole Anatomy** explains the event horizon, photon sphere, innermost stable circular orbit (ISCO), classical singularity, and the distinction between a black hole and its surrounding accretion disk.
+- The anatomy diagram shows the correct Schwarzschild radius ratios and is explicitly labeled as a coordinate schematic, not a perspective rendering or simulation.
+- **Schwarzschild Explorer** lets visitors change an idealized black hole's mass and inspect the event-horizon radius, photon-sphere radius, and semiclassical Hawking temperature.
 
 The calculations run in the browser through a framework-independent TypeScript Scientific Core. Every diagram states whether it is schematic or computed; no decorative artwork is presented as a physical simulation.
 
@@ -41,7 +40,7 @@ Every implemented model must state its physical scope, equations, variables, uni
 
 The current Schwarzschild model represents an ideal, spherically symmetric, non-rotating, uncharged black hole. Hawking temperature is identified as a semiclassical theoretical result, not a direct observation of an astrophysical black hole.
 
-See [the Schwarzschild model specification](docs/scientific/schwarzschild-model.md).
+See the [Black-Hole Introduction notes](docs/scientific/black-hole-introduction.md) and [Schwarzschild model specification](docs/scientific/schwarzschild-model.md).
 
 ## Development
 
