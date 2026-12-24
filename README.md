@@ -14,9 +14,9 @@ The website is deployed on GitHub Pages. Visitors can open it directly in a mode
 
 **Phase 0 — Project Foundation: completed.**  
 **Phase 1 — The Black Hole Experience: functionally accepted and closed.**  
-**Phase 2 — Interactive Physics Laboratory: first Photon Sphere Experiment implemented; full CI verification pending.**
+**Phase 2 — Interactive Physics Laboratory: first Photon Sphere Experiment implemented, tested, and deployed.**
 
-The current educational experience includes:
+The educational experience includes:
 
 - **Black Hole Introduction** defines a black hole through its event horizon, explains how astronomers study black holes, and distinguishes established stellar-collapse pathways from open questions about supermassive black-hole seeds.
 - **Black Hole Anatomy** explains the event horizon, photon sphere, innermost stable circular orbit (ISCO), classical singularity, and the distinction between a black hole and its surrounding accretion disk.
@@ -26,9 +26,11 @@ The current educational experience includes:
 
 The calculations run in the browser through a framework-independent TypeScript Scientific Core. Every diagram states whether it is schematic or computed; no decorative artwork is presented as a physical simulation.
 
-Phase 1's automated pipeline and GitHub Pages deployment passed in [GitHub Actions run #68](https://github.com/HM-Abdellah/event-horizon/actions/runs/51659433052). The project owner confirmed basic functional use on phone and desktop. Full keyboard-only and screen-reader verification remains a documented accessibility follow-up; no complete WCAG conformance claim is made.
+The first Photon Sphere Experiment release passed [GitHub Actions run #83](https://github.com/HM-Abdellah/event-horizon/actions/runs/51661534877): 0 dependency vulnerabilities, TypeScript and ESLint checks, 42 unit/component tests across 7 files, 12/12 Playwright tests, production build, artifact upload, and GitHub Pages deployment.
 
-The Photon Sphere Experiment's equations, assumptions, numerical boundary policy, reference case, and sources are documented in the [scientific specification](docs/scientific/schwarzschild-photon-sphere-experiment.md). Its initial implementation is committed; the full automated pipeline and deployment for that commit are pending. A weak-field gravitational-lensing experiment follows as a separate, explicitly bounded model. See the [Phase 2 Engineering Plan](docs/phase-2-plan.md).
+Phase 1's automated pipeline and GitHub Pages deployment previously passed in [run #68](https://github.com/HM-Abdellah/event-horizon/actions/runs/51659433052). The project owner confirmed basic functional use on phone and desktop. Full keyboard-only and screen-reader verification remains a documented accessibility follow-up; no complete WCAG conformance claim is made.
+
+The Photon Sphere Experiment's equations, assumptions, numerical boundary policy, reference case, and sources are documented in the [scientific specification](docs/scientific/schwarzschild-photon-sphere-experiment.md). Next in Phase 2 are computed-data graphs and a separate, explicitly bounded weak-field gravitational-lensing experiment. See the [Phase 2 Engineering Plan](docs/phase-2-plan.md).
 
 ## Technology
 
@@ -47,7 +49,7 @@ Python may be used separately for independent scientific verification. The publi
 
 Every implemented model must state its physical scope, equations, variables, units, assumptions, numerical limitations, and references. Visual effects must never be presented as computed scientific results unless they are actually produced by the documented model.
 
-The current Schwarzschild model represents an ideal, spherically symmetric, non-rotating, uncharged black hole. Hawking temperature is identified as a semiclassical theoretical result, not a direct observation of an astrophysical black hole.
+The current Schwarzschild models represent an ideal, spherically symmetric, non-rotating, uncharged black hole. Hawking temperature is identified as a semiclassical theoretical result, not a direct observation of an astrophysical black hole.
 
 See the [Black-Hole Introduction notes](docs/scientific/black-hole-introduction.md), [Schwarzschild model specification](docs/scientific/schwarzschild-model.md), and [Photon-Sphere Experiment specification](docs/scientific/schwarzschild-photon-sphere-experiment.md).
 
