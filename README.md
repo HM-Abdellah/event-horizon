@@ -12,7 +12,7 @@ The website is deployed on GitHub Pages. Visitors can open it directly in a mode
 
 ## Current status
 
-The project is in its foundation and first-experience stage.
+The project has completed its Phase 0 foundation gate and is entering Phase 1 — The Black Hole Experience.
 
 The first working scientific feature is the **Schwarzschild Explorer**. It lets visitors change an idealized black hole's mass and inspect:
 
@@ -45,10 +45,10 @@ See [the Schwarzschild model specification](docs/scientific/schwarzschild-model.
 
 ## Development
 
-Requirements: Node.js 24 and npm.
+Requirements: Node.js 24 and npm. The committed `package-lock.json` pins the dependency tree for reproducible installs.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
