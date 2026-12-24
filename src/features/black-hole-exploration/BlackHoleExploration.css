@@ -30,7 +30,7 @@
 .scene-topline > span:first-child { color: #d9e5f1; }
 .scene-live-dot { display: inline-block; width: 6px; height: 6px; margin: 0 8px 1px 0; border-radius: 50%; background: #69e4bb; box-shadow: 0 0 10px #69e4bb; }
 .scene-frame { position: relative; min-height: 430px; height: min(58vw, 610px); overflow: hidden; background: #050811; }
-.black-hole-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.black-hole-canvas { display: block; width: 100%; height: 100%; background: radial-gradient(ellipse at center, #101b2b, #050811 72%); cursor: grab; touch-action: none; }
 .black-hole-canvas:active { cursor: grabbing; }
 .scene-crosshair { position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; border: 1px solid rgb(221 235 248 / 22%); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
 .scene-crosshair::before, .scene-crosshair::after { position: absolute; top: 50%; left: 50%; background: rgb(221 235 248 / 26%); content: ""; transform: translate(-50%, -50%); }
@@ -67,7 +67,8 @@
 @media (max-width: 460px) {
   .exploration-copy h1 { font-size: clamp(39px, 11vw, 54px); }
   .exploration-description { font-size: 12px; }
-  .scene-topline { padding: 12px; font-size: 7px; }
+  .scene-topline { flex-wrap: wrap; padding: 12px; font-size: 7px; }
+  .scene-topline > span:last-child { font-size: 7px; }
   .scene-frame { min-height: 310px; height: 88vw; }
   .scene-controls { gap: 5px; padding: 9px; }
   .scene-control { min-height: 36px; padding: 0 8px; font-size: 9px; }
