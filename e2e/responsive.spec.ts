@@ -112,7 +112,9 @@ test("updates Schwarzschild outputs when the mass changes", async ({ page }) => 
   ).toContainText("59.07");
 
   await expect(
-    page.getByLabel("Photon-sphere radius in kilometres"),
+    page
+      .locator("#laboratory")
+      .getByLabel("Photon-sphere radius in kilometres"),
   ).toContainText("88.6");
 });
 
