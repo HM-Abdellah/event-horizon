@@ -44,6 +44,17 @@ for (const viewport of responsiveViewports) {
   });
 }
 
+test("provides a visible keyboard skip link to the main content", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+
+  const skipLink = page.getByRole("link", { name: "Skip to main content" });
+  await expect(skipLink).toBeFocused();
+  await expect(skipLink).toBeVisible();
+  await skipLink.click();
+  await expect(page).toHaveURL(/#overview$/);
+});
+
 test("opens the Black Hole Anatomy section from the main navigation", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
