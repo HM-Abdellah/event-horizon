@@ -14,6 +14,17 @@ describe("App", () => {
     ).toBeTruthy();
   });
 
+  it("links the main navigation to the anatomy section", () => {
+    render(<App />);
+
+    expect(
+      screen.getByRole("link", { name: "Anatomy" }).getAttribute("href"),
+    ).toBe("#anatomy");
+    expect(
+      screen.getByRole("heading", { name: /a black hole is not a solid object/i }),
+    ).toBeTruthy();
+  });
+
   it("clearly distinguishes conceptual artwork from a simulation", () => {
     render(<App />);
 
@@ -22,3 +33,4 @@ describe("App", () => {
     ).toBeTruthy();
   });
 });
+
