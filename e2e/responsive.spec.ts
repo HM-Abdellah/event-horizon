@@ -41,6 +41,22 @@ for (const viewport of responsiveViewports) {
   });
 }
 
+test("opens the Black Hole Anatomy section from the main navigation", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  await page.getByRole("navigation", { name: "Main navigation" })
+    .getByRole("link", { name: "Anatomy" })
+    .click();
+
+  await expect(
+    page.getByRole("heading", { name: /a black hole is not a solid object/i }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("img", { name: /characteristic radii around a schwarzschild black hole/i }),
+  ).toBeVisible();
+});
+
 test("updates Schwarzschild outputs when the mass changes", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
@@ -73,3 +89,4 @@ test("rejects an out-of-range mass without showing stale results", async ({ page
     page.getByLabel("Schwarzschild radius in kilometres"),
   ).toHaveText("—km");
 });
+
