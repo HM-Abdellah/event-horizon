@@ -1,0 +1,75 @@
+import { expect, test } from "@playwright/test";
+
+const responsiveViewports = [
+  { width: 320, height: 740, label: "small mobile" },
+  { width: 360, height: 780, label: "mobile" },
+  { width: 390, height: 844, label: "large mobile" },
+  { width: 768, height: 1024, label: "tablet portrait" },
+  { width: 1024, height: 768, label: "tablet landscape" },
+  { width: 1440, height: 900, label: "desktop" },
+];
+
+for (const viewport of responsiveViewports) {
+  test(`renders without horizontal overflow on ${viewport.label}`, async ({ page }) => {
+    await page.setViewportSize({
+      width: viewport.width,
+      height: viewport.height,
+    });
+    await page.goto("/");
+
+    await expect(
+      page.getByRole("heading", { name: /beyond the event horizon/i }),
+    ).toBeVisible();
+
+    const navigation = page.getByRole("navigation", {
+      name: "Main navigation",
+    });
+    await expect(navigation).toBeVisible();
+    await expect(
+      navigation.getByRole("link", { name: "Laboratory" }),
+    ).toBeVisible();
+
+    const dimensions = await page.evaluate(() => ({
+      viewportWidth: document.documentElement.clientWidth,
+      documentWidth: document.documentElement.scrollWidth,
+    }));
+
+    expect(
+      dimensions.documentWidth,
+      `unexpected horizontal overflow at ${viewport.width}px`,
+    ).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
+  });
+}
+
+test("updates Schwarzschild outputs when the mass changes", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+
+  const massInput = page.getByLabel(/mass in nominal solar units/i);
+  await massInput.fill("20");
+
+  await expect(
+    page.getByLabel("Schwarzschild radius in kilometres"),
+  ).toContainText("59.07");
+
+  await expect(
+    page.getByLabel("Photon-sphere radius in kilometres"),
+  ).toContainText("88.6");
+});
+
+test("rejects an out-of-range mass without showing stale results", async ({ page }) => {
+  await page.goto("/");
+
+  const massInput = page.getByLabel(/mass in nominal solar units/i);
+  await massInput.fill("-5");
+
+  await expect(
+    page.getByRole("status").filter({
+      hasText: /enter a finite mass between/i,
+    }),
+  ).toBeVisible();
+
+  await expect(
+    page.getByLabel("Schwarzschild radius in kilometres"),
+  ).toHaveText("—km");
+});
