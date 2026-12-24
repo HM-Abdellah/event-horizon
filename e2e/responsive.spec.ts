@@ -104,7 +104,7 @@ test("updates Schwarzschild outputs when the mass changes", async ({ page }) => 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
 
-  const massInput = page.getByLabel(/mass in nominal solar units/i);
+  const massInput = page.locator("#black-hole-mass");
   await massInput.fill("20");
 
   await expect(
@@ -119,7 +119,7 @@ test("updates Schwarzschild outputs when the mass changes", async ({ page }) => 
 test("rejects an out-of-range mass without showing stale results", async ({ page }) => {
   await page.goto("/");
 
-  const massInput = page.getByLabel(/mass in nominal solar units/i);
+  const massInput = page.locator("#black-hole-mass");
   await massInput.fill("-5");
 
   await expect(
