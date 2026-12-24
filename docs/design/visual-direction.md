@@ -1,51 +1,55 @@
 # Visual Direction
 
 **Direction:** Cinematic Space × Futuristic Observatory  
-**Status:** Accepted visual direction; detailed tokens and components will be refined during implementation.
+**Status:** Foundation tokens and responsive navigation implemented; feature-specific components are refined as the product grows.
 
 ## Experience intent
 
 EVENT HORIZON should feel like an advanced scientific observatory: atmospheric and visually compelling, while remaining usable as a serious computational learning environment.
 
 The interface combines:
-- Cinematic depth, restrained glow, and carefully directed motion.
-- Observatory-inspired data panels, controls, and scientific readouts.
-- Clear hierarchy, readable typography, and low visual clutter.
+- Cinematic depth and restrained glow.
+- Observatory-inspired readouts, controls, and data panels.
+- Clear hierarchy and readable mathematics.
+- Visual effects that explain state or spatial relationships instead of competing with the science.
 
-## Initial palette
+## Design tokens
 
-| Role | Color |
+The initial shared tokens are maintained in `src/styles/tokens.css`.
+
+| Token role | Value |
 |---|---|
 | Deep Space | #080B14 |
-| Nebula Navy | #111827 |
+| Nebula Navy | #101725 |
 | Observatory Cyan | #42D6E8 |
 | Cosmic Amber | #F2A65A |
 | Stellar White | #E8EDF5 |
 | Muted Data | #8995A8 |
 
-These are initial design tokens, not a requirement to use every color in every component.
+The same file defines font stacks, content width, page gutter, minimum touch-target sizing, and motion timing. Components should consume shared tokens rather than copy brand values.
 
-## Typography direction
+## Typography
 
-- Headings: Space Grotesk
-- Body: Inter
-- Scientific values and notation: IBM Plex Mono
+- Display headings: Space Grotesk with system fallbacks.
+- Body: Inter with system fallbacks.
+- Scientific values: IBM Plex Mono with system monospace fallbacks.
 
-Font loading must be resilient: provide system fallbacks and avoid making the application unusable when an external font cannot load.
-
-## Motion and effects
-
-Use motion to communicate state, spatial relationships, and scientific behavior. Prefer restrained transitions, purposeful camera movement, and data-driven animation.
-
-Respect `prefers-reduced-motion`. Avoid effects that obscure labels, equations, controls, or data.
+External font loading is an enhancement, not a runtime requirement. The site remains readable if the font provider is unavailable.
 
 ## Responsive composition
 
-- Desktop may use broad multi-panel compositions around a central visualization.
-- Tablet should reorganize panels according to available width.
-- Mobile should prioritize the visualization and expose controls through compact, touch-friendly sections.
-- Never force a desktop control panel into an unreadable narrow column.
+- Desktop can use broad, multi-panel compositions around a central visualization.
+- Tablet reorganizes panels according to available width.
+- Mobile navigation remains visible and uses a second row rather than disappearing.
+- Feature controls stack vertically on narrow viewports.
+- Content must not create unintended horizontal scrolling at 320px and above.
+
+Responsive browser checks cover 320px, 360px, 390px, 768px, 1024px, and 1440px.
+
+## Motion and accessibility
+
+Use motion to communicate state and spatial relationships. Respect `prefers-reduced-motion`. Preserve visible keyboard focus, semantic labels, sufficient contrast, and touch-friendly controls. Avoid effects that obscure equations, labels, or results.
 
 ## Scientific honesty
 
-Decorative space imagery must be distinguishable from computed scientific output. Every scientific visualization must identify the model or clearly state when it is illustrative.
+Decorative artwork must be distinguished from computed scientific output. Each scientific visualization must name its model and state whether it is schematic, illustrative, or calculated.
