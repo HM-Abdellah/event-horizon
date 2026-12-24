@@ -1,22 +1,27 @@
 # Scientific Core Principles
 
-**Status:** Initial engineering principles. Exact constants, formulas, domains, and tolerances must be specified and verified per model before implementation.
+**Status:** Implemented initial Schwarzschild model; principles apply to future scientific features.
 
 ## Separation of concerns
 
-Scientific calculations belong in framework-independent TypeScript modules. React components collect inputs and present outputs; visualization code renders supplied data and must not independently reimplement physics.
+Scientific calculations belong in framework-independent TypeScript modules. React components collect and validate user-facing inputs, then display outputs. Visualization code renders supplied data and must not independently reimplement physics.
 
-## Units
+The current model lives under `src/scientific-core/`. It is deliberately independent from React and CSS.
+
+## Units and parameter conventions
 
 - Use SI units internally unless a model explicitly requires another convention.
 - Make input and output units explicit.
 - Convert user-facing values at well-defined boundaries.
 - Include units in labels, exported data, and documentation.
-- Test conversion functions independently.
+- Test unit conversions independently.
+- Never silently mix a nominal conversion constant with a measured physical quantity.
+
+For the first Schwarzschild feature, the user-facing nominal solar-mass input is converted directly to the gravitational parameter \(GM\) through the IAU nominal solar mass parameter. The model functions operate on \(GM\), with radius outputs in metres and temperature in kelvin.
 
 ## Numerical representation
 
-JavaScript `number` uses IEEE 754 binary64 floating-point arithmetic. It is the initial default for classical calculations, not a claim that every future model can be safely implemented with ordinary floating-point arithmetic.
+JavaScript `number` uses IEEE 754 binary64 floating-point arithmetic. It is the initial default for the current classical model, not a claim that every future model can be safely implemented with ordinary floating-point arithmetic.
 
 Document numerical domains, tolerances, conditioning concerns, and known limitations. Introduce higher precision or specialized numerical methods only when a demonstrated model requirement justifies them.
 
@@ -40,15 +45,15 @@ Use multiple independent checks where appropriate:
 5. Boundary and invalid-input tests.
 6. Numerical tolerance and regression tests.
 
-Do not treat agreement between two implementations as proof if both reproduce the same mistaken formula or assumption.
+Agreement between two implementations is not proof if both reproduce the same mistaken formula or assumption.
 
-## Initial Schwarzschild model scope
+## Current model boundary
 
-The first planned experiment concerns an idealized Schwarzschild black hole: non-rotating and uncharged, described by the relevant classical spacetime model.
+The current Scientific Core contains only the initial ideal Schwarzschild model: non-rotating, uncharged, and spherically symmetric.
 
-Candidate outputs include:
+It implements:
 - Schwarzschild radius.
 - Photon-sphere radius.
-- Hawking temperature, clearly identified as a semiclassical theoretical result.
+- Hawking temperature, identified as a semiclassical theoretical result.
 
-Each formula, constant, unit, assumption, and test reference must be reviewed before implementation. Do not imply that this initial model describes rotating or charged black holes.
+It does not yet implement Kerr geometry, geodesic integration, photon ray tracing, accretion-disk dynamics, or quantum-gravity corrections. Those require separate specifications and validation before implementation.
