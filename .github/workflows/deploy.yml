@@ -15,6 +15,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -27,12 +29,17 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Preserve generated npm lockfile
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: event-horizon-package-lock
-          path: package-lock.json
-          retention-days: 1
+      - name: Commit generated npm lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if git diff --cached --quiet; then
+            echo "package-lock.json is already committed"
+          else
+            git commit -m "chore: commit reproducible npm lockfile"
+            git push origin HEAD:main
+          fi
 
       - name: Audit dependencies
         run: npm audit --audit-level=moderate
