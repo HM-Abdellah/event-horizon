@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { PointerEvent } from "react";
 import "./BlackHoleExploration.css";
 
 type RegionId = "horizon" | "photon-sphere" | "isco" | "disk";
@@ -18,7 +19,7 @@ const REGIONS: Region[] = [
     name: "Event horizon",
     shortName: "EVENT HORIZON",
     description:
-      "The boundary beyond which future-directed paths cannot return to distant observers. In this Schwarzschild model, its radius is one gravitational radius unit.",
+      "The boundary beyond which future-directed paths cannot return to distant observers. In this Schwarzschild model, its radius is normalized to one Schwarzschild radius.",
     radius: 1,
     color: "#f2a65a",
   },
@@ -70,7 +71,7 @@ const PARTICLES: Particle[] = Array.from({ length: 620 }, (_, index) => {
   };
 
   return {
-    radius: 2.85 + pseudoRandom(seed) * 2.35,
+    radius: 3.15 + pseudoRandom(seed) * 2.05,
     angle: pseudoRandom(seed * 2.17) * Math.PI * 2,
     height: (pseudoRandom(seed * 3.31) - 0.5) * 0.12,
     speed: 0.12 + pseudoRandom(seed * 4.73) * 0.2,
@@ -87,7 +88,7 @@ const STARS = Array.from({ length: 180 }, (_, index) => {
   };
 
   return {
-    x: pseudoRandom(seed) ,
+    x: pseudoRandom(seed),
     y: pseudoRandom(seed * 2.3),
     radius: 0.35 + pseudoRandom(seed * 4.1) * 1.15,
     alpha: 0.2 + pseudoRandom(seed * 5.7) * 0.6,
@@ -179,26 +180,22 @@ export default function BlackHoleExploration() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cameraRef = useRef({ yaw: -0.28, pitch: 0.94, zoom: 1 });
   const dragRef = useRef({ active: false, x: 0, y: 0 });
-  const settingsRef = useRef({ autoRotate: true, showMarkers: true });
+  const settingsRef = useRef({ autoRotate: true, showMarkers: true, selectedRegion: "photon-sphere" as RegionId });
   const [selectedRegion, setSelectedRegion] = useState<RegionId>("photon-sphere");
-  const [autoRotate, setAutoRotate] = useState(true);
+  const [autoRotate, setAutoRotate] = useState(
+    () => !(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false),
+  );
   const [showMarkers, setShowMarkers] = useState(true);
   const [zoom, setZoom] = useState(1);
 
   useEffect(() => {
-    settingsRef.current = { autoRotate, showMarkers };
-  }, [autoRotate, showMarkers]);
+    settingsRef.current = { autoRotate, showMarkers, selectedRegion };
+  }, [autoRotate, showMarkers, selectedRegion]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
-
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    if (reducedMotion) {
-      settingsRef.current.autoRotate = false;
-      setAutoRotate(false);
-    }
 
     let frameId = 0;
     let width = 0;
@@ -343,8 +340,12 @@ export default function BlackHoleExploration() {
       drawParticles(true);
 
       if (settingsRef.current.showMarkers) {
-        drawRing(context, 1.5, camera.yaw, camera.pitch, distance, focalLength, centerX, centerY, "#42d6e8", 0.9);
-        drawRing(context, 3, camera.yaw, camera.pitch, distance, focalLength, centerX, centerY, "#a9b8d0", 0.46);
+        drawRing(context, 1.5, camera.yaw, camera.pitch, distance, focalLength, centerX, centerY, "#42d6e8", 0.58);
+        drawRing(context, 3, camera.yaw, camera.pitch, distance, focalLength, centerX, centerY, "#a9b8d0", 0.38);
+        const selectedMarker = REGIONS.find((region) => region.id === settingsRef.current.selectedRegion);
+        if (selectedMarker) {
+          drawRing(context, selectedMarker.radius, camera.yaw, camera.pitch, distance, focalLength, centerX, centerY, selectedMarker.color, 0.96);
+        }
       }
 
       const vignette = context.createRadialGradient(
@@ -375,9 +376,9 @@ export default function BlackHoleExploration() {
     cameraRef.current.zoom = zoom;
   }, [zoom]);
 
-  const selected = REGIONS.find((region) => region.id === selectedRegion) ?? REGIONS[1];
+  const selected = REGIONS.find((region) => region.id === selectedRegion) ?? REGIONS[0]!;
 
-  const handlePointerDown = (event: React.PointerEvent<HTMLCanvasElement>) => {
+  const handlePointerDown = (event: PointerEvent<HTMLCanvasElement>) => {
     dragRef.current = { active: true, x: event.clientX, y: event.clientY };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
