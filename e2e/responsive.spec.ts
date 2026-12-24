@@ -179,3 +179,36 @@ test("updates the weak-field lensing estimate and approximation guidance", async
     lensing.getByRole("status", { name: "Approximation validity guidance" }),
   ).toContainText("Outside conservative reference range");
 });
+
+test("lets visitors explore scene controls and select a Schwarzschild region", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const canvas = page.getByLabel(/interactive three-dimensional schematic/i);
+  await canvas.focus();
+  await expect(canvas).toBeFocused();
+  await canvas.press("ArrowRight");
+  await canvas.press("Home");
+
+  await expect(page.getByRole("button", { name: "Pause orbit" })).toBeVisible();
+  await page.getByRole("button", { name: "Pause orbit" }).click();
+  await expect(page.getByRole("button", { name: "Auto orbit" })).toHaveAttribute("aria-pressed", "false");
+
+  await page.getByRole("button", { name: "EVENT HORIZON" }).click();
+  await expect(
+    page.getByRole("region", { name: /beyond the event horizon/i })
+      .getByRole("heading", { name: "Event horizon", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("1.0 rₛ")).toBeVisible();
+
+  await page.getByRole("button", { name: "Hide orbits" }).click();
+  await expect(page.getByRole("button", { name: "Show orbits" })).toHaveAttribute("aria-pressed", "false");
+
+  const zoom = page.getByRole("slider", { name: "Scene zoom" });
+  await zoom.focus();
+  await zoom.press("ArrowRight");
+  await expect(zoom).toHaveValue("1.01");
+
+  await page.getByRole("button", { name: /reset view/i }).click();
+  await expect(zoom).toHaveValue("1");
+});

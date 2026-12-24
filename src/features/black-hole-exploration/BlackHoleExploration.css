@@ -1,0 +1,84 @@
+.black-hole-exploration {
+  position: relative;
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 88px) clamp(22px, 5.5vw, 84px) 76px;
+  overflow: hidden;
+}
+.black-hole-exploration::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 720px;
+  background: radial-gradient(ellipse at 67% 42%, rgb(27 65 88 / 25%), transparent 65%);
+  content: "";
+  pointer-events: none;
+}
+.exploration-copy { max-width: 760px; margin-bottom: 34px; }
+.exploration-copy .eyebrow { margin-bottom: 18px; }
+.exploration-copy h1 {
+  margin: 0 0 18px;
+  font: 500 clamp(42px, 6.4vw, 78px)/1.02 var(--display);
+  letter-spacing: -.075em;
+}
+.exploration-copy h1 span { color: var(--cyan); }
+.exploration-description { max-width: 620px; margin: 0; color: #aab5c6; font-size: 14px; line-height: 1.85; }
+.exploration-stage { border: 1px solid rgb(132 167 196 / 22%); background: linear-gradient(145deg, rgb(13 21 34 / 96%), rgb(5 9 16 / 98%)); box-shadow: 0 24px 90px rgb(0 0 0 / 28%); }
+.scene-topline { display: flex; justify-content: space-between; gap: 14px; padding: 15px 18px; border-bottom: 1px solid var(--line); color: #8292a8; font: 9px var(--mono); letter-spacing: .1em; }
+.scene-topline > span:first-child { color: #d9e5f1; }
+.scene-live-dot { display: inline-block; width: 6px; height: 6px; margin: 0 8px 1px 0; border-radius: 50%; background: #69e4bb; box-shadow: 0 0 10px #69e4bb; }
+.scene-frame { position: relative; min-height: 430px; height: min(58vw, 610px); overflow: hidden; background: #050811; }
+.black-hole-canvas { display: block; width: 100%; height: 100%; background: radial-gradient(ellipse at center, #101b2b, #050811 72%); cursor: grab; touch-action: none; }
+.black-hole-canvas:active { cursor: grabbing; }
+.black-hole-canvas:focus-visible { outline: 2px solid var(--cyan); outline-offset: -5px; }
+.scene-crosshair { position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; border: 1px solid rgb(221 235 248 / 22%); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.scene-crosshair::before, .scene-crosshair::after { position: absolute; top: 50%; left: 50%; background: rgb(221 235 248 / 26%); content: ""; transform: translate(-50%, -50%); }
+.scene-crosshair::before { width: 30px; height: 1px; }
+.scene-crosshair::after { width: 1px; height: 30px; }
+.scene-coordinate { position: absolute; color: rgb(185 202 220 / 60%); font: 8px var(--mono); letter-spacing: .12em; pointer-events: none; }
+.scene-coordinate-top { top: 18px; left: 20px; }
+.scene-coordinate-bottom { bottom: 17px; left: 20px; }
+.scene-scale { position: absolute; right: 20px; bottom: 17px; display: flex; align-items: center; gap: 8px; color: rgb(185 202 220 / 60%); font: 8px var(--mono); letter-spacing: .1em; pointer-events: none; }
+.scene-scale span { width: 7px; height: 7px; border: 1px solid var(--amber); border-radius: 50%; box-shadow: 0 0 9px rgb(242 166 90 / 55%); }
+.scene-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 15px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.scene-control { display: inline-flex; min-height: 38px; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid transparent; color: #9aa9bb; background: transparent; font: 10px var(--mono); cursor: pointer; transition: color .18s ease, border-color .18s ease, background .18s ease; }
+.scene-control:hover, .scene-control.is-active { border-color: rgb(66 214 232 / 25%); color: var(--cyan); background: rgb(66 214 232 / 5%); }
+.scene-control > span { font-size: 13px; }
+.zoom-control { display: flex; min-height: 38px; align-items: center; gap: 12px; margin-left: auto; padding: 0 10px; color: #8999ad; font: 9px var(--mono); }
+.zoom-control input { width: 112px; accent-color: var(--cyan); cursor: pointer; }
+.reset-control { color: #c2cad6; }
+.region-explorer { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 18px; padding: 18px; }
+.region-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; }
+.region-button { display: flex; min-height: 44px; align-items: center; gap: 9px; padding: 0 11px; border: 1px solid var(--line); color: #8999ad; background: rgb(255 255 255 / 1%); font: 9px var(--mono); text-align: left; cursor: pointer; transition: border-color .18s ease, color .18s ease, background .18s ease; }
+.region-button:hover, .region-button.is-selected { border-color: rgb(66 214 232 / 42%); color: #e7f2fa; background: rgb(66 214 232 / 6%); }
+.region-dot { flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 8px currentColor; }
+.region-detail { min-height: 112px; padding: 2px 4px 2px 18px; border-left: 1px solid var(--line); }
+.region-detail-heading { display: flex; justify-content: space-between; gap: 12px; color: var(--cyan); font: 8px var(--mono); letter-spacing: .12em; }
+.region-detail h2 { margin: 12px 0 7px; font: 500 19px var(--display); }
+.region-detail p { max-width: 560px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
+.scene-disclaimer { margin: 13px 0 0; color: #68788d; font: 8px/1.7 var(--mono); letter-spacing: .04em; }
+@media (max-width: 700px) {
+  .black-hole-exploration { padding-top: 48px; padding-bottom: 55px; }
+  .scene-frame { min-height: 350px; height: 75vw; max-height: 490px; }
+  .region-explorer { grid-template-columns: 1fr; gap: 16px; padding: 13px; }
+  .region-detail { min-height: 0; padding: 13px 2px 2px; border-top: 1px solid var(--line); border-left: 0; }
+}
+@media (max-width: 460px) {
+  .exploration-copy h1 { font-size: clamp(39px, 11vw, 54px); }
+  .exploration-description { font-size: 12px; }
+  .scene-topline { flex-wrap: wrap; padding: 12px; font-size: 7px; }
+  .scene-topline > span:last-child { font-size: 7px; }
+  .scene-frame { min-height: 310px; height: 88vw; }
+  .scene-controls { gap: 5px; padding: 9px; }
+  .scene-control { min-height: 36px; padding: 0 8px; font-size: 9px; }
+  .zoom-control { order: 2; width: 100%; margin-left: 0; padding: 0 8px; }
+  .zoom-control input { flex: 1; }
+  .region-selector { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .region-button { min-height: 42px; gap: 6px; padding: 0 7px; font-size: 8px; }
+  .scene-coordinate { font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-control, .region-button { transition: none; }
+}

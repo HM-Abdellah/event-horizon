@@ -1,8 +1,15 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 
 describe("App", () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
   it("renders the project identity and scientific purpose", () => {
     render(<App />);
 
@@ -35,11 +42,11 @@ describe("App", () => {
     ).toBeTruthy();
   });
 
-  it("clearly distinguishes conceptual artwork from a simulation", () => {
+  it("clearly distinguishes the interactive visual model from physical simulations", () => {
     render(<App />);
 
     expect(
-      screen.getByText(/not a physical simulation/i),
+      screen.getByText(/not a fluid simulation or relativistic ray-tracing result/i),
     ).toBeTruthy();
   });
 });

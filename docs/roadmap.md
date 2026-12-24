@@ -30,6 +30,18 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 - [x] Project owner confirmed basic functional use on phone and desktop, including phone portrait/landscape orientation.
 - [ ] Deferred follow-up: complete keyboard-only and screen-reader verification. No full WCAG conformance claim is made.
 
+## Phase 1.1 — Immersive Exploration Experience
+
+**Status: Initial implementation created; automated and manual acceptance pending.** See [the 3D exploration experience specification](experience/3d-black-hole-exploration.md).
+
+- [x] Make an interactive black-hole scene the primary entry point.
+- [x] Add pointer-driven camera orbit, zoom, automatic orbit toggle, and reset.
+- [x] Add selectable Schwarzschild regions with explanatory content and reference radii.
+- [x] Add a responsive canvas renderer, reduced-motion handling, and mobile-oriented control layout.
+- [x] Document the rendering method and explicitly distinguish visual illustration from physical simulation.
+- [ ] Verify TypeScript, ESLint, unit/component tests, production build, and Playwright in CI.
+- [ ] Manually inspect the scene and interactions on phone and desktop, including keyboard and reduced-motion behavior.
+
 ## Phase 2 — Interactive Physics Laboratory
 
 **Status: In progress — first Photon Sphere Experiment implemented, automated-tested, and deployed.** See [Phase 2 Engineering Plan](phase-2-plan.md).
