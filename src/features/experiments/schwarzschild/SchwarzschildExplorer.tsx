@@ -156,7 +156,7 @@ export default function SchwarzschildExplorer() {
             <article className="result-card">
               <span className="result-index">01 / EVENT HORIZON</span>
               <h3>Schwarzschild radius</h3>
-              <output>
+              <output aria-label="Schwarzschild radius in kilometres">
                 {properties
                   ? formatNumber(properties.schwarzschildRadiusMeters / 1_000)
                   : "—"}
@@ -168,7 +168,7 @@ export default function SchwarzschildExplorer() {
             <article className="result-card">
               <span className="result-index">02 / PHOTON ORBIT</span>
               <h3>Photon-sphere radius</h3>
-              <output>
+              <output aria-label="Photon-sphere radius in kilometres">
                 {properties
                   ? formatNumber(properties.photonSphereRadiusMeters / 1_000)
                   : "—"}
@@ -180,7 +180,7 @@ export default function SchwarzschildExplorer() {
             <article className="result-card result-card-temperature">
               <span className="result-index">03 / SEMICLASSICAL RESULT</span>
               <h3>Hawking temperature</h3>
-              <output>
+              <output aria-label="Hawking temperature in kelvin">
                 {properties
                   ? formatTemperature(properties.hawkingTemperatureKelvin)
                   : "—"}
