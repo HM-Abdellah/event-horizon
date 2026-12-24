@@ -26,13 +26,13 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 - [x] Responsive browser coverage and component tests for the anatomy and introduction sections.
 - [x] Source-level review of content, navigation, responsive implementation, and accessibility foundations; keyboard skip navigation added.
 - [x] Phase 1 acceptance review documented.
-- [x] Current automated pipeline and GitHub Pages deployment passed in Actions run #68.
+- [x] Automated pipeline and GitHub Pages deployment passed in Actions run #68.
 - [x] Project owner confirmed basic functional use on phone and desktop, including phone portrait/landscape orientation.
 - [ ] Deferred follow-up: complete keyboard-only and screen-reader verification. No full WCAG conformance claim is made.
 
 ## Phase 2 — Interactive Physics Laboratory
 
-**Status: In progress — first Photon Sphere Experiment implementation committed; CI verification pending.** See [Phase 2 Engineering Plan](phase-2-plan.md).
+**Status: In progress — first Photon Sphere Experiment implemented, automated-tested, and deployed.** See [Phase 2 Engineering Plan](phase-2-plan.md).
 
 - [x] Review the Schwarzschild null-geodesic effective potential and derive the photon-sphere critical impact parameter.
 - [x] Document the photon-sphere experiment's equations, assumptions, input domain, floating-point boundary behavior, reference case, and sources in [its scientific specification](scientific/schwarzschild-photon-sphere-experiment.md).
@@ -40,9 +40,10 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 - [x] Add unit tests for reference values, scaling, threshold behavior, invalid inputs, and mass-independent classification.
 - [x] Build the responsive Photon Sphere Experiment UI with mass and dimensionless impact-parameter controls; no synthetic photon paths are presented.
 - [x] Add component and responsive browser coverage for the new experiment.
-- [ ] Verify the complete automated pipeline and GitHub Pages deployment for the implementation commit.
+- [x] Verify dependency audit, TypeScript, ESLint, unit/component tests, production build, Playwright, artifact upload, and GitHub Pages deployment in [Actions run #83](https://github.com/HM-Abdellah/event-horizon/actions/runs/51661534877).
 - [ ] Add interactive graphs that expose computed data and remain usable on mobile and with assistive technology.
 - [ ] Add a clearly scoped weak-field gravitational-lensing experiment.
+- [ ] Complete the broader Phase 2 acceptance review, including manual accessibility verification of new experiment controls and outputs.
 
 ## Phase 3 — Relativistic Simulation
 
