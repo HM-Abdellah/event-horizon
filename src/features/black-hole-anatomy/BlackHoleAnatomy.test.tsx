@@ -9,10 +9,10 @@ describe("BlackHoleAnatomy", () => {
     expect(
       screen.getByRole("heading", { name: /a black hole is not a solid object/i }),
     ).toBeTruthy();
-    expect(screen.getByText("Event horizon")).toBeTruthy();
-    expect(screen.getByText("Photon sphere")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Event horizon" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Photon sphere" })).toBeTruthy();
     expect(screen.getByText("Innermost stable circular orbit")).toBeTruthy();
-    expect(screen.getByText("Classical singularity")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Classical singularity" })).toBeTruthy();
     expect(screen.getByText(/rₚₕ = 3GM \/ c² = 1.5 rₛ/)).toBeTruthy();
     expect(screen.getByText(/rISCO = 6GM \/ c² = 3 rₛ/)).toBeTruthy();
   });
