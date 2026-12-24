@@ -14,7 +14,7 @@ The website is deployed on GitHub Pages. Visitors can open it directly in a mode
 
 **Phase 0 — Project Foundation: completed.**  
 **Phase 1 — The Black Hole Experience: functionally accepted and closed.**  
-**Phase 2 — Interactive Physics Laboratory: scientific contract for its first experiment completed; implementation is next.**
+**Phase 2 — Interactive Physics Laboratory: first Photon Sphere Experiment implemented; full CI verification pending.**
 
 The current educational experience includes:
 
@@ -22,12 +22,13 @@ The current educational experience includes:
 - **Black Hole Anatomy** explains the event horizon, photon sphere, innermost stable circular orbit (ISCO), classical singularity, and the distinction between a black hole and its surrounding accretion disk.
 - The anatomy diagram shows the correct Schwarzschild radius ratios and is explicitly labeled as a coordinate schematic, not a perspective rendering or simulation.
 - **Schwarzschild Explorer** lets visitors change an idealized black hole's mass and inspect the event-horizon radius, photon-sphere radius, and semiclassical Hawking temperature.
+- **Photon Sphere Experiment** lets visitors vary black-hole mass and the dimensionless impact parameter, then inspect the calculated photon-sphere radius, critical impact parameter, selected impact parameter, and capture/critical/scattering classification. It is an analytical classifier, not a photon-trajectory integrator.
 
 The calculations run in the browser through a framework-independent TypeScript Scientific Core. Every diagram states whether it is schematic or computed; no decorative artwork is presented as a physical simulation.
 
 Phase 1's automated pipeline and GitHub Pages deployment passed in [GitHub Actions run #68](https://github.com/HM-Abdellah/event-horizon/actions/runs/51659433052). The project owner confirmed basic functional use on phone and desktop. Full keyboard-only and screen-reader verification remains a documented accessibility follow-up; no complete WCAG conformance claim is made.
 
-Phase 2 begins with a dedicated Photon Sphere Experiment using the Schwarzschild critical impact parameter. Its equations, assumptions, numerical boundary policy, reference case, and sources are documented in the [Photon-Sphere Experiment Scientific Specification](docs/scientific/schwarzschild-photon-sphere-experiment.md). The next step is implementation in the Scientific Core and React feature UI. A weak-field gravitational-lensing experiment follows as a separate, explicitly bounded model. See the [Phase 2 Engineering Plan](docs/phase-2-plan.md).
+The Photon Sphere Experiment's equations, assumptions, numerical boundary policy, reference case, and sources are documented in the [scientific specification](docs/scientific/schwarzschild-photon-sphere-experiment.md). Its initial implementation is committed; the full automated pipeline and deployment for that commit are pending. A weak-field gravitational-lensing experiment follows as a separate, explicitly bounded model. See the [Phase 2 Engineering Plan](docs/phase-2-plan.md).
 
 ## Technology
 
