@@ -12,7 +12,11 @@ The website is deployed on GitHub Pages. Visitors can open it directly in a mode
 
 ## Current status
 
-The project has completed its Phase 0 foundation gate. Phase 1 — The Black Hole Experience — is in progress, with a connected educational path from the introductory physics to the first interactive model.
+**Phase 0 — Project Foundation: completed.**  
+**Phase 1 — The Black Hole Experience: functionally accepted and closed.**  
+**Phase 2 — Interactive Physics Laboratory: planning baseline established; implementation has not started.**
+
+The current educational experience includes:
 
 - **Black Hole Introduction** defines a black hole through its event horizon, explains how astronomers study black holes, and distinguishes established stellar-collapse pathways from open questions about supermassive black-hole seeds.
 - **Black Hole Anatomy** explains the event horizon, photon sphere, innermost stable circular orbit (ISCO), classical singularity, and the distinction between a black hole and its surrounding accretion disk.
@@ -20,6 +24,10 @@ The project has completed its Phase 0 foundation gate. Phase 1 — The Black Hol
 - **Schwarzschild Explorer** lets visitors change an idealized black hole's mass and inspect the event-horizon radius, photon-sphere radius, and semiclassical Hawking temperature.
 
 The calculations run in the browser through a framework-independent TypeScript Scientific Core. Every diagram states whether it is schematic or computed; no decorative artwork is presented as a physical simulation.
+
+Phase 1's automated pipeline and GitHub Pages deployment passed in [GitHub Actions run #68](https://github.com/HM-Abdellah/event-horizon/actions/runs/51659433052). The project owner confirmed basic functional use on phone and desktop. Full keyboard-only and screen-reader verification remains a documented accessibility follow-up; no complete WCAG conformance claim is made.
+
+Phase 2 begins with a dedicated Photon Sphere Experiment using the Schwarzschild critical impact parameter, followed by a carefully scoped weak-field gravitational-lensing experiment. See the [Phase 2 Engineering Plan](docs/phase-2-plan.md).
 
 ## Technology
 
@@ -76,6 +84,8 @@ The GitHub Actions workflow performs the dependency audit, checks, production bu
 - [Scientific Core principles](docs/scientific/scientific-core-principles.md)
 - [Product roadmap](docs/roadmap.md)
 - [Phase 0 closeout record](docs/phase-0-closeout.md)
+- [Phase 1 acceptance review and closeout](docs/phase-1-acceptance-review.md)
+- [Phase 2 engineering plan](docs/phase-2-plan.md)
 
 ## License
 
