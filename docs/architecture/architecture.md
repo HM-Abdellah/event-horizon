@@ -60,9 +60,9 @@ The current Schwarzschild feature calculates synchronously in the browser becaus
 
 ## Scientific visualization boundary
 
-The current radial illustration is an SVG schematic of the ratio between the photon-sphere and Schwarzschild radii. It is not ray tracing, a spacetime embedding, or a computed accretion-disk image.
+The primary black-hole exploration scene uses a self-contained Canvas 2D renderer to project deterministic 3D scene coordinates into a responsive perspective view. It supports camera orbit, zoom, reference-radius markers, and region selection without a runtime visualization dependency. The accretion-disk particles and lighting are illustrative art direction; this renderer is not a hydrodynamic model, spacetime embedding, null-geodesic solver, or relativistic ray tracer. The separate anatomy SVG remains a coordinate-radius schematic.
 
-Future visualization libraries such as Plotly or Three.js are optional implementation choices, not requirements to install before a feature needs them. Visualization components consume computed data; they do not reimplement physics.
+Future visualization libraries such as Three.js or WebGPU remain optional implementation choices. Adopt them only if a measured feature requirement justifies the dependency and its performance cost. Visualization components consume computed scientific data; they do not reimplement physics.
 
 ## Static-hosting constraints
 
