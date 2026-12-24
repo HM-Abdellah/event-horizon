@@ -195,7 +195,10 @@ test("lets visitors explore scene controls and select a Schwarzschild region", a
   await expect(page.getByRole("button", { name: "Auto orbit" })).toHaveAttribute("aria-pressed", "false");
 
   await page.getByRole("button", { name: "EVENT HORIZON" }).click();
-  await expect(page.getByRole("heading", { name: "Event horizon" })).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: /beyond the event horizon/i })
+      .getByRole("heading", { name: "Event horizon", exact: true }),
+  ).toBeVisible();
   await expect(page.getByText("1.0 rₛ")).toBeVisible();
 
   await page.getByRole("button", { name: "Hide orbits" }).click();
