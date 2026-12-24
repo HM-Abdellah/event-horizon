@@ -17,7 +17,7 @@ describe("WeakFieldLensingExperiment", () => {
     ).toContain("0.02");
     expect(
       screen.getByRole("img", {
-        name: "Weak-field deflection estimate versus impact parameter",
+        name: /weak-field deflection estimate versus impact parameter/i,
       }),
     ).toBeTruthy();
     expect(screen.getByRole("table")).toBeTruthy();
