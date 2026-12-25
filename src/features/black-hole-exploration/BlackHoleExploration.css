@@ -142,6 +142,13 @@
   letter-spacing: 0;
 }
 
+.scene-error-detail {
+  overflow-wrap: anywhere;
+  color: #f0b18a;
+  font: 8px/1.6 var(--mono);
+  letter-spacing: 0;
+}
+
 .scene-loading {
   grid-template-columns: 9px 1fr;
   align-items: center;
