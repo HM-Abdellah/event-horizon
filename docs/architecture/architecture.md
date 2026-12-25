@@ -61,11 +61,13 @@ The current Schwarzschild feature calculates synchronously in the browser becaus
 
 ## Scientific visualization boundary
 
-The primary black-hole exploration scene uses **Three.js r188 with WebGL 2**. The scene contains actual 3D meshes, a perspective camera, depth-buffered geometry, a star field in 3D space, a thick accretion-disk annulus, GPU shader material, and interactive orbit controls. The renderer is dynamically imported so the application shell can report WebGL 2 initialization failures cleanly. A static schematic is shown as a labelled fallback on unsupported devices.
+The primary black-hole exploration scene uses **Three.js r188 with WebGL 2**. The scene contains actual 3D meshes, a perspective camera, depth-buffered geometry, a 3D star field, a thick accretion-disk annulus, GPU shader materials, and interactive orbit controls. On mobile, the hero copy and the scene occupy separate CSS Grid rows, so the canvas cannot sit behind the heading. The renderer is dynamically imported and retains an explicitly labelled fallback for devices without WebGL 2.
 
-This is a genuine real-time 3D graphics scene, but it is not yet a general-relativistic renderer. The disk shader and particle movement are illustrative, not a hydrodynamic model. The renderer does not yet integrate null geodesics, bend light, perform relativistic ray tracing, or compute a physically consistent accretion flow. The region markers represent Schwarzschild reference radii, not simulated paths. The separate anatomy SVG remains a coordinate-radius schematic.
+A camera-attached GPU pass now traces inward light rays through Schwarzschild spacetime. It integrates the null-orbit equation in (u=1/r) with an adaptive-step fourth-order Runge–Kutta method, identifies capture versus escape, detects intersections with the equatorial disk, and samples a procedural background along the bent outgoing direction. The disk image uses simplified gravitational-redshift and relativistic Doppler-brightness weighting. A separate TypeScript reference integrator is covered by tests for capture, scattering, strong deflection, and the critical orbit.
 
-Visualization components consume computed scientific data; they do not reimplement physics. A future gravitational-lensing renderer must be driven by a separately validated null-geodesic solver, with coordinate conventions, integration error analysis, convergence tests, and comparisons against established limiting cases.
+The renderer is a **Schwarzschild ray-tracing visualization**, not a complete accretion simulation. The emitting gas pattern and background stars are procedural; there is no general-relativistic magnetohydrodynamics (GRMHD), radiation-transfer solution, magnetic-field evolution, or Kerr spin. Disk emissivity and relativistic transfer terms are intentionally simplified and documented. The reference markers remain educational overlays, not material trajectories. The anatomy SVG remains a coordinate-radius schematic.
+
+The scientific reference solver is kept independent from the GPU renderer. Changes to the shader must preserve the tested capture/scattering regimes and be compared against limiting cases; GPU image quality and physical model validation are reviewed separately.
 
 ## Static-hosting constraints
 
