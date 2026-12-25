@@ -197,6 +197,12 @@
 
 .scene-topline > span:first-child { color: #dce4ec; }
 .scene-topline b { color: var(--amber); font-weight: 400; }
+.scene-physics-badge {
+  color: var(--cyan);
+  opacity: .84;
+  font: 8px var(--mono);
+  letter-spacing: .13em;
+}
 .scene-live-dot {
   display: inline-block;
   width: 6px;
