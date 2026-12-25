@@ -144,10 +144,18 @@ export default function BlackHoleExploration() {
         )}
 
         {rendererStatus === "unavailable" && (
-          <div className="scene-renderer-message scene-fallback" role="status" aria-label="3D graphics unavailable">
-            <strong>3D graphics unavailable</strong>
-            <span>This browser or device could not initialize WebGL 2. Try a browser with hardware-accelerated graphics enabled.</span>
-          </div>
+          <>
+            <div className="scene-fallback-art" role="img" aria-label="Static schematic of a black hole and its surrounding disk. This is not an interactive 3D rendering.">
+              <span className="fallback-disk fallback-disk-outer" />
+              <span className="fallback-disk fallback-disk-inner" />
+              <span className="fallback-horizon" />
+              <span className="fallback-caption">STATIC SCHEMATIC · WEBGL 2 UNAVAILABLE</span>
+            </div>
+            <div className="scene-renderer-message scene-fallback" role="status" aria-label="3D graphics unavailable">
+              <strong>3D graphics unavailable</strong>
+              <span>This device could not initialize WebGL 2. A static reference schematic is shown instead; the interactive 3D scene requires WebGL 2 support.</span>
+            </div>
+          </>
         )}
 
         <div className="scene-vignette" aria-hidden="true" />
