@@ -24,7 +24,7 @@ for (const viewport of responsiveViewports) {
       page.getByRole("link", { name: /explore the concepts/i }),
     ).toBeVisible();
     await expect(
-      page.getByText(/interactive model/i),
+      page.getByText(/three\.js \/ webgl 2 · real-time 3d/i),
     ).toBeVisible();
 
     const navigation = page.getByRole("navigation", {
@@ -190,7 +190,9 @@ test("lets visitors explore scene controls and select a Schwarzschild region", a
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
-  const canvas = page.getByLabel(/interactive three-dimensional schematic/i);
+  const canvas = page.locator(".scene-viewport canvas[data-renderer=\"three-webgl2\"]");
+  await canvas.focus();
+  await expect(canvas).toBeVisible();
   await canvas.focus();
   await expect(canvas).toBeFocused();
   await canvas.press("ArrowRight");
