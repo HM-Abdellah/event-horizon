@@ -46,7 +46,7 @@ describe("App", () => {
     render(<App />);
 
     expect(
-      screen.getByText(/not a fluid simulation or relativistic ray-tracing result/i),
+      screen.getByText(/Canvas 2D perspective projection/i),
     ).toBeTruthy();
   });
 });

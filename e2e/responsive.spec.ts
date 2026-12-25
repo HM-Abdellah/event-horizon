@@ -20,6 +20,12 @@ for (const viewport of responsiveViewports) {
     await expect(
       page.getByRole("heading", { name: /beyond the event horizon/i }),
     ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /explore the concepts/i }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/interactive model/i),
+    ).toBeVisible();
 
     const navigation = page.getByRole("navigation", {
       name: "Main navigation",

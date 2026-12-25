@@ -1,14 +1,16 @@
 :root {
   color-scheme: dark;
 
-  /* Brand palette */
-  --space: #080b14;
-  --panel: #101725;
-  --cyan: #42d6e8;
-  --amber: #f2a65a;
-  --white: #e8edf5;
-  --muted: #8995a8;
+  /* Event Horizon: a quiet observatory palette, with warm gravitational and cool reference accents. */
+  --space: #05070b;
+  --panel: #0c121b;
+  --panel-raised: #111a25;
+  --cyan: #72d8e5;
+  --amber: #e4a36a;
+  --white: #edf1f6;
+  --muted: #8995a7;
   --line: rgb(161 181 207 / 14%);
+  --line-strong: rgb(185 205 224 / 22%);
 
   /* Typography: remote fonts are optional; system fallbacks keep the site usable offline. */
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
@@ -22,4 +24,5 @@
   --page-gutter: clamp(22px, 5.5vw, 84px);
   --touch-target-min: 44px;
   --motion-fast: 180ms;
+  --radius-panel: 20px;
 }

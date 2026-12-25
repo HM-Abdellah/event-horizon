@@ -16,7 +16,9 @@ describe("BlackHoleExploration", () => {
 
     expect(screen.getByRole("heading", { name: /beyond the event horizon/i })).toBeTruthy();
     expect(screen.getByLabelText(/interactive three-dimensional schematic/i)).toBeTruthy();
-    expect(screen.getByText(/not a fluid simulation or relativistic ray-tracing result/i)).toBeTruthy();
+    expect(screen.getByRole("link", { name: /explore the concepts/i })).toBeTruthy();
+    expect(screen.getByText(/interactive model/i)).toBeTruthy();
+    expect(screen.getByText(/Canvas 2D perspective projection/i)).toBeTruthy();
   });
 
   it("lets visitors inspect the main Schwarzschild regions", () => {
@@ -32,7 +34,7 @@ describe("BlackHoleExploration", () => {
     fireEvent.click(screen.getByRole("button", { name: "ACCRETION DISK" }));
     expect(screen.getByRole("heading", { name: "Accretion disk" })).toBeTruthy();
     expect(screen.getByText("3.8 rₛ")).toBeTruthy();
-    expect(screen.getByText(/not a hydrodynamic simulation/i)).toBeTruthy();
+    expect(screen.getByText(/this artistic particle field is a visual model, not a hydrodynamic simulation/i)).toBeTruthy();
   });
 
   it("exposes working orbit, marker, zoom, and reset controls", () => {
