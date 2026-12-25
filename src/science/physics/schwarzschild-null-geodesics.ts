@@ -74,7 +74,8 @@ export function traceSchwarzschildNullGeodesic(
 ): NullGeodesicResult {
   const observerRadius = options.observerRadius ?? 18;
   const angularStep = options.angularStep ?? 0.025;
-  const maxSteps = options.maxSteps ?? 640;
+  const nearPhotonSphereStep = angularStep * 0.5;
+  const maxSteps = options.maxSteps ?? 1024;
 
   if (!Number.isFinite(impactParameter) || impactParameter <= 0) {
     throw new RangeError("Impact parameter must be a positive finite number.");
@@ -106,8 +107,9 @@ export function traceSchwarzschildNullGeodesic(
   let angularSweep = 0;
 
   for (let stepIndex = 0; stepIndex < maxSteps; stepIndex += 1) {
-    state = rk4(state, angularStep);
-    angularSweep += angularStep;
+    const step = state.inverseRadius > 0.35 ? nearPhotonSphereStep : angularStep;
+    state = rk4(state, step);
+    angularSweep += step;
 
     if (state.inverseRadius >= 0.9995 / SCHWARZSCHILD_RADIUS) {
       return {
