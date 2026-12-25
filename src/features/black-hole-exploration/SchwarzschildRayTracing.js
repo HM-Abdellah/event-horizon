@@ -29,6 +29,7 @@ const FRAGMENT_SHADER = `
   uniform float uTime;
   uniform float uDiskRotation;
   uniform float uEnabled;
+  uniform float uMaxSteps;
 
   const float RS = 1.0;
   const float DISK_INNER = 3.08;
@@ -196,6 +197,7 @@ const FRAGMENT_SHADER = `
     // Schwarzschild null orbit equation:
     // d²u/dφ² + u = 3 r_s u² / 2, where u = 1/r.
     for (int stepIndex = 0; stepIndex < 640; stepIndex++) {
+      if (float(stepIndex) >= uMaxSteps) break;
       state = integrateNullGeodesic(state, PHI_STEP);
       phi += PHI_STEP;
 
@@ -279,6 +281,7 @@ export function createSchwarzschildRayTracingPass(camera, scene) {
     uTime: { value: 0 },
     uDiskRotation: { value: 0 },
     uEnabled: { value: 1 },
+    uMaxSteps: { value: 640 },
   };
 
   const material = new THREE.ShaderMaterial({
@@ -305,6 +308,7 @@ export function createSchwarzschildRayTracingPass(camera, scene) {
   function resize(width, height) {
     const aspect = width / Math.max(height, 1);
     uniforms.uAspect.value = aspect;
+    uniforms.uMaxSteps.value = width < 640 ? 440 : 640;
     plane.scale.set(
       planeDistance * uniforms.uTanHalfFov.value * aspect,
       planeDistance * uniforms.uTanHalfFov.value,
