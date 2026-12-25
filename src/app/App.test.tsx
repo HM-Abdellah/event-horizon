@@ -46,7 +46,7 @@ describe("App", () => {
     render(<App />);
 
     expect(
-      screen.getByText(/Canvas 2D perspective projection/i),
+      screen.getByText(/Three.js renders actual 3D meshes/i),
     ).toBeTruthy();
   });
 });

@@ -20,6 +20,7 @@ Live URL: https://hm-abdellah.github.io/event-horizon/
 | Build | Vite | Development server and static production build |
 | Scientific Core | Framework-independent TypeScript | Physical calculations and input-domain validation |
 | Styling | CSS, shared custom properties | Visual system and responsive compositions |
+| 3D renderer | Three.js r188 / WebGL 2 | Interactive 3D scene graph, camera, geometry, and GPU shaders |
 | Unit/component tests | Vitest + Testing Library | Scientific and UI behavior |
 | Browser tests | Playwright | Responsive layouts and real browser interaction |
 | Static analysis | ESLint | Code-quality checks |
@@ -60,9 +61,11 @@ The current Schwarzschild feature calculates synchronously in the browser becaus
 
 ## Scientific visualization boundary
 
-The primary black-hole exploration scene uses a self-contained Canvas 2D renderer to project deterministic 3D scene coordinates into a responsive perspective view. It supports camera orbit, zoom, reference-radius markers, and region selection without a runtime visualization dependency. The accretion-disk particles and lighting are illustrative art direction; this renderer is not a hydrodynamic model, spacetime embedding, null-geodesic solver, or relativistic ray tracer. The separate anatomy SVG remains a coordinate-radius schematic.
+The primary black-hole exploration scene uses **Three.js r188 with WebGL 2**. The scene contains actual 3D meshes, a perspective camera, depth-buffered geometry, a star field in 3D space, a thick accretion-disk annulus, GPU shader material, and interactive orbit controls. The renderer is dynamically imported so the application shell can report WebGL 2 initialization failures cleanly. A static schematic is shown as a labelled fallback on unsupported devices.
 
-Future visualization libraries such as Three.js or WebGPU remain optional implementation choices. Adopt them only if a measured feature requirement justifies the dependency and its performance cost. Visualization components consume computed scientific data; they do not reimplement physics.
+This is a genuine real-time 3D graphics scene, but it is not yet a general-relativistic renderer. The disk shader and particle movement are illustrative, not a hydrodynamic model. The renderer does not yet integrate null geodesics, bend light, perform relativistic ray tracing, or compute a physically consistent accretion flow. The region markers represent Schwarzschild reference radii, not simulated paths. The separate anatomy SVG remains a coordinate-radius schematic.
+
+Visualization components consume computed scientific data; they do not reimplement physics. A future gravitational-lensing renderer must be driven by a separately validated null-geodesic solver, with coordinate conventions, integration error analysis, convergence tests, and comparisons against established limiting cases.
 
 ## Static-hosting constraints
 

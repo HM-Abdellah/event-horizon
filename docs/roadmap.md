@@ -32,7 +32,7 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 
 ## Phase 1.1 — Immersive Exploration Experience
 
-**Status: Initial implementation created; automated and manual acceptance pending.** See [the 3D exploration experience specification](experience/3d-black-hole-exploration.md).
+**Status: Superseded by Phase 1.3.** The initial Canvas 2D perspective renderer has been replaced by the Three.js / WebGL 2 scene. The historical implementation remains documented in Git history.
 
 - [x] Make an interactive black-hole scene the primary entry point.
 - [x] Add pointer-driven camera orbit, zoom, automatic orbit toggle, and reset.
@@ -44,15 +44,31 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 
 ## Phase 1.2 — Cinematic Observatory Visual Refresh
 
-**Status: First implementation created; CI and manual visual acceptance pending.** See [Visual Direction](design/visual-direction.md).
+**Status: Merged into main; visual direction retained.** The current visual direction now uses the true 3D renderer in Phase 1.3.
 
 - [x] Define a distinct Cinematic Observatory direction informed by MotionSites references without copying their page templates.
 - [x] Recompose the opening scene around the interactive black-hole visual with a floating navigation and compact instrument panel.
 - [x] Establish shared palette tokens, typography roles, responsive composition, and reduced-motion behavior.
-- [x] Keep the Canvas 2D rendering method and scientific limitations explicit in the interface.
+- [x] Keep renderer implementation and scientific limitations explicit in the interface.
 - [ ] Verify CI, responsive layouts, keyboard focus, and reduced-motion behavior.
 - [ ] Manually inspect the experience on a real phone and desktop before closing this visual phase.
 
+
+## Phase 1.3 — True 3D WebGL Observatory
+
+**Status: Three.js / WebGL 2 renderer implemented in a feature branch; CI and manual device acceptance pending.** See [the 3D exploration specification](experience/3d-black-hole-exploration.md).
+
+- [x] Replace the Canvas 2D perspective projection with a real Three.js scene graph and WebGL 2 renderer.
+- [x] Add a perspective camera and interactive orbit controls for mouse, touch, zoom, and keyboard.
+- [x] Build 3D event-horizon geometry, a depth-distributed star field, a thick accretion-disk annulus, GPU shader material, and scene particles.
+- [x] Preserve Schwarzschild reference markers and connect region selection to the rendered 3D geometry.
+- [x] Add a labelled static schematic fallback when WebGL 2 cannot initialize.
+- [x] Document the boundary between real-time 3D rendering and not-yet-implemented relativistic physics.
+- [ ] Verify npm lockfile reproducibility, audit, TypeScript, ESLint, unit/component tests, production build, and Playwright.
+- [ ] Manually inspect WebGL 2 rendering, memory use, frame rate, heat, and touch interaction on a real Android phone and desktop.
+- [ ] Complete keyboard-only and reduced-motion verification.
+
+**Next scientific milestone:** implement and validate Schwarzschild null-geodesic integration and gravitational-lensing visualization. This is separate from the 3D renderer and must not be claimed until numerically validated.
 
 ## Phase 2 — Interactive Physics Laboratory
 

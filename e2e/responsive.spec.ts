@@ -23,9 +23,18 @@ for (const viewport of responsiveViewports) {
     await expect(
       page.getByRole("link", { name: /explore the concepts/i }),
     ).toBeVisible();
-    await expect(
-      page.getByText(/interactive model/i),
-    ).toBeVisible();
+    const rendererReady = page.getByText(/three\.js \/ webgl 2 · real-time 3d/i);
+    const rendererUnavailable = page.getByRole("status", {
+      name: /3d graphics unavailable/i,
+    });
+    await expect(rendererReady.or(rendererUnavailable)).toBeVisible({ timeout: 20_000 });
+
+    if (await rendererUnavailable.isVisible()) {
+      const details = await rendererUnavailable.innerText();
+      throw new Error(`WebGL 2 failed to initialize at ${viewport.width}px: ${details}`);
+    }
+
+    await expect(rendererReady).toBeVisible();
 
     const navigation = page.getByRole("navigation", {
       name: "Main navigation",
@@ -190,7 +199,8 @@ test("lets visitors explore scene controls and select a Schwarzschild region", a
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
-  const canvas = page.getByLabel(/interactive three-dimensional schematic/i);
+  const canvas = page.locator(".scene-viewport canvas[data-renderer=\"three-webgl2\"]");
+  await expect(canvas).toBeVisible();
   await canvas.focus();
   await expect(canvas).toBeFocused();
   await canvas.press("ArrowRight");
