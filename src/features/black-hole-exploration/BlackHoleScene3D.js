@@ -432,6 +432,7 @@ export function createBlackHoleScene(container, options = {}) {
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(container);
   resize();
+  applyZoom(baseZoom);
 
   let disposed = false;
   return {
