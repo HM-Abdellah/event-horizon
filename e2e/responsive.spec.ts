@@ -87,13 +87,25 @@ test("keeps mobile hero copy above a dedicated 3D scene viewport", async ({ page
 
     const copyBounds = await copy.boundingBox();
     const sceneBounds = await scene.boundingBox();
+    const headerBounds = await page.locator(".site-header").boundingBox();
+    const layout = await page.locator(".exploration-stage").evaluate((element) => ({
+      display: getComputedStyle(element).display,
+      scenePosition: getComputedStyle(element.querySelector(".scene-viewport")!).position,
+    }));
 
     expect(copyBounds, `hero copy should be measurable at ${width}px`).not.toBeNull();
     expect(sceneBounds, `scene viewport should be measurable at ${width}px`).not.toBeNull();
+    expect(headerBounds, `mobile header should be measurable at ${width}px`).not.toBeNull();
+    expect(layout.display, `mobile stage must use grid at ${width}px`).toBe("grid");
+    expect(layout.scenePosition, `mobile scene must take part in layout at ${width}px`).toBe("relative");
     expect(
       copyBounds!.y + copyBounds!.height + 8,
       `hero copy overlaps the 3D scene at ${width}px`,
     ).toBeLessThanOrEqual(sceneBounds!.y);
+    expect(
+      copyBounds!.y,
+      `hero copy is hidden under the mobile navigation at ${width}px`,
+    ).toBeGreaterThan(headerBounds!.y + headerBounds!.height + 12);
     expect(
       sceneBounds!.height,
       `3D scene viewport is too short at ${width}px`,
@@ -237,10 +249,17 @@ test("lets visitors explore scene controls and select a Schwarzschild region", a
 
   const canvas = page.locator(".scene-viewport canvas[data-renderer=\"three-webgl2\"]");
   await expect(canvas).toBeVisible();
+  await expect(canvas).toHaveAttribute("data-lensing", "schwarzschild-null-geodesic-rk4");
   await canvas.focus();
   await expect(canvas).toBeFocused();
   await canvas.press("ArrowRight");
   await canvas.press("Home");
+
+  await expect(page.getByRole("button", { name: "Lensing ON" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Lensing ON" }).click();
+  await expect(page.getByRole("button", { name: "Lensing OFF" })).toHaveAttribute("aria-pressed", "false");
+  await page.getByRole("button", { name: "Lensing OFF" }).click();
+  await expect(page.getByRole("button", { name: "Lensing ON" })).toHaveAttribute("aria-pressed", "true");
 
   await expect(page.getByRole("button", { name: "Pause orbit" })).toBeVisible();
   await page.getByRole("button", { name: "Pause orbit" }).click();
