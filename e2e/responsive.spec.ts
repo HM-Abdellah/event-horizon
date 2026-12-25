@@ -65,6 +65,42 @@ for (const viewport of responsiveViewports) {
   });
 }
 
+test("keeps mobile hero copy above a dedicated 3D scene viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/");
+
+  await expect(
+    page.getByRole("heading", { name: /beyond the event horizon/i }),
+  ).toBeVisible();
+  await expect(
+    page.locator(".scene-viewport canvas[data-renderer=\"three-webgl2\"]"),
+  ).toBeVisible();
+
+  const copy = page.locator(".exploration-copy");
+  const scene = page.locator(".scene-viewport");
+
+  for (const width of [320, 360, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.evaluate(
+      () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())),
+    );
+
+    const copyBounds = await copy.boundingBox();
+    const sceneBounds = await scene.boundingBox();
+
+    expect(copyBounds, `hero copy should be measurable at ${width}px`).not.toBeNull();
+    expect(sceneBounds, `scene viewport should be measurable at ${width}px`).not.toBeNull();
+    expect(
+      copyBounds!.y + copyBounds!.height + 8,
+      `hero copy overlaps the 3D scene at ${width}px`,
+    ).toBeLessThanOrEqual(sceneBounds!.y);
+    expect(
+      sceneBounds!.height,
+      `3D scene viewport is too short at ${width}px`,
+    ).toBeGreaterThanOrEqual(320);
+  }
+});
+
 test("provides a visible keyboard skip link to the main content", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");
