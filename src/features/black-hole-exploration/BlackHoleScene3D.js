@@ -256,6 +256,12 @@ function createRegionMarkers() {
   group.add(diskReference);
   materials.disk = diskMaterial;
 
+  // Keep explanatory guides visible above the ray-traced image when enabled.
+  for (const marker of group.children) {
+    marker.renderOrder = 1100;
+    marker.material.depthTest = false;
+  }
+
   return { group, materials };
 }
 
