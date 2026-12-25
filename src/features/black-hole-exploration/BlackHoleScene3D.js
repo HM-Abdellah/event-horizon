@@ -262,7 +262,9 @@ export function createBlackHoleScene(container, options = {}) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
-      antialias: container.clientWidth >= 720,
+      // Avoid a multisampled default framebuffer: this reduces mobile GPU cost
+      // and keeps software WebGL implementations available in automated browsers.
+      antialias: false,
       alpha: false,
       powerPreference: "high-performance",
       failIfMajorPerformanceCaveat: false,
