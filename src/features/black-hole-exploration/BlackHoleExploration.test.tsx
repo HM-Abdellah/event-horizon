@@ -13,6 +13,7 @@ describe("BlackHoleExploration", () => {
     setAutoRotate: ReturnType<typeof vi.fn>;
     setShowMarkers: ReturnType<typeof vi.fn>;
     setSelectedRegion: ReturnType<typeof vi.fn>;
+    setLensing: ReturnType<typeof vi.fn>;
     setZoom: ReturnType<typeof vi.fn>;
     reset: ReturnType<typeof vi.fn>;
     dispose: ReturnType<typeof vi.fn>;
@@ -23,6 +24,7 @@ describe("BlackHoleExploration", () => {
       setAutoRotate: vi.fn(),
       setShowMarkers: vi.fn(),
       setSelectedRegion: vi.fn(),
+      setLensing: vi.fn(),
       setZoom: vi.fn(),
       reset: vi.fn(),
       dispose: vi.fn(),
@@ -42,7 +44,8 @@ describe("BlackHoleExploration", () => {
     expect(screen.getByRole("group", { name: /interactive real-time 3d black-hole scene/i })).toBeTruthy();
     expect(screen.getByRole("link", { name: /explore the concepts/i })).toBeTruthy();
     expect(await screen.findByText(/three\.js \/ webgl 2 · real-time 3d/i)).toBeTruthy();
-    expect(screen.getByText(/not a hydrodynamic simulation or relativistic ray-tracing result/i)).toBeTruthy();
+    expect(screen.getByText(/gpu pass numerically integrates the schwarzschild null-geodesic orbit equation/i)).toBeTruthy();
+    expect(screen.getByText(/not a grmhd plasma simulation/i)).toBeTruthy();
     expect(sceneMock.create).toHaveBeenCalledTimes(1);
   });
 
@@ -76,6 +79,12 @@ describe("BlackHoleExploration", () => {
     fireEvent.click(screen.getByRole("button", { name: "Hide orbits" }));
     expect(screen.getByRole("button", { name: "Show orbits" }).getAttribute("aria-pressed")).toBe("false");
     expect(controller.setShowMarkers).toHaveBeenCalledWith(false);
+
+    fireEvent.click(screen.getByRole("button", { name: "Lensing ON" }));
+    expect(screen.getByRole("button", { name: "Lensing OFF" }).getAttribute("aria-pressed")).toBe("false");
+    expect(controller.setLensing).toHaveBeenCalledWith(false);
+    fireEvent.click(screen.getByRole("button", { name: "Lensing OFF" }));
+    expect(controller.setLensing).toHaveBeenLastCalledWith(true);
 
     fireEvent.change(screen.getByRole("slider", { name: "Scene zoom" }), {
       target: { value: "1.3" },
