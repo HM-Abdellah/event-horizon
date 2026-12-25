@@ -34,7 +34,7 @@ describe("BlackHoleExploration", () => {
     fireEvent.click(screen.getByRole("button", { name: "ACCRETION DISK" }));
     expect(screen.getByRole("heading", { name: "Accretion disk" })).toBeTruthy();
     expect(screen.getByText("3.8 rₛ")).toBeTruthy();
-    expect(screen.getByText(/not a hydrodynamic simulation/i)).toBeTruthy();
+    expect(screen.getByText(/this artistic particle field is a visual model, not a hydrodynamic simulation/i)).toBeTruthy();
   });
 
   it("exposes working orbit, marker, zoom, and reset controls", () => {
