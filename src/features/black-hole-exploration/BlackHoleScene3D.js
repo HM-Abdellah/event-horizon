@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { createSchwarzschildRayTracingPass } from "./SchwarzschildRayTracing.js";
 
 const RADII = Object.freeze({ horizon: 1, photonSphere: 1.5, isco: 3, disk: 3.8 });
 const COLORS = Object.freeze({
@@ -283,6 +284,7 @@ export function createBlackHoleScene(container, options = {}) {
   canvas.className = "black-hole-webgl-canvas";
   canvas.dataset.renderer = "three-webgl2";
   canvas.dataset.engine = "three.js r188";
+  canvas.dataset.lensing = "schwarzschild-null-geodesic-rk4";
   canvas.setAttribute("aria-label", "Interactive real-time 3D scene of a Schwarzschild black hole. Drag to orbit, pinch or scroll to zoom, and use arrow keys to rotate. Press Home to reset the camera.");
   canvas.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight ArrowUp ArrowDown Home");
   canvas.tabIndex = 0;
@@ -345,6 +347,8 @@ export function createBlackHoleScene(container, options = {}) {
   controls.target.set(targetOffset, 0, 0);
   camera.position.set(targetOffset + 10.6, 7, 13.5);
   camera.lookAt(controls.target);
+  const rayTracingPass = createSchwarzschildRayTracingPass(camera, scene);
+  rayTracingPass.setEnabled(options.enableLensing !== false);
 
   function setTargetOffset(nextOffset) {
     if (Math.abs(nextOffset - targetOffset) < 0.001) return;
@@ -418,6 +422,7 @@ export function createBlackHoleScene(container, options = {}) {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    rayTracingPass.resize(width, height);
     setTargetOffset(width >= 760 ? -1.8 : 0);
   };
 
@@ -428,6 +433,7 @@ export function createBlackHoleScene(container, options = {}) {
     if (controls.autoRotate) diskGroup.rotation.y += delta * 0.085;
     diskGroup.userData.surfaceMaterial.uniforms.uTime.value = time / 1000;
     controls.update(delta);
+    rayTracingPass.update(time, diskGroup.rotation.y);
     renderer.render(scene, camera);
   });
 
@@ -447,6 +453,9 @@ export function createBlackHoleScene(container, options = {}) {
     setSelectedRegion(regionId) {
       updateSelectedRegion(regionId);
     },
+    setLensing(enabled) {
+      rayTracingPass.setEnabled(enabled);
+    },
     setZoom(value) {
       applyZoom(value);
     },
@@ -460,6 +469,7 @@ export function createBlackHoleScene(container, options = {}) {
       resizeObserver.disconnect();
       canvas.removeEventListener("keydown", onKeyDown);
       controls.dispose();
+      rayTracingPass.dispose();
       scene.traverse((object) => {
         if (!object.isMesh && !object.isPoints) return;
         object.geometry?.dispose();
