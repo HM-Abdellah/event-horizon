@@ -191,7 +191,6 @@ test("lets visitors explore scene controls and select a Schwarzschild region", a
   await page.goto("/");
 
   const canvas = page.locator(".scene-viewport canvas[data-renderer=\"three-webgl2\"]");
-  await canvas.focus();
   await expect(canvas).toBeVisible();
   await canvas.focus();
   await expect(canvas).toBeFocused();
