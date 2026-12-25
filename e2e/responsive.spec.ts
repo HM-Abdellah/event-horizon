@@ -23,9 +23,18 @@ for (const viewport of responsiveViewports) {
     await expect(
       page.getByRole("link", { name: /explore the concepts/i }),
     ).toBeVisible();
-    await expect(
-      page.getByText(/three\.js \/ webgl 2 · real-time 3d/i),
-    ).toBeVisible();
+    const rendererReady = page.getByText(/three\.js \/ webgl 2 · real-time 3d/i);
+    const rendererUnavailable = page.getByRole("status", {
+      name: /3d graphics unavailable/i,
+    });
+    await expect(rendererReady.or(rendererUnavailable)).toBeVisible({ timeout: 20_000 });
+
+    if (await rendererUnavailable.isVisible()) {
+      const details = await rendererUnavailable.innerText();
+      throw new Error(`WebGL 2 failed to initialize at ${viewport.width}px: ${details}`);
+    }
+
+    await expect(rendererReady).toBeVisible();
 
     const navigation = page.getByRole("navigation", {
       name: "Main navigation",
