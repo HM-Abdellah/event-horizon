@@ -500,7 +500,14 @@
 }
 
 @media (max-width: 700px) {
-  .exploration-stage { height: clamp(710px, calc(100svh - 12px), 860px); min-height: 710px; }
+  .exploration-stage {
+    height: auto;
+    min-height: max(900px, calc(100svh + 100px));
+  }
+  .scene-viewport {
+    inset: auto 0 0;
+    height: clamp(320px, 40svh, 380px);
+  }
   .scene-renderer-message { top: 70%; left: 50%; width: min(320px, calc(100% - 44px)); text-align: center; }
   .scene-fallback-art { top: 69%; left: 50%; width: min(440px, calc(100% - 34px)); }
   .scene-crosshair { top: 68%; left: 50%; }
@@ -508,7 +515,14 @@
     background:
       linear-gradient(180deg, rgb(4 7 13 / 62%) 0%, rgb(4 7 13 / 76%) 34%, rgb(4 7 13 / 16%) 62%, rgb(4 7 13 / 62%) 100%);
   }
-  .exploration-copy { top: 190px; right: 22px; left: 22px; width: auto; }
+  .exploration-copy {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: auto;
+    margin: 190px 22px 0;
+  }
   .exploration-copy .eyebrow { margin-bottom: 17px; font-size: 8px; }
   .exploration-copy h1 { max-width: 560px; margin-bottom: 15px; font-size: clamp(50px, 10vw, 72px); }
   .exploration-description { max-width: 440px; font-size: 13px; }
@@ -532,8 +546,6 @@
 }
 
 @media (max-width: 420px) {
-  .exploration-stage { height: 760px; min-height: 760px; }
-  .exploration-copy { top: 184px; }
   .exploration-copy h1 { font-size: clamp(47px, 11vw, 58px); }
   .scene-topline { flex-direction: column; gap: 7px; padding-bottom: 11px; }
   .scene-topline > span:last-child { font-size: 7px; }
@@ -543,7 +555,6 @@
 }
 
 @media (max-width: 360px) {
-  .exploration-copy { top: 188px; }
   .scene-renderer-message { top: 71%; }
   .exploration-copy h1 { font-size: 46px; }
   .exploration-description { font-size: 12px; }
