@@ -62,6 +62,7 @@ export default function BlackHoleExploration() {
   const [showMarkers, setShowMarkers] = useState(true);
   const [zoom, setZoom] = useState(1);
   const [rendererStatus, setRendererStatus] = useState<RendererStatus>("loading");
+  const [rendererError, setRendererError] = useState<string | null>(null);
   const initialSceneOptions = useRef({ autoRotate, showMarkers, selectedRegion, zoom });
 
   useEffect(() => {
@@ -80,12 +81,18 @@ export default function BlackHoleExploration() {
           }
           sceneRef.current = scene;
           setRendererStatus("ready");
-        } catch {
-          if (mounted) setRendererStatus("unavailable");
+        } catch (error) {
+          if (mounted) {
+            setRendererError(error instanceof Error ? error.message : "Unknown WebGL initialization error");
+            setRendererStatus("unavailable");
+          }
         }
       })
-      .catch(() => {
-        if (mounted) setRendererStatus("unavailable");
+      .catch((error: unknown) => {
+        if (mounted) {
+          setRendererError(error instanceof Error ? error.message : "Unable to load the 3D rendering module");
+          setRendererStatus("unavailable");
+        }
       });
 
     return () => {
@@ -154,6 +161,7 @@ export default function BlackHoleExploration() {
             <div className="scene-renderer-message scene-fallback" role="status" aria-label="3D graphics unavailable">
               <strong>3D graphics unavailable</strong>
               <span>This device could not initialize WebGL 2. A static reference schematic is shown instead; the interactive 3D scene requires WebGL 2 support.</span>
+              {rendererError && <code className="scene-error-detail">{rendererError}</code>}
             </div>
           </>
         )}
