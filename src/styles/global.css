@@ -39,6 +39,14 @@ a:focus-visible,
 }
 .skip-link:focus-visible { transform: translateY(0); }
 
+h1, h2, h3, p { margin-top: 0; }
+.eyebrow {
+  color: var(--cyan);
+  font: 10px var(--mono);
+  letter-spacing: .13em;
+  line-height: 1.8;
+}
+
 .site-header {
   position: absolute;
   z-index: 20;
