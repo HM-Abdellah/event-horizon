@@ -62,7 +62,7 @@ describe("BlackHoleExploration", () => {
     fireEvent.click(screen.getByRole("button", { name: "ACCRETION DISK" }));
     expect(screen.getByRole("heading", { name: "Accretion disk" })).toBeTruthy();
     expect(screen.getByText("3.8 rₛ")).toBeTruthy();
-    expect(screen.getByText(/not a hydrodynamic simulation/i)).toBeTruthy();
+    expect(screen.getByText(/actual 3D geometry in the scene/i)).toBeTruthy();
   });
 
   it("connects orbit, marker, zoom, and reset controls to the 3D scene", async () => {
