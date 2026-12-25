@@ -77,6 +77,59 @@
   backdrop-filter: blur(14px);
 }
 
+.scene-fallback-art {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 70%;
+  width: min(520px, 44vw);
+  aspect-ratio: 1.55;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.fallback-disk {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  aspect-ratio: 2.1;
+  border: 18px solid transparent;
+  border-top-color: rgb(228 163 106 / 88%);
+  border-bottom-color: rgb(114 216 229 / 72%);
+  border-radius: 50%;
+  filter: blur(7px) drop-shadow(0 0 22px rgb(228 163 106 / 25%));
+  transform: translate(-50%, -50%) rotate(-18deg);
+}
+
+.fallback-disk-inner {
+  width: 73%;
+  border-width: 8px;
+  opacity: .8;
+  transform: translate(-50%, -50%) rotate(16deg);
+}
+
+.fallback-horizon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #010205;
+  box-shadow: 0 0 0 9px rgb(3 6 11 / 90%), 0 0 40px 12px #000, 0 0 70px rgb(228 163 106 / 26%);
+  transform: translate(-50%, -50%);
+}
+
+.fallback-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: rgb(188 201 217 / 56%);
+  font: 8px var(--mono);
+  letter-spacing: .12em;
+}
+
 .scene-fallback strong {
   color: var(--amber);
   font: 500 15px var(--display);
@@ -431,6 +484,7 @@
 @media (max-width: 900px) {
   .exploration-copy { top: 25%; width: min(500px, 52%); }
   .scene-renderer-message { left: 70%; width: min(300px, 30%); }
+  .scene-fallback-art { left: 70%; width: min(470px, 48vw); }
   .exploration-copy h1 { font-size: clamp(52px, 8.5vw, 76px); }
   .scene-coordinate-top { top: 158px; }
   .scene-crosshair { top: 62%; left: 70%; }
@@ -441,6 +495,7 @@
 @media (max-width: 700px) {
   .exploration-stage { height: clamp(710px, calc(100svh - 12px), 860px); min-height: 710px; }
   .scene-renderer-message { top: 70%; left: 50%; width: min(320px, calc(100% - 44px)); text-align: center; }
+  .scene-fallback-art { top: 69%; left: 50%; width: min(440px, calc(100% - 34px)); }
   .scene-crosshair { top: 68%; left: 50%; }
   .scene-vignette {
     background:
