@@ -35,7 +35,8 @@ const FRAGMENT_SHADER = `
   const float DISK_INNER = 3.08;
   const float DISK_OUTER = 6.15;
   const float B_CRITICAL = 2.59807621135;
-  const float PHI_STEP = 0.025;
+  const float PHI_STEP_FAR = 0.025;
+  const float PHI_STEP_NEAR = 0.0125;
 
   vec2 geodesicDerivative(vec2 state) {
     float u = state.x;
@@ -196,10 +197,11 @@ const FRAGMENT_SHADER = `
 
     // Schwarzschild null orbit equation:
     // d²u/dφ² + u = 3 r_s u² / 2, where u = 1/r.
-    for (int stepIndex = 0; stepIndex < 640; stepIndex++) {
+    for (int stepIndex = 0; stepIndex < 1024; stepIndex++) {
       if (float(stepIndex) >= uMaxSteps) break;
-      state = integrateNullGeodesic(state, PHI_STEP);
-      phi += PHI_STEP;
+      float phiStep = state.x > 0.35 ? PHI_STEP_NEAR : PHI_STEP_FAR;
+      state = integrateNullGeodesic(state, phiStep);
+      phi += phiStep;
 
       if (state.x >= 0.9995) {
         captured = true;
@@ -281,7 +283,7 @@ export function createSchwarzschildRayTracingPass(camera, scene) {
     uTime: { value: 0 },
     uDiskRotation: { value: 0 },
     uEnabled: { value: 1 },
-    uMaxSteps: { value: 640 },
+    uMaxSteps: { value: 1024 },
   };
 
   const material = new THREE.ShaderMaterial({
@@ -308,7 +310,7 @@ export function createSchwarzschildRayTracingPass(camera, scene) {
   function resize(width, height) {
     const aspect = width / Math.max(height, 1);
     uniforms.uAspect.value = aspect;
-    uniforms.uMaxSteps.value = width < 640 ? 440 : 640;
+    uniforms.uMaxSteps.value = width < 640 ? 800 : 1024;
     plane.scale.set(
       planeDistance * uniforms.uTanHalfFov.value * aspect,
       planeDistance * uniforms.uTanHalfFov.value,
