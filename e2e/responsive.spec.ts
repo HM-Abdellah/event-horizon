@@ -24,7 +24,7 @@ for (const viewport of responsiveViewports) {
       page.getByRole("link", { name: /explore the concepts/i }),
     ).toBeVisible();
     await expect(
-      page.getByText(/schwarzschild spacetime \/ conceptual view/i),
+      page.getByText(/interactive model/i),
     ).toBeVisible();
 
     const navigation = page.getByRole("navigation", {
