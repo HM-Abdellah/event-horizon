@@ -106,7 +106,14 @@ const FRAGMENT_SHADER = `
 
   vec3 sampleAccretionDisk(vec3 hitPoint, float radius, vec3 cameraPosition, float time) {
     float angle = atan(hitPoint.z, hitPoint.x) - uDiskRotation;
-    float radialHeat = clamp((DISK_OUTER - radius) / (DISK_OUTER - DISK_INNER), 0.0, 1.0);
+    // Newtonian zero-torque thin-disk flux profile, normalized to its peak.
+    // Relativistic transfer is handled separately by the redshift / Doppler factors below.
+    float peakRadius = DISK_INNER * 1.36;
+    float peakFlux = pow(DISK_INNER / peakRadius, 3.0)
+      * (1.0 - sqrt(DISK_INNER / peakRadius));
+    float localFlux = pow(DISK_INNER / radius, 3.0)
+      * max(1.0 - sqrt(DISK_INNER / radius), 0.0);
+    float radialHeat = pow(clamp(localFlux / max(peakFlux, 0.0001), 0.0, 1.0), 0.25);
     float turbulence = fbm(vec2(angle * 8.0 + time * 0.12, log(radius) * 13.0 - time * 0.22));
     float filaments = fbm(vec2(angle * 22.0 - time * 0.28, radius * 5.0 + time * 0.08));
     float spiralPhase = angle * 7.0 - log(radius) * 11.0 - time * 0.48;
