@@ -16,6 +16,8 @@ describe("BlackHoleExploration", () => {
 
     expect(screen.getByRole("heading", { name: /beyond the event horizon/i })).toBeTruthy();
     expect(screen.getByLabelText(/interactive three-dimensional schematic/i)).toBeTruthy();
+    expect(screen.getByRole("link", { name: /explore the concepts/i })).toBeTruthy();
+    expect(screen.getByText(/schwarzschild spacetime \/ conceptual view/i)).toBeTruthy();
     expect(screen.getByText(/not a fluid simulation or relativistic ray-tracing result/i)).toBeTruthy();
   });
 

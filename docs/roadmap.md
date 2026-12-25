@@ -42,6 +42,18 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 - [ ] Verify TypeScript, ESLint, unit/component tests, production build, and Playwright in CI.
 - [ ] Manually inspect the scene and interactions on phone and desktop, including keyboard and reduced-motion behavior.
 
+## Phase 1.2 — Cinematic Observatory Visual Refresh
+
+**Status: First implementation created; CI and manual visual acceptance pending.** See [Visual Direction](design/visual-direction.md).
+
+- [x] Define a distinct Cinematic Observatory direction informed by MotionSites references without copying their page templates.
+- [x] Recompose the opening scene around the interactive black-hole visual with a floating navigation and compact instrument panel.
+- [x] Establish shared palette tokens, typography roles, responsive composition, and reduced-motion behavior.
+- [x] Keep the Canvas 2D rendering method and scientific limitations explicit in the interface.
+- [ ] Verify CI, responsive layouts, keyboard focus, and reduced-motion behavior.
+- [ ] Manually inspect the experience on a real phone and desktop before closing this visual phase.
+
+
 ## Phase 2 — Interactive Physics Laboratory
 
 **Status: In progress — first Photon Sphere Experiment implemented, automated-tested, and deployed.** See [Phase 2 Engineering Plan](phase-2-plan.md).

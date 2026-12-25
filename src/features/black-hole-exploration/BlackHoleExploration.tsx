@@ -21,7 +21,7 @@ const REGIONS: Region[] = [
     description:
       "The boundary beyond which future-directed paths cannot return to distant observers. In this Schwarzschild model, its radius is normalized to one Schwarzschild radius.",
     radius: 1,
-    color: "#f2a65a",
+    color: "#e4a36a",
   },
   {
     id: "photon-sphere",
@@ -30,7 +30,7 @@ const REGIONS: Region[] = [
     description:
       "At 1.5 Schwarzschild radii, circular photon orbits are possible. They are unstable: a small disturbance moves a photon away from the circular orbit.",
     radius: 1.5,
-    color: "#42d6e8",
+    color: "#72d8e5",
   },
   {
     id: "isco",
@@ -39,7 +39,7 @@ const REGIONS: Region[] = [
     description:
       "For a non-rotating Schwarzschild black hole, the innermost stable circular orbit for massive test particles is at 3 Schwarzschild radii.",
     radius: 3,
-    color: "#a9b8d0",
+    color: "#b4c3d4",
   },
   {
     id: "disk",
@@ -48,7 +48,7 @@ const REGIONS: Region[] = [
     description:
       "A disk is made of surrounding matter, not part of the black hole. This artistic particle field is a visual model, not a hydrodynamic simulation.",
     radius: 3.8,
-    color: "#f2a65a",
+    color: "#e4a36a",
   },
 ];
 
@@ -236,9 +236,9 @@ export default function BlackHoleExploration() {
         height * 0.48,
         Math.max(width, height) * 0.75,
       );
-      background.addColorStop(0, "#101b2b");
-      background.addColorStop(0.55, "#080d18");
-      background.addColorStop(1, "#05070d");
+      background.addColorStop(0, "#111a25");
+      background.addColorStop(0.55, "#080d13");
+      background.addColorStop(1, "#04060b");
       context.fillStyle = background;
       context.fillRect(0, 0, width, height);
 
@@ -250,8 +250,8 @@ export default function BlackHoleExploration() {
         context.fill();
       }
 
-      const centerX = width * 0.5;
-      const centerY = height * 0.51;
+      const centerX = width * (width >= 900 ? 0.62 : width > 700 ? 0.70 : 0.5);
+      const centerY = height * (width >= 900 ? 0.54 : width <= 700 ? 0.68 : 0.62);
       const focalLength = Math.min(width, height) * 1.2;
       const distance = 9.2 / camera.zoom;
       const particlePoints = PARTICLES.map((particle) => {
@@ -289,9 +289,9 @@ export default function BlackHoleExploration() {
           context.arc(point.x, point.y, radius, 0, Math.PI * 2);
           context.fillStyle =
             particle.warmth > 0.56
-              ? `rgba(255, 183, 111, ${alpha})`
-              : `rgba(91, 213, 235, ${alpha * 0.82})`;
-          context.shadowColor = particle.warmth > 0.56 ? "#f2a65a" : "#42d6e8";
+              ? `rgba(238, 181, 126, ${alpha})`
+              : `rgba(119, 211, 222, ${alpha * 0.82})`;
+          context.shadowColor = particle.warmth > 0.56 ? "#e4a36a" : "#72d8e5";
           context.shadowBlur = radius * 3.5;
           context.fill();
         }
@@ -333,15 +333,15 @@ export default function BlackHoleExploration() {
       context.arc(centerX, centerY, holeRadius, 0, Math.PI * 2);
       context.fillStyle = "#020307";
       context.fill();
-      context.strokeStyle = "rgba(242, 166, 90, 0.82)";
+      context.strokeStyle = "rgba(228, 163, 106, 0.82)";
       context.lineWidth = 1.2;
       context.stroke();
 
       drawParticles(true);
 
       if (settingsRef.current.showMarkers) {
-        drawRing(context, 1.5, camera.yaw, camera.pitch, distance, focalLength, centerX, centerY, "#42d6e8", 0.58);
-        drawRing(context, 3, camera.yaw, camera.pitch, distance, focalLength, centerX, centerY, "#a9b8d0", 0.38);
+        drawRing(context, 1.5, camera.yaw, camera.pitch, distance, focalLength, centerX, centerY, "#72d8e5", 0.58);
+        drawRing(context, 3, camera.yaw, camera.pitch, distance, focalLength, centerX, centerY, "#b4c3d4", 0.38);
         const selectedMarker = REGIONS.find((region) => region.id === settingsRef.current.selectedRegion);
         if (selectedMarker) {
           drawRing(context, selectedMarker.radius, camera.yaw, camera.pitch, distance, focalLength, centerX, centerY, selectedMarker.color, 0.96);
@@ -428,20 +428,7 @@ export default function BlackHoleExploration() {
 
   return (
     <section className="black-hole-exploration" id="overview" aria-labelledby="exploration-title">
-      <div className="exploration-copy">
-        <p className="eyebrow"><span className="status-dot" /> INTERACTIVE COMPUTATIONAL LABORATORY</p>
-        <h1 id="exploration-title">Beyond the <span>event horizon.</span></h1>
-        <p className="exploration-description">
-          Take control of the view. Move around a Schwarzschild black hole and discover the regions that shape its surroundings.
-        </p>
-      </div>
-
       <div className="exploration-stage">
-        <div className="scene-topline">
-          <span><i className="scene-live-dot" /> LIVE 3D VIEW</span>
-          <span>SCHWARZSCHILD MODEL · CONCEPTUAL RENDER</span>
-        </div>
-
         <div className="scene-frame">
           <canvas
             ref={canvasRef}
@@ -461,11 +448,40 @@ export default function BlackHoleExploration() {
             }}
           />
           <div className="scene-crosshair" aria-hidden="true" />
-          <div className="scene-coordinate scene-coordinate-top">GRAVITY FIELD / SCHWARZSCHILD</div>
+          <div className="scene-coordinate scene-coordinate-top">PERSPECTIVE PROJECTION / CANVAS 2D</div>
           <div className="scene-coordinate scene-coordinate-bottom">DRAG TO ORBIT · SCROLL TO ZOOM</div>
           <div className="scene-scale" aria-hidden="true"><span /> EVENT HORIZON</div>
         </div>
 
+        <div className="scene-vignette" aria-hidden="true" />
+
+        <div className="scene-topline">
+          <span><i className="scene-live-dot" /> INTERACTIVE MODEL</span>
+          <span>SCHWARZSCHILD SPACETIME <b> / </b> CONCEPTUAL VIEW</span>
+        </div>
+
+        <div className="exploration-copy">
+          <p className="eyebrow"><span className="status-dot" /> AN INTERACTIVE COMPUTATIONAL LABORATORY</p>
+          <h1 id="exploration-title">Beyond the <span>event horizon.</span></h1>
+          <p className="exploration-description">
+            Explore the geometry around a black hole. Orbit the scene, inspect its defining regions, and follow the physics behind each boundary.
+          </p>
+          <a className="exploration-cta" href="#explore">
+            Explore the concepts <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div className="scene-readout scene-readout-left" aria-label="Reference model: Schwarzschild spacetime">
+          <span>REFERENCE MODEL</span>
+          <strong>SCHWARZSCHILD</strong>
+        </div>
+        <div className="scene-readout scene-readout-right" aria-label="Scene controls: pointer, arrow keys, and scroll">
+          <span>SCENE INPUT</span>
+          <strong>POINTER / ARROWS / SCROLL</strong>
+        </div>
+      </div>
+
+      <div className="exploration-console">
         <div className="scene-controls" role="group" aria-label="Scene controls">
           <button
             type="button"
@@ -529,7 +545,7 @@ export default function BlackHoleExploration() {
       </div>
 
       <p className="scene-disclaimer">
-        VISUAL MODEL · The disk particles and lighting are illustrative, not a fluid simulation or relativistic ray-tracing result. Orbital markers show Schwarzschild reference radii.
+        VISUAL MODEL · Canvas 2D perspective projection. The disk particles and lighting are illustrative, not a hydrodynamic simulation or relativistic ray-tracing result. Markers show Schwarzschild reference radii.
       </p>
     </section>
   );
