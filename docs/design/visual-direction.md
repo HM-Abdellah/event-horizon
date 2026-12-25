@@ -1,7 +1,7 @@
 # Visual Direction
 
 **Direction:** Cinematic Observatory — a research instrument with the atmosphere of deep space.  
-**Status:** First implementation delivered in the Cinematic Observatory refresh; visual QA and manual device acceptance remain open.
+**Status:** WebGL 2 / Three.js scene implemented in the current branch; automated and manual acceptance pending.
 
 ## Product feeling
 
@@ -16,11 +16,11 @@ These are references for design decisions, not templates to copy. Existing React
 
 ## Experience principles
 
-1. **The phenomenon is the hero.** The black-hole scene leads the first viewport; copy and controls sit around it instead of competing for equal attention.
+1. **The phenomenon is the hero.** A real-time 3D black-hole scene leads the first viewport; copy and controls sit around it instead of competing for equal attention.
 2. **One clear visual signature.** Deep negative space, a large typographic statement, sparse scientific HUD elements, and a warm/cool contrast.
 3. **Progressive disclosure.** The first screen invites exploration. Model controls and explanatory region details sit in a compact instrument panel directly below the scene.
 4. **Motion has a job.** Camera movement communicates orientation; selection highlights a reference region; transitions provide hierarchy. No decorative animation is allowed to obscure controls or content.
-5. **The mobile experience is a designed composition.** The scene remains central, explanatory copy moves above it, and controls reflow into thumb-friendly rows.
+5. **The mobile experience is a designed composition.** The scene remains central, explanatory copy moves above the visual centre, and controls reflow into thumb-friendly rows.
 
 ## Palette tokens
 
@@ -49,11 +49,11 @@ Cyan and amber have distinct jobs. Amber is not used as a generic glow, and cyan
 
 ### Opening scene
 - Floating glass-like navigation over the scene; it must not obscure content or focus order.
-- Full-width dark scene with a subtle coordinate grid and carefully controlled vignette.
-- Hero copy anchored left on desktop, with the visual centre biased right.
-- On narrow screens, the copy moves above the visual centre and the horizon shifts lower.
+- Full-width dark 3D environment with a subtle HUD grid and carefully controlled vignette.
+- Hero copy anchored left on desktop, with the black-hole scene biased right.
+- On narrow screens, the copy moves above the visual centre and the black hole is framed below it.
 - One primary action leads to the next learning section.
-- A discreet model label names the Schwarzschild conceptual view; never claim the artwork is a physical ray-tracing result.
+- A discreet model label names the Schwarzschild conceptual view; never claim the scene is a physical ray-tracing result.
 
 ### Instrument panel
 - Scene controls form one coherent group below the stage.
@@ -75,21 +75,26 @@ Cyan and amber have distinct jobs. Amber is not used as a generic glow, and cyan
 - Maintain visible focus and contrast. Never rely on colour alone to communicate the selected region.
 - At 320px and above, no horizontal overflow. Test 320, 360, 390, 768, 1024, and 1440px.
 - Reduced-motion mode removes non-essential animation and transitions.
+- If WebGL 2 is unavailable, show a labelled static schematic rather than implying that a 3D renderer is active.
 
 ## Rendering and scientific honesty
 
-The current hero uses a Canvas 2D renderer with perspective projection of a deterministic scene. It is not WebGL, spacetime embedding, hydrodynamics, null-geodesic integration, or relativistic ray tracing.
+The primary experience now uses **Three.js r188 with WebGL 2**. It creates actual 3D meshes, a perspective camera, depth-buffered geometry, a star field distributed in 3D space, and an interactive orbit camera. The accretion disk has actual 3D thickness, a procedural GPU shader, and a particle layer.
 
-The particle field and lighting remain illustrative. The region markers use reference radii from the Schwarzschild model:
+This is a genuine 3D real-time graphics scene, but it is **not yet a general-relativistic visual simulation**:
 - Event horizon: 1.0 Schwarzschild radius.
 - Photon sphere: 1.5 Schwarzschild radii.
-- ISCO: 3.0 Schwarzschild radii.
+- ISCO for massive test particles: 3.0 Schwarzschild radii.
 - Accretion-disk reference ring: 3.8 Schwarzschild radii, illustrative only.
+- The disk shader, particles, lighting, and motion are art direction, not a hydrodynamic accretion-disk model.
+- No null-geodesic solver, gravitational lensing, relativistic ray tracing, or physically modelled photon paths are active in this renderer.
 
-Only values produced by documented Scientific Core models may be presented as computed results. Decorative readouts must not masquerade as measurements.
+Only values produced by documented Scientific Core models may be presented as computed results. Visual shader values must not masquerade as scientific measurements.
 
 ## Deferred direction
 
-- Scroll-linked journey through the photon sphere and event horizon, only after motion, content, and mobile behaviour are specified and tested.
-- Real null-geodesic integration and gravitational-lensing paths, after model derivation, numerical validation, and error analysis.
-- GPU/WebGL rendering only if a measured visual or computational requirement justifies the runtime and mobile cost.
+- A validated Schwarzschild null-geodesic integrator and gravitational lensing renderer, with convergence tests, coordinate definitions, error bounds, and comparison against known limiting cases.
+- Later, a GPU ray-marching / ray-tracing implementation for stronger gravitational-lensing imagery, only after the physics model is validated.
+- Relativistic disk appearance and Doppler beaming, separated from hydrodynamics and clearly scoped.
+- Kerr geometry only after the Schwarzschild rendering path is validated.
+- GPU optimizations based on measured device performance, especially Android thermal and memory behaviour.
