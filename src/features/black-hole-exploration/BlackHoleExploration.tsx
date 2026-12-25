@@ -44,7 +44,7 @@ const REGIONS: Region[] = [
     name: "Accretion disk",
     shortName: "ACCRETION DISK",
     description:
-      "The disk is actual 3D geometry in the scene, with a procedural heat shader and orbiting particles. Its appearance and motion are illustrative, not a hydrodynamic simulation.",
+      "The disk is rendered through traced light paths. The image includes a radial temperature profile, turbulent emission structure, gravitational redshift, and a simplified relativistic Doppler-brightness factor. The gas dynamics remain procedural, not a full plasma simulation.",
     radius: 3.8,
     color: "#e4a36a",
   },
@@ -60,10 +60,17 @@ export default function BlackHoleExploration() {
     () => !(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false),
   );
   const [showMarkers, setShowMarkers] = useState(true);
+  const [lensingEnabled, setLensingEnabled] = useState(true);
   const [zoom, setZoom] = useState(1);
   const [rendererStatus, setRendererStatus] = useState<RendererStatus>("loading");
   const [rendererError, setRendererError] = useState<string | null>(null);
-  const initialSceneOptions = useRef({ autoRotate, showMarkers, selectedRegion, zoom });
+  const initialSceneOptions = useRef({
+    autoRotate,
+    showMarkers,
+    selectedRegion,
+    zoom,
+    enableLensing: lensingEnabled,
+  });
 
   useEffect(() => {
     let mounted = true;
@@ -114,6 +121,10 @@ export default function BlackHoleExploration() {
   useEffect(() => {
     sceneRef.current?.setSelectedRegion(selectedRegion);
   }, [selectedRegion]);
+
+  useEffect(() => {
+    sceneRef.current?.setLensing(lensingEnabled);
+  }, [lensingEnabled]);
 
   useEffect(() => {
     sceneRef.current?.setZoom(zoom);
@@ -173,6 +184,9 @@ export default function BlackHoleExploration() {
             <i className="scene-live-dot" /> {rendererLabel}
           </span>
           <span>SCHWARZSCHILD SPACETIME <b>/</b> CONCEPTUAL MODEL</span>
+          {rendererStatus === "ready" && (
+            <span className="scene-physics-badge">NULL-GEODESIC RAY TRACING · GPU</span>
+          )}
         </div>
 
         <div className="exploration-copy">
@@ -215,6 +229,15 @@ export default function BlackHoleExploration() {
           >
             <span aria-hidden="true">◎</span>
             {showMarkers ? "Hide orbits" : "Show orbits"}
+          </button>
+          <button
+            type="button"
+            className={lensingEnabled ? "scene-control is-active lensing-control" : "scene-control lensing-control"}
+            aria-pressed={lensingEnabled}
+            onClick={() => setLensingEnabled((current) => !current)}
+          >
+            <span aria-hidden="true">◉</span>
+            {lensingEnabled ? "Lensing ON" : "Lensing OFF"}
           </button>
           <label className="zoom-control">
             <span>ZOOM</span>
@@ -260,7 +283,7 @@ export default function BlackHoleExploration() {
       </div>
 
       <p className="scene-disclaimer">
-        REAL-TIME 3D · Three.js renders actual 3D meshes, a perspective camera, and a depth-buffered star field. The accretion-disk shader and particle motion are illustrative; this is not a hydrodynamic simulation or relativistic ray-tracing result. Gravitational light bending is a separate physics-rendering phase and is not yet simulated here.
+        REAL-TIME 3D + SCHWARZSCHILD RAY TRACING · A GPU pass numerically integrates the Schwarzschild null-geodesic orbit equation with RK4 for light rays near the black hole, producing a curved background, capture shadow, and lensed disk images. Disk brightness includes simplified gravitational-redshift and relativistic Doppler weighting. The emitting gas pattern is procedural: this is not a GRMHD plasma simulation, and the model does not include black-hole spin (Kerr spacetime).
       </p>
     </section>
   );
