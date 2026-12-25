@@ -62,6 +62,7 @@ export default function BlackHoleExploration() {
   const [showMarkers, setShowMarkers] = useState(true);
   const [zoom, setZoom] = useState(1);
   const [rendererStatus, setRendererStatus] = useState<RendererStatus>("loading");
+  const initialSceneOptions = useRef({ autoRotate, showMarkers, selectedRegion, zoom });
 
   useEffect(() => {
     let mounted = true;
@@ -72,12 +73,7 @@ export default function BlackHoleExploration() {
         if (!mounted || !viewportRef.current) return;
 
         try {
-          scene = createBlackHoleScene(viewportRef.current, {
-            autoRotate,
-            showMarkers,
-            selectedRegion,
-            zoom,
-          });
+          scene = createBlackHoleScene(viewportRef.current, initialSceneOptions.current);
           if (!mounted) {
             scene.dispose();
             return;
@@ -97,8 +93,7 @@ export default function BlackHoleExploration() {
       scene?.dispose();
       sceneRef.current = null;
     };
-    // Renderer setup is intentionally one-shot; initial control values are passed to the scene factory.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Renderer setup is intentionally one-shot; later control changes use the controller effects below.
   }, []);
 
   useEffect(() => {
