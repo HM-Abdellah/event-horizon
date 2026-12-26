@@ -30,6 +30,7 @@ const FRAGMENT_SHADER = `
   uniform float uDiskRotation;
   uniform float uEnabled;
   uniform float uMaxSteps;
+  uniform float uStepScale;
 
   const float RS = 1.0;
   const float DISK_INNER = 3.08;
@@ -206,7 +207,7 @@ const FRAGMENT_SHADER = `
     // d²u/dφ² + u = 3 r_s u² / 2, where u = 1/r.
     for (int stepIndex = 0; stepIndex < 1024; stepIndex++) {
       if (float(stepIndex) >= uMaxSteps) break;
-      float phiStep = state.x > 0.35 ? PHI_STEP_NEAR : PHI_STEP_FAR;
+      float phiStep = (state.x > 0.35 ? PHI_STEP_NEAR : PHI_STEP_FAR) * uStepScale;
       state = integrateNullGeodesic(state, phiStep);
       phi += phiStep;
 
@@ -291,6 +292,7 @@ export function createSchwarzschildRayTracingPass(camera, scene) {
     uDiskRotation: { value: 0 },
     uEnabled: { value: 1 },
     uMaxSteps: { value: 1024 },
+    uStepScale: { value: 1 },
   };
 
   const rayMaterial = new THREE.ShaderMaterial({
@@ -354,6 +356,7 @@ export function createSchwarzschildRayTracingPass(camera, scene) {
     const aspect = width / Math.max(height, 1);
     uniforms.uAspect.value = aspect;
     uniforms.uMaxSteps.value = width < 640 ? 512 : 1024;
+    uniforms.uStepScale.value = width < 640 ? 1.6 : 1;
 
     // Keep aspect ratio while limiting the offscreen image to 560 × 315.
     const requestedScale = (width < 640 ? 0.65 : 0.4) * pixelRatio;
