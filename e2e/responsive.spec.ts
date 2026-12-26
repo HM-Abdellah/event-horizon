@@ -10,7 +10,7 @@ const responsiveViewports = [
 ];
 
 for (const viewport of responsiveViewports) {
-  test(\`renders without horizontal overflow on \${viewport.label}\`, async ({ page }) => {
+  test(`renders without horizontal overflow on ${viewport.label}`, async ({ page }) => {
     await page.setViewportSize({
       width: viewport.width,
       height: viewport.height,
@@ -32,7 +32,7 @@ for (const viewport of responsiveViewports) {
 
     if (await rendererUnavailable.isVisible()) {
       const details = await rendererUnavailable.innerText();
-      throw new Error(\`WebGL 2 failed to initialize at \${viewport.width}px: \${details}\`);
+      throw new Error(`WebGL 2 failed to initialize at ${viewport.width}px: ${details}`);
     }
 
     await expect(rendererReady).toBeVisible();
@@ -52,7 +52,7 @@ for (const viewport of responsiveViewports) {
 
     expect(
       dimensions.documentWidth,
-      \`unexpected horizontal overflow at \${viewport.width}px\`,
+      `unexpected horizontal overflow at ${viewport.width}px`,
     ).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
   });
 }
@@ -93,17 +93,17 @@ test("keeps the laboratory simulation title above its 3D viewport on narrow scre
       scenePosition: getComputedStyle(element.querySelector(".scene-viewport")!).position,
     }));
 
-    expect(copyBounds, \`simulation heading should be measurable at \${width}px\`).not.toBeNull();
-    expect(sceneBounds, \`simulation viewport should be measurable at \${width}px\`).not.toBeNull();
-    expect(layout.display, \`simulation stage must use grid at \${width}px\`).toBe("grid");
-    expect(layout.scenePosition, \`simulation canvas must take part in layout at \${width}px\`).toBe("relative");
+    expect(copyBounds, `simulation heading should be measurable at ${width}px`).not.toBeNull();
+    expect(sceneBounds, `simulation viewport should be measurable at ${width}px`).not.toBeNull();
+    expect(layout.display, `simulation stage must use grid at ${width}px`).toBe("grid");
+    expect(layout.scenePosition, `simulation canvas must take part in layout at ${width}px`).toBe("relative");
     expect(
       copyBounds!.y + copyBounds!.height + 8,
-      \`simulation heading overlaps the 3D viewport at \${width}px\`,
+      `simulation heading overlaps the 3D viewport at ${width}px`,
     ).toBeLessThanOrEqual(sceneBounds!.y);
     expect(
       sceneBounds!.height,
-      \`3D simulation viewport is too short at \${width}px\`,
+      `3D simulation viewport is too short at ${width}px`,
     ).toBeGreaterThanOrEqual(320);
   }
 });
