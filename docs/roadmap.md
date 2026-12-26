@@ -68,7 +68,7 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 - [ ] Manually inspect WebGL 2 rendering, memory use, frame rate, heat, and touch interaction on a real Android phone and desktop.
 - [ ] Complete keyboard-only and reduced-motion verification.
 
-**Next scientific milestone:** implement and validate Schwarzschild null-geodesic integration and gravitational-lensing visualization. This is separate from the 3D renderer and must not be claimed until numerically validated.
+**Current scientific milestone:** validate the Schwarzschild GPU ray-tracing pass against the independent TypeScript reference integrator, expand numerical convergence tests, and complete real-device Android/desktop acceptance. GRMHD, radiative transfer, and Kerr spacetime remain future research milestones.
 
 ## Phase 2 — Interactive Physics Laboratory
 
