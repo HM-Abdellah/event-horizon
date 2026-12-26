@@ -19,7 +19,7 @@ export default function BlackHoleHero() {
           EVENT HORIZON / BLACK-HOLE OBSERVATORY
         </p>
         <h1 id="hero-title">
-          A window into
+          A window into{" "}
           <span>extreme gravity.</span>
         </h1>
         <p className="hero-description">
