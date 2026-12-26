@@ -55,7 +55,7 @@ export default function SchwarzschildExplorer() {
   return (
     <section
       className="experiment-section"
-      id="laboratory"
+      id="schwarzschild-explorer"
       aria-labelledby="schwarzschild-title"
     >
       <div className="experiment-heading">
