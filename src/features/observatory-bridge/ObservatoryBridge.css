@@ -122,10 +122,10 @@
 .observatory-step:hover .observatory-step-link { color: var(--cyan); }
 
 @keyframes observatory-signal {
-  0%, 12% { transform: translateX(0); opacity: 0; }
+  0%, 12% { left: 16.66%; opacity: 0; }
   20% { opacity: .8; }
   72% { opacity: .8; }
-  88%, 100% { transform: translateX(calc(100% * 1.5)); opacity: 0; }
+  88%, 100% { left: 83.33%; opacity: 0; }
 }
 
 @media (max-width: 620px) {
@@ -175,10 +175,10 @@
 }
 
 @keyframes observatory-signal-mobile {
-  0%, 12% { transform: translateY(0); opacity: 0; }
+  0%, 12% { top: 13px; opacity: 0; }
   20% { opacity: .8; }
   72% { opacity: .8; }
-  88%, 100% { transform: translateY(170px); opacity: 0; }
+  88%, 100% { top: calc(100% - 48px); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
