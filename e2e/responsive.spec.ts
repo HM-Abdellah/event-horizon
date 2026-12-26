@@ -72,6 +72,67 @@ test("keeps the decorative observation hero separate from the interactive labora
   await expect(simulation.locator(".scene-viewport canvas[data-renderer='three-webgl2']")).toBeVisible();
 });
 
+test("reflows the cinematic opening for narrow screens without image and copy collisions", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/");
+
+  const hero = page.locator("#overview");
+  const widths = [320, 360, 390, 430];
+
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.evaluate(
+      () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())),
+    );
+
+    const layout = await hero.evaluate((element) => {
+      const observation = element.querySelector(".hero-observation")!;
+      const frame = element.querySelector(".hero-observation-frame")!;
+      const copy = element.querySelector(".hero-content")!;
+      const heading = element.querySelector("h1")!;
+      const cta = element.querySelector(".hero-cta")!;
+      const footline = element.querySelector(".hero-footline")!;
+      const image = element.querySelector(".hero-observation img")!;
+
+      return {
+        observationBottom: observation.getBoundingClientRect().bottom,
+        copyTop: copy.getBoundingClientRect().top,
+        headingLeft: heading.getBoundingClientRect().left,
+        headingRight: heading.getBoundingClientRect().right,
+        headingWidth: heading.clientWidth,
+        headingScrollWidth: heading.scrollWidth,
+        ctaBottom: cta.getBoundingClientRect().bottom,
+        footlineTop: footline.getBoundingClientRect().top,
+        frameHeight: frame.getBoundingClientRect().height,
+        imageFit: getComputedStyle(image).objectFit,
+      };
+    });
+
+    expect(
+      layout.observationBottom,
+      `the M87* observation must sit above the copy at ${width}px`,
+    ).toBeLessThanOrEqual(layout.copyTop + 1);
+    expect(
+      layout.headingLeft,
+      `the hero heading must remain inside the viewport at ${width}px`,
+    ).toBeGreaterThanOrEqual(0);
+    expect(
+      layout.headingRight,
+      `the hero heading must not overflow the viewport at ${width}px`,
+    ).toBeLessThanOrEqual(width + 1);
+    expect(
+      layout.headingScrollWidth,
+      `the hero heading must not overflow its own column at ${width}px`,
+    ).toBeLessThanOrEqual(layout.headingWidth + 1);
+    expect(layout.frameHeight).toBeGreaterThanOrEqual(200);
+    expect(layout.imageFit).toBe("cover");
+    expect(
+      layout.ctaBottom,
+      `the call to action must not collide with the lower hero footline at ${width}px`,
+    ).toBeLessThanOrEqual(layout.footlineTop + 1);
+  }
+});
+
 test("keeps the laboratory simulation title above its 3D viewport on narrow screens", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/");
