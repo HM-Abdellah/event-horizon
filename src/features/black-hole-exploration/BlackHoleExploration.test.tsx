@@ -45,7 +45,7 @@ describe("BlackHoleExploration", () => {
     expect(
       screen.getByRole("link", { name: /open the next experiment/i }),
     ).toBeTruthy();
-    expect(await screen.findByText(/three\\.js \\/ webgl 2 · real-time 3d/i)).toBeTruthy();
+    expect(await screen.findByText(/three\.js \/ webgl 2 · real-time 3d/i)).toBeTruthy();
     expect(
       screen.getByText(/gpu pass numerically integrates the schwarzschild null-geodesic orbit equation/i),
     ).toBeTruthy();
@@ -55,7 +55,7 @@ describe("BlackHoleExploration", () => {
 
   it("lets visitors inspect Schwarzschild regions without drawing edit-mode orbit guides", async () => {
     render(<BlackHoleExploration />);
-    await screen.findByText(/three\\.js \\/ webgl 2/i);
+    await screen.findByText(/three\.js \/ webgl 2/i);
 
     fireEvent.click(screen.getByRole("button", { name: /event horizon/i }));
     expect(screen.getByRole("heading", { name: "Event horizon" })).toBeTruthy();
@@ -72,7 +72,7 @@ describe("BlackHoleExploration", () => {
 
   it("connects camera, lensing, zoom, and reset controls to the 3D scene", async () => {
     render(<BlackHoleExploration />);
-    await screen.findByText(/three\\.js \\/ webgl 2/i);
+    await screen.findByText(/three\.js \/ webgl 2/i);
 
     fireEvent.click(screen.getByRole("button", { name: "Pause camera orbit" }));
     expect(
