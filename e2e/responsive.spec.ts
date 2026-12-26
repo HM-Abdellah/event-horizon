@@ -20,9 +20,8 @@ for (const viewport of responsiveViewports) {
     await expect(
       page.getByRole("heading", { name: /a window into extreme gravity/i }),
     ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: /enter the laboratory/i }),
-    ).toBeVisible();
+    const hero = page.locator("#overview");
+    await expect(hero.getByRole("link", { name: /enter the laboratory/i })).toBeVisible();
 
     const rendererReady = page.locator("#black-hole-simulation")
       .getByText(/three\.js \/ webgl 2 · real-time 3d/i);
@@ -403,3 +402,27 @@ test("lets visitors operate the ray-tracing simulation without edit-mode orbit g
   await simulation.getByRole("button", { name: /reset view/i }).click();
   await expect(zoom).toHaveValue("1");
 });
+test("keeps the observatory journey readable and connected across screen sizes", async ({ page }) => {
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+
+    const bridge = page.getByRole("region", { name: "Your journey through the observatory" });
+    const steps = bridge.locator(".observatory-step");
+    await expect(steps).toHaveCount(3);
+
+    const layout = await bridge.locator(".observatory-journey").evaluate((element) => ({
+      columns: getComputedStyle(element).gridTemplateColumns.split(" ").length,
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: window.innerWidth,
+    }));
+
+    expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth);
+    expect(layout.columns).toBe(width <= 620 ? 1 : 3);
+
+    await expect(bridge.getByRole("link", { name: /begin with evidence/i })).toHaveAttribute("href", "#introduction");
+    await expect(bridge.getByRole("link", { name: /read the structure/i })).toHaveAttribute("href", "#anatomy");
+    await expect(bridge.getByRole("link", { name: /test the models/i })).toHaveAttribute("href", "#laboratory");
+  }
+});
+
