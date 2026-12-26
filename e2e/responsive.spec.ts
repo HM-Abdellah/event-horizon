@@ -25,7 +25,7 @@ for (const viewport of responsiveViewports) {
     ).toBeVisible();
 
     const rendererReady = page.locator("#black-hole-simulation")
-      .getByText(/three\\.js \\/ webgl 2 · real-time 3d/i);
+      .getByText(/three\.js \/ webgl 2 · real-time 3d/i);
     const rendererUnavailable = page.locator("#black-hole-simulation")
       .getByRole("status", { name: /3d graphics unavailable/i });
     await expect(rendererReady.or(rendererUnavailable)).toBeVisible({ timeout: 20_000 });
