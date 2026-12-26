@@ -164,6 +164,7 @@
 
 .hero-observation-frame::after {
   position: absolute;
+  z-index: 2;
   inset: 0;
   background:
     linear-gradient(90deg, #05070b 0%, transparent 24%, transparent 78%, #05070b 100%),
