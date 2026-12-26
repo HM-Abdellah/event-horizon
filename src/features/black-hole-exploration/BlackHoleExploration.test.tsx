@@ -11,8 +11,6 @@ vi.mock("./BlackHoleScene3D.js", () => ({
 describe("BlackHoleExploration", () => {
   let controller: {
     setAutoRotate: ReturnType<typeof vi.fn>;
-    setShowMarkers: ReturnType<typeof vi.fn>;
-    setSelectedRegion: ReturnType<typeof vi.fn>;
     setLensing: ReturnType<typeof vi.fn>;
     setZoom: ReturnType<typeof vi.fn>;
     reset: ReturnType<typeof vi.fn>;
@@ -22,8 +20,6 @@ describe("BlackHoleExploration", () => {
   beforeEach(() => {
     controller = {
       setAutoRotate: vi.fn(),
-      setShowMarkers: vi.fn(),
-      setSelectedRegion: vi.fn(),
       setLensing: vi.fn(),
       setZoom: vi.fn(),
       reset: vi.fn(),
@@ -37,48 +33,52 @@ describe("BlackHoleExploration", () => {
     vi.restoreAllMocks();
   });
 
-  it("introduces the genuine Three.js scene and clearly states its physical scope", async () => {
+  it("renders the ray-tracing experiment inside its own laboratory section", async () => {
     render(<BlackHoleExploration />);
 
-    expect(screen.getByRole("heading", { name: /beyond the event horizon/i })).toBeTruthy();
-    expect(screen.getByRole("group", { name: /interactive real-time 3d black-hole scene/i })).toBeTruthy();
-    expect(screen.getByRole("link", { name: /explore the concepts/i })).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: /schwarzschild ray tracing/i }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("group", { name: /interactive real-time 3d black-hole scene/i }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("link", { name: /open the next experiment/i }),
+    ).toBeTruthy();
     expect(await screen.findByText(/three\.js \/ webgl 2 · real-time 3d/i)).toBeTruthy();
-    expect(screen.getByText(/gpu pass numerically integrates the schwarzschild null-geodesic orbit equation/i)).toBeTruthy();
+    expect(
+      screen.getByText(/gpu pass numerically integrates the schwarzschild null-geodesic orbit equation/i),
+    ).toBeTruthy();
     expect(screen.getByText(/not a grmhd plasma simulation/i)).toBeTruthy();
     expect(sceneMock.create).toHaveBeenCalledTimes(1);
   });
 
-  it("lets visitors inspect the main Schwarzschild regions", async () => {
+  it("lets visitors inspect Schwarzschild regions without drawing edit-mode orbit guides", async () => {
     render(<BlackHoleExploration />);
     await screen.findByText(/three\.js \/ webgl 2/i);
 
     fireEvent.click(screen.getByRole("button", { name: /event horizon/i }));
     expect(screen.getByRole("heading", { name: "Event horizon" })).toBeTruthy();
-    expect(controller.setSelectedRegion).toHaveBeenCalledWith("horizon");
 
     fireEvent.click(screen.getByRole("button", { name: "ISCO" }));
     expect(screen.getByRole("heading", { name: "Innermost stable circular orbit" })).toBeTruthy();
     expect(screen.getByText("3.0 rₛ")).toBeTruthy();
-    expect(controller.setSelectedRegion).toHaveBeenCalledWith("isco");
 
     fireEvent.click(screen.getByRole("button", { name: "ACCRETION DISK" }));
     expect(screen.getByRole("heading", { name: "Accretion disk" })).toBeTruthy();
-    expect(screen.getByText("3.8 rₛ")).toBeTruthy();
-    expect(screen.getByText(/disk is rendered through traced light paths/i)).toBeTruthy();
+    expect(screen.getByText(/simplified radial emissivity profile/i)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /show orbits|hide orbits/i })).toBeNull();
   });
 
-  it("connects orbit, marker, zoom, and reset controls to the 3D scene", async () => {
+  it("connects camera, lensing, zoom, and reset controls to the 3D scene", async () => {
     render(<BlackHoleExploration />);
     await screen.findByText(/three\.js \/ webgl 2/i);
 
-    fireEvent.click(screen.getByRole("button", { name: "Pause orbit" }));
-    expect(screen.getByRole("button", { name: "Auto orbit" }).getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(screen.getByRole("button", { name: "Pause camera orbit" }));
+    expect(
+      screen.getByRole("button", { name: "Auto camera orbit" }).getAttribute("aria-pressed"),
+    ).toBe("false");
     expect(controller.setAutoRotate).toHaveBeenCalledWith(false);
-
-    fireEvent.click(screen.getByRole("button", { name: "Hide orbits" }));
-    expect(screen.getByRole("button", { name: "Show orbits" }).getAttribute("aria-pressed")).toBe("false");
-    expect(controller.setShowMarkers).toHaveBeenCalledWith(false);
 
     fireEvent.click(screen.getByRole("button", { name: "Lensing ON" }));
     expect(screen.getByRole("button", { name: "Lensing OFF" }).getAttribute("aria-pressed")).toBe("false");

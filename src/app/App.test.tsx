@@ -10,26 +10,40 @@ describe("App", () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
-  it("renders the project identity and scientific purpose", () => {
+
+  it("uses an astronomical observation for the decorative opening", () => {
     render(<App />);
 
     expect(
-      screen.getByRole("heading", { name: /beyond the event horizon/i }),
+      screen.getByRole("heading", { name: /a window into extreme gravity/i }),
     ).toBeTruthy();
     expect(
-      screen.getByText(/interactive computational laboratory/i),
+      screen.getByRole("img", { name: /event horizon telescope observation of m87/i }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("link", { name: /enter the laboratory/i }).getAttribute("href"),
+    ).toBe("#laboratory");
+    expect(document.querySelector("#overview .scene-viewport")).toBeNull();
+  });
+
+  it("keeps the interactive simulation and experiments inside the laboratory", () => {
+    render(<App />);
+
+    expect(document.querySelector("#laboratory #black-hole-simulation .scene-viewport")).toBeTruthy();
+    expect(document.querySelector("#laboratory #schwarzschild-explorer")).toBeTruthy();
+    expect(document.querySelector("#laboratory #photon-sphere-experiment")).toBeTruthy();
+    expect(document.querySelector("#laboratory #weak-field-lensing-experiment")).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: /from observation to experiment/i }),
     ).toBeTruthy();
   });
 
   it("links the main navigation to the learning path and anatomy", () => {
     render(<App />);
 
-    expect(
-      screen.getByRole("link", { name: "Learn" }).getAttribute("href"),
-    ).toBe("#introduction");
-    expect(
-      screen.getByRole("link", { name: "Anatomy" }).getAttribute("href"),
-    ).toBe("#anatomy");
+    expect(screen.getByRole("link", { name: "Learn" }).getAttribute("href")).toBe("#introduction");
+    expect(screen.getByRole("link", { name: "Anatomy" }).getAttribute("href")).toBe("#anatomy");
+    expect(screen.getByRole("link", { name: "Laboratory" }).getAttribute("href")).toBe("#laboratory");
     expect(
       screen.getByRole("heading", {
         name: /a black hole is a region of spacetime/i,
@@ -42,11 +56,12 @@ describe("App", () => {
     ).toBeTruthy();
   });
 
-  it("clearly distinguishes the interactive visual model from physical simulations", () => {
+  it("clearly distinguishes the ray-tracing visualization from a complete physical simulation", () => {
     render(<App />);
 
     expect(
-      screen.getByText(/GPU pass numerically integrates the Schwarzschild null-geodesic orbit equation/i),
+      screen.getByText(/gpu pass numerically integrates the schwarzschild null-geodesic orbit equation/i),
     ).toBeTruthy();
+    expect(screen.getByText(/not a grmhd plasma simulation/i)).toBeTruthy();
   });
 });

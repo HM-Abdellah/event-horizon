@@ -1,6 +1,6 @@
 # Phase 2 — Interactive Physics Laboratory
 
-**Status:** Photon Sphere and Weak-Field Gravitational Lensing experiments are implemented, automatically tested, and deployed. The lensing experiment includes a computed SVG graph and accessible reference table. Remaining work is broader Phase 2 acceptance verification.  
+**Status:** The Schwarzschild parameter explorer, Photon Sphere Experiment, Weak-Field Gravitational Lensing experiment, and a Schwarzschild ray-tracing visualization are deployed inside a dedicated laboratory. The lensing experiment includes a computed SVG graph and accessible reference table. Remaining work is broader Phase 2 acceptance verification and real-device review.  
 **Product objective:** move from reading about black-hole physics to running transparent, scientifically bounded experiments in the browser.
 
 ## 1. Product direction
@@ -75,7 +75,7 @@ For a light ray passing a point mass with impact parameter `b`, the leading weak
 
 This is an approximation for a weak gravitational field / small deflection regime. The UI must explain the validity limits and prevent the approximation from being presented as accurate in the strong-field region near the photon sphere.
 
-Strong-field lensing, photon winding, and actual ray trajectories require the geodesic equations and numerical integration planned for Phase 3. Do not quietly extend the weak-field formula into that regime.
+Strong-field lensing, photon winding, and actual ray trajectories are not predictions of this weak-field formula. The laboratory contains a separate Schwarzschild null-geodesic ray-tracing visualization; a researcher-facing trajectory experiment with controllable initial conditions and numerical diagnostics remains Phase 3 work. Do not extend the weak-field formula into the strong-field regime.
 
 ## 4. Interactive graphs
 
@@ -95,7 +95,15 @@ Graph requirements:
 
 No charting dependency is selected in advance. Start with SVG/CSS or the smallest suitable implementation; adopt a library only if concrete requirements justify it.
 
-## 5. Engineering sequence
+## 5. Phase 2 visual experiment — Schwarzschild ray tracing
+
+A dedicated interactive visualization is available at `#black-hole-simulation` inside the laboratory. The page-opening hero is a separate, credited Event Horizon Telescope observation of M87* and does not contain the simulation controls.
+
+The visual experiment uses a camera-derived GPU pass to integrate Schwarzschild null-geodesic paths with classical RK4 and a piecewise variable-step schedule. It renders the capture shadow, curved background, and lensed disk intersections. The schedule uses smaller steps in the near-field region but does not estimate per-ray integration error.
+
+The simulation exposes camera orbit, zoom, lensing enable/disable, reset, and explanatory region selection. Region selection updates HTML descriptions; the renderer intentionally omits concentric radius rings and wireframe guide spheres so the image does not resemble a 3D editor viewport. The accretion-disk emission and transfer weighting remain simplified. This is not GRMHD, full covariant radiative transfer, or a complete astrophysical simulation.
+
+## 6. Engineering sequence
 
 ### Milestone 2.0 — Scientific contract
 
@@ -129,7 +137,7 @@ No charting dependency is selected in advance. Start with SVG/CSS or the smalles
 - [ ] Keyboard-only and screen-reader checks for new controls, graph summaries, and computed results.
 - [x] Verify dependency audit, TypeScript, ESLint, 59 unit/component tests, production build, 13 Playwright tests, Pages artifact upload, and GitHub Pages deployment in [Actions run #100](https://github.com/HM-Abdellah/event-horizon/actions/runs/51663213412).
 
-## 6. Architecture constraints
+## 7. Architecture constraints
 
 - Keep equations and domain validation in `src/scientific-core/`, not React components.
 - Keep each experiment's controls, presentation, and tests inside its feature folder under `src/features/experiments/`.
@@ -138,14 +146,13 @@ No charting dependency is selected in advance. Start with SVG/CSS or the smalles
 - Do not add Three.js, a plotting framework, Web Workers, a backend, or a database before a specific requirement demonstrates the need.
 - Preserve the static hosting constraint: visitors should only need the public website URL.
 
-## 7. Explicitly out of scope for Phase 2
+## 8. Explicitly out of scope for Phase 2
 
-- Numerically integrated photon trajectories and general geodesic solvers — Phase 3.
-- Strong-field ray tracing and photon-ring rendering — Phase 3, after numerical validation.
+- General-purpose, researcher-controlled geodesic trajectory experiments with user-defined initial conditions and numerical diagnostics — Phase 3.
 - Kerr/rotating black holes — Phase 4.
 - Full 3D cinematic rendering as a substitute for physical modelling.
 - Runtime Python or server infrastructure.
 
-## 8. Definition of done
+## 9. Definition of done
 
 Phase 2 is complete only when the promised experiments are implemented, their equations and validity regimes are documented, calculations are independently checked, automated tests pass, and the new interactions have responsive and accessibility verification. A visually impressive graph or animation alone is not evidence that a scientific experiment is complete.

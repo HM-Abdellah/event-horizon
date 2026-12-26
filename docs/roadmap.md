@@ -56,23 +56,23 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 
 ## Phase 1.3 — True 3D WebGL Observatory
 
-**Status: Base Three.js / WebGL 2 renderer deployed.** A Schwarzschild ray-tracing and strict mobile-layout upgrade is under automated validation in a feature branch. See [the 3D exploration specification](experience/3d-black-hole-exploration.md).
+**Status: Deployed as a Phase 2 laboratory module.** The opening hero is now a credited M87* observation; the interactive Three.js / WebGL 2 renderer is positioned inside the separate laboratory. See [the 3D exploration specification](experience/3d-black-hole-exploration.md).
 
 - [x] Replace the Canvas 2D perspective projection with a real Three.js scene graph and WebGL 2 renderer.
 - [x] Add a perspective camera and interactive orbit controls for mouse, touch, zoom, and keyboard.
 - [x] Build 3D event-horizon geometry, a depth-distributed star field, a thick accretion-disk annulus, GPU shader material, and scene particles.
-- [x] Preserve Schwarzschild reference markers and connect region selection to the rendered 3D geometry.
+- [x] Preserve the Schwarzschild region explanations while removing editor-style wireframe and concentric orbit overlays from the rendered scene.
 - [x] Add a labelled static schematic fallback when WebGL 2 cannot initialize.
 - [x] Document the boundary between real-time 3D rendering and not-yet-implemented relativistic physics.
 - [ ] Verify npm lockfile reproducibility, audit, TypeScript, ESLint, unit/component tests, production build, and Playwright.
 - [ ] Manually inspect WebGL 2 rendering, memory use, frame rate, heat, and touch interaction on a real Android phone and desktop.
 - [ ] Complete keyboard-only and reduced-motion verification.
 
-**Current scientific milestone:** validate the Schwarzschild GPU ray-tracing pass against the independent TypeScript reference integrator, expand numerical convergence tests, and complete real-device Android/desktop acceptance. GRMHD, radiative transfer, and Kerr spacetime remain future research milestones.
+**Current scientific milestone:** expand numerical convergence tests for the Schwarzschild GPU ray-tracing pass against the independent TypeScript reference integrator, then complete real-device Android/desktop acceptance. GRMHD, radiative transfer, and Kerr spacetime remain future research milestones.
 
 ## Phase 2 — Interactive Physics Laboratory
 
-**Status: In progress — first Photon Sphere Experiment implemented, automated-tested, and deployed.** See [Phase 2 Engineering Plan](phase-2-plan.md).
+**Status: In progress — the dedicated laboratory now contains the Schwarzschild ray-tracing visualization, Photon Sphere Experiment, Weak-Field Lensing, and Schwarzschild parameter explorer.** See [Phase 2 Engineering Plan](phase-2-plan.md).
 
 - [x] Review the Schwarzschild null-geodesic effective potential and derive the photon-sphere critical impact parameter.
 - [x] Document the photon-sphere experiment's equations, assumptions, input domain, floating-point boundary behavior, reference case, and sources in [its scientific specification](scientific/schwarzschild-photon-sphere-experiment.md).
@@ -83,14 +83,17 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 - [x] Verify dependency audit, TypeScript, ESLint, unit/component tests, production build, Playwright, artifact upload, and GitHub Pages deployment for the combined Phase 2 experience in [Actions run #100](https://github.com/HM-Abdellah/event-horizon/actions/runs/51663213412).
 - [x] Add a computed SVG graph to the weak-field lensing experiment, with live selected-input marker, logarithmic axes, and an accessible reference table.
 - [x] Add a separately scoped weak-field gravitational-lensing Scientific Core model and responsive experiment UI, with explicit approximation limits.
+- [x] Separate the decorative M87* observational hero from the interactive laboratory.
+- [x] Add a laboratory directory linking the Schwarzschild parameter explorer, ray-tracing visualization, photon-sphere experiment, and weak-field lensing experiment.
+- [x] Remove editor-style orbit rings and wireframe reference geometry from the live 3D scene while retaining the explanatory region panel.
 - [ ] Complete the broader Phase 2 acceptance review, including manual accessibility verification of new experiment controls and outputs.
 
 ## Phase 3 — Relativistic Simulation
 
-- Geodesic equations and numerical integration.
-- Photon trajectories and initial conditions.
-- Coordinate-system documentation and numerical error analysis.
-- 2D and, where justified, 3D visualization.
+- General-purpose geodesic experiments with user-controlled initial conditions and documented coordinate systems.
+- Trajectory inspection, turning-point and capture diagnostics, and reproducible parameter sweeps.
+- Numerical error estimation, convergence studies, and broader GPU/reference-solver comparison.
+- Extend the 2D/3D visualization beyond the current camera-derived Schwarzschild ray-tracing view.
 
 ## Phase 4 — Advanced Black-Hole Physics
 

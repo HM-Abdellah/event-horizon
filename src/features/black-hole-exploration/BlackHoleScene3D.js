@@ -2,13 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createSchwarzschildRayTracingPass } from "./SchwarzschildRayTracing.js";
 
-const RADII = Object.freeze({ horizon: 1, photonSphere: 1.5, isco: 3, disk: 3.8 });
-const COLORS = Object.freeze({
-  horizon: 0xe4a36a,
-  "photon-sphere": 0x72d8e5,
-  isco: 0xb4c3d4,
-  disk: 0xe4a36a,
-});
+const HORIZON_RADIUS = 1;
 const DISK_INNER = 3.08;
 const DISK_OUTER = 6.15;
 
@@ -194,77 +188,6 @@ function createAccretionDisk() {
   return group;
 }
 
-function createRegionMarkers() {
-  const group = new THREE.Group();
-  const materials = {};
-
-  const horizonMaterial = new THREE.MeshBasicMaterial({
-    color: COLORS.horizon,
-    transparent: true,
-    opacity: 0.28,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-  const horizon = new THREE.Mesh(
-    new THREE.TorusGeometry(RADII.horizon + 0.025, 0.012, 8, 160),
-    horizonMaterial,
-  );
-  horizon.rotation.x = Math.PI / 2;
-  group.add(horizon);
-  materials.horizon = horizonMaterial;
-
-  const photonMaterial = new THREE.MeshBasicMaterial({
-    color: COLORS["photon-sphere"],
-    wireframe: true,
-    transparent: true,
-    opacity: 0.16,
-    depthWrite: false,
-  });
-  group.add(new THREE.Mesh(
-    new THREE.SphereGeometry(RADII.photonSphere, 44, 28),
-    photonMaterial,
-  ));
-  materials["photon-sphere"] = photonMaterial;
-
-  const iscoMaterial = new THREE.MeshBasicMaterial({
-    color: COLORS.isco,
-    transparent: true,
-    opacity: 0.25,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-  const isco = new THREE.Mesh(
-    new THREE.TorusGeometry(RADII.isco, 0.014, 8, 180),
-    iscoMaterial,
-  );
-  isco.rotation.x = Math.PI / 2;
-  group.add(isco);
-  materials.isco = iscoMaterial;
-
-  const diskMaterial = new THREE.MeshBasicMaterial({
-    color: COLORS.disk,
-    transparent: true,
-    opacity: 0.3,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-  const diskReference = new THREE.Mesh(
-    new THREE.TorusGeometry(RADII.disk, 0.012, 8, 180),
-    diskMaterial,
-  );
-  diskReference.rotation.x = Math.PI / 2;
-  group.add(diskReference);
-  materials.disk = diskMaterial;
-
-  // Keep explanatory guides visible above the ray-traced image when enabled.
-  for (const marker of group.children) {
-    marker.renderOrder = 1100;
-    marker.material.depthTest = false;
-  }
-
-  return { group, materials };
-}
-
 export function createBlackHoleScene(container, options = {}) {
   let renderer;
   try {
@@ -291,7 +214,7 @@ export function createBlackHoleScene(container, options = {}) {
   canvas.dataset.renderer = "three-webgl2";
   canvas.dataset.engine = "three.js r188";
   canvas.dataset.lensing = "schwarzschild-null-geodesic-rk4";
-  canvas.setAttribute("aria-label", "Interactive real-time 3D scene of a Schwarzschild black hole. Drag to orbit, pinch or scroll to zoom, and use arrow keys to rotate. Press Home to reset the camera.");
+  canvas.setAttribute("aria-label", "Interactive Schwarzschild ray-tracing simulation. Drag to orbit the camera, pinch or scroll to zoom, and use arrow keys to rotate. Press Home to reset the camera.");
   canvas.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight ArrowUp ArrowDown Home");
   canvas.tabIndex = 0;
   container.replaceChildren(canvas);
@@ -324,7 +247,7 @@ export function createBlackHoleScene(container, options = {}) {
   const world = new THREE.Group();
   scene.add(world);
   const horizon = new THREE.Mesh(
-    new THREE.SphereGeometry(RADII.horizon, 80, 56),
+    new THREE.SphereGeometry(HORIZON_RADIUS, 80, 56),
     new THREE.MeshBasicMaterial({ color: 0x010205 }),
   );
   horizon.name = "Schwarzschild event horizon";
@@ -345,8 +268,6 @@ export function createBlackHoleScene(container, options = {}) {
 
   const diskGroup = createAccretionDisk();
   world.add(diskGroup);
-  const { group: markerGroup, materials: markerMaterials } = createRegionMarkers();
-  world.add(markerGroup);
 
   let targetOffset = 0;
   let baseZoom = Number.isFinite(options.zoom) ? options.zoom : 1;
@@ -409,16 +330,6 @@ export function createBlackHoleScene(container, options = {}) {
   }
   canvas.addEventListener("keydown", onKeyDown);
 
-  function updateSelectedRegion(regionId) {
-    const selected = regionId in markerMaterials ? regionId : "photon-sphere";
-    for (const [id, material] of Object.entries(markerMaterials)) {
-      material.color.setHex(COLORS[id]);
-      if (id === "photon-sphere") material.opacity = selected === id ? 0.54 : 0.12;
-      else material.opacity = selected === id ? 0.88 : 0.2;
-    }
-  }
-  updateSelectedRegion(options.selectedRegion || "photon-sphere");
-  markerGroup.visible = options.showMarkers !== false;
 
   const resize = () => {
     const width = Math.max(1, container.clientWidth);
@@ -453,12 +364,6 @@ export function createBlackHoleScene(container, options = {}) {
   return {
     setAutoRotate(enabled) {
       controls.autoRotate = Boolean(enabled);
-    },
-    setShowMarkers(enabled) {
-      markerGroup.visible = Boolean(enabled);
-    },
-    setSelectedRegion(regionId) {
-      updateSelectedRegion(regionId);
     },
     setLensing(enabled) {
       rayTracingPass.setEnabled(enabled);

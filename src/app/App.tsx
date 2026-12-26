@@ -1,3 +1,4 @@
+import BlackHoleHero from "../features/black-hole-hero/BlackHoleHero";
 import BlackHoleExploration from "../features/black-hole-exploration/BlackHoleExploration";
 import BlackHoleAnatomy from "../features/black-hole-anatomy/BlackHoleAnatomy";
 import BlackHoleIntroduction from "../features/black-hole-introduction/BlackHoleIntroduction";
@@ -25,7 +26,7 @@ const capabilities = [
     title: "Run interactive experiments",
     description:
       "Change physical parameters and inspect results produced by documented mathematical models.",
-    status: "IN DEVELOPMENT",
+    status: "LIVE EXPERIMENTS",
   },
   {
     index: "03",
@@ -33,6 +34,37 @@ const capabilities = [
     description:
       "Follow equations, units, assumptions, and numerical limitations behind every result.",
     status: "CORE PRINCIPLE",
+  },
+];
+
+const experiments = [
+  {
+    number: "01",
+    title: "Schwarzschild Explorer",
+    detail: "Mass, characteristic radii, and Hawking temperature.",
+    href: "#schwarzschild-explorer",
+    type: "PARAMETER EXPLORER",
+  },
+  {
+    number: "02",
+    title: "Ray-Tracing Simulation",
+    detail: "A navigable 3D view with Schwarzschild light bending.",
+    href: "#black-hole-simulation",
+    type: "3D VISUALIZATION",
+  },
+  {
+    number: "03",
+    title: "Photon Sphere",
+    detail: "Investigate capture, the critical limit, and scattering.",
+    href: "#photon-sphere-experiment",
+    type: "ANALYTIC MODEL",
+  },
+  {
+    number: "04",
+    title: "Weak-Field Lensing",
+    detail: "Calculate deflection in the weak-field regime.",
+    href: "#weak-field-lensing-experiment",
+    type: "APPROXIMATION",
   },
 ];
 
@@ -58,12 +90,12 @@ export default function App() {
           ))}
         </nav>
 
-        <a className="header-link" href="#overview">
-          START EXPLORING <span aria-hidden="true">↗</span>
+        <a className="header-link" href="#laboratory">
+          ENTER LAB <span aria-hidden="true">↗</span>
         </a>
       </header>
 
-      <BlackHoleExploration />
+      <BlackHoleHero />
 
       <section className="intro-section" id="explore">
         <div className="section-heading">
@@ -91,14 +123,46 @@ export default function App() {
       </section>
 
       <BlackHoleIntroduction />
-
       <BlackHoleAnatomy />
 
-      <SchwarzschildExplorer />
+      <section
+        className="laboratory-section"
+        id="laboratory"
+        aria-labelledby="laboratory-title"
+      >
+        <div className="laboratory-intro">
+          <p className="eyebrow">PHASE 02 / INTERACTIVE PHYSICS LABORATORY</p>
+          <h2 id="laboratory-title">From observation to experiment.</h2>
+          <p>
+            Explore separate, scientifically scoped models. Change their
+            parameters, inspect computed outputs, and compare what each model
+            can — and cannot — explain.
+          </p>
 
-      <PhotonSphereExperiment />
+          <nav className="laboratory-directory" aria-label="Laboratory experiments">
+            {experiments.map((experiment) => (
+              <a
+                className="laboratory-card"
+                href={experiment.href}
+                key={experiment.number}
+              >
+                <span className="laboratory-card-topline">
+                  <span>{experiment.number}</span>
+                  <span>{experiment.type}</span>
+                </span>
+                <strong>{experiment.title}</strong>
+                <span className="laboratory-card-detail">{experiment.detail}</span>
+                <span className="laboratory-card-arrow" aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </nav>
+        </div>
 
-      <WeakFieldLensingExperiment />
+        <SchwarzschildExplorer />
+        <BlackHoleExploration />
+        <PhotonSphereExperiment />
+        <WeakFieldLensingExperiment />
+      </section>
 
       <footer className="site-footer">
         <a className="footer-brand" href="#overview">EVENT HORIZON</a>
