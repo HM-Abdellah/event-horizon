@@ -468,3 +468,28 @@ test("lets visitors inspect evidence channels and keeps the analysis panel respo
     expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth + 1);
   }
 });
+
+
+test("connects anatomy concepts to the matching laboratory experiments", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const transition = page.getByRole("region", {
+    name: "From black-hole anatomy to laboratory experiments",
+  });
+  await expect(transition.getByRole("heading", { name: /you know the structure/i })).toBeVisible();
+  await expect(transition.getByRole("link", { name: /open schwarzschild explorer/i })).toHaveAttribute("href", "#schwarzschild-explorer");
+  await expect(transition.getByRole("link", { name: /open photon sphere experiment/i })).toHaveAttribute("href", "#photon-sphere-experiment");
+  await expect(transition.getByRole("link", { name: /open lensing experiment/i })).toHaveAttribute("href", "#weak-field-lensing-experiment");
+  await expect(transition.getByRole("link", { name: /enter 3d simulation/i })).toHaveAttribute("href", "#black-hole-simulation");
+
+  const dimensions = await transition.evaluate((element) => ({
+    viewportWidth: document.documentElement.clientWidth,
+    documentWidth: document.documentElement.scrollWidth,
+    cardCount: element.querySelectorAll(".experiment-path-card").length,
+    columns: getComputedStyle(element.querySelector(".experiment-path-grid")!).gridTemplateColumns.split(" ").length,
+  }));
+  expect(dimensions.cardCount).toBe(4);
+  expect(dimensions.columns).toBe(1);
+  expect(dimensions.documentWidth).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
+});
