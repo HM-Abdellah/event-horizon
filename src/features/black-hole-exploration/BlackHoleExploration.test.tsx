@@ -66,7 +66,7 @@ describe("BlackHoleExploration", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "ACCRETION DISK" }));
     expect(screen.getByRole("heading", { name: "Accretion disk" })).toBeTruthy();
-    expect(screen.getByText(/disk is rendered through traced light paths/i)).toBeTruthy();
+    expect(screen.getByText(/simplified radial emissivity profile/i)).toBeTruthy();
     expect(screen.queryByRole("button", { name: /show orbits|hide orbits/i })).toBeNull();
   });
 
