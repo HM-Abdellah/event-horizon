@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 
@@ -20,8 +20,9 @@ describe("App", () => {
     expect(
       screen.getByRole("img", { name: /event horizon telescope observation of m87/i }),
     ).toBeTruthy();
+    const hero = screen.getByRole("region", { name: /a window into extreme gravity/i });
     expect(
-      screen.getByRole("link", { name: /enter the laboratory/i }).getAttribute("href"),
+      within(hero).getByRole("link", { name: /enter the laboratory/i }).getAttribute("href"),
     ).toBe("#laboratory");
     expect(document.querySelector("#overview .scene-viewport")).toBeNull();
   });
