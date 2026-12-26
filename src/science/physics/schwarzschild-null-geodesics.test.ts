@@ -36,6 +36,15 @@ describe("Schwarzschild null geodesics", () => {
     expect(result.angularSweep).toBeGreaterThan(3 * Math.PI);
   });
 
+  it("converges toward the same strong-deflection result as the angular step is refined", () => {
+    const coarse = traceSchwarzschildNullGeodesic(2.6, { angularStep: 0.04 });
+    const fine = traceSchwarzschildNullGeodesic(2.6, { angularStep: 0.02 });
+
+    expect(coarse.outcome).toBe("escaped");
+    expect(fine.outcome).toBe("escaped");
+    expect(Math.abs(coarse.angularSweep - fine.angularSweep)).toBeLessThan(0.04);
+  });
+
   it("keeps the exactly critical ray near the unstable photon orbit", () => {
     const result = traceSchwarzschildNullGeodesic(CRITICAL_IMPACT_PARAMETER);
 
