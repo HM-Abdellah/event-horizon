@@ -427,19 +427,23 @@ test("keeps the observatory journey readable and connected across screen sizes",
 });
 
 test("lets visitors inspect evidence channels and keeps the analysis panel responsive", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto("/");
+
+  const introduction = page.locator("#introduction");
+  const panel = introduction.getByRole("region", { name: "Selected evidence analysis" });
+  const stellarOrbits = introduction.getByRole("button", {
+    name: "Inspect Stellar orbits evidence",
+  });
+  const surroundingMatter = introduction.getByRole("button", {
+    name: "Inspect Hot surrounding matter evidence",
+  });
+
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
 
-    const introduction = page.locator("#introduction");
-    const panel = introduction.getByRole("region", { name: "Selected evidence analysis" });
-    const stellarOrbits = introduction.getByRole("button", {
-      name: "Inspect Stellar orbits evidence",
-    });
-    const surroundingMatter = introduction.getByRole("button", {
-      name: "Inspect Hot surrounding matter evidence",
-    });
-
+    await stellarOrbits.focus();
+    await stellarOrbits.press("Enter");
     await expect(stellarOrbits).toHaveAttribute("aria-pressed", "true");
     await expect(panel).toContainText("Track a star’s position across the sky");
 
