@@ -59,15 +59,12 @@ export default function BlackHoleExploration() {
   const [autoRotate, setAutoRotate] = useState(
     () => !(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false),
   );
-  const [showMarkers, setShowMarkers] = useState(true);
   const [lensingEnabled, setLensingEnabled] = useState(true);
   const [zoom, setZoom] = useState(1);
   const [rendererStatus, setRendererStatus] = useState<RendererStatus>("loading");
   const [rendererError, setRendererError] = useState<string | null>(null);
   const initialSceneOptions = useRef({
     autoRotate,
-    showMarkers,
-    selectedRegion,
     zoom,
     enableLensing: lensingEnabled,
   });
@@ -115,14 +112,6 @@ export default function BlackHoleExploration() {
   }, [autoRotate]);
 
   useEffect(() => {
-    sceneRef.current?.setShowMarkers(showMarkers);
-  }, [showMarkers]);
-
-  useEffect(() => {
-    sceneRef.current?.setSelectedRegion(selectedRegion);
-  }, [selectedRegion]);
-
-  useEffect(() => {
     sceneRef.current?.setLensing(lensingEnabled);
   }, [lensingEnabled]);
 
@@ -145,7 +134,7 @@ export default function BlackHoleExploration() {
         : "WEBGL 2 UNAVAILABLE";
 
   return (
-    <section className="black-hole-exploration" id="overview" aria-labelledby="exploration-title">
+    <section className="black-hole-exploration" id="black-hole-simulation" aria-labelledby="exploration-title">
       <div className="exploration-stage">
         <div
           ref={viewportRef}
@@ -183,20 +172,20 @@ export default function BlackHoleExploration() {
           <span>
             <i className="scene-live-dot" /> {rendererLabel}
           </span>
-          <span>SCHWARZSCHILD SPACETIME <b>/</b> CONCEPTUAL MODEL</span>
+          <span>SCHWARZSCHILD SPACETIME <b>/</b> NULL-GEODESIC MODEL</span>
           {rendererStatus === "ready" && (
             <span className="scene-physics-badge">NULL-GEODESIC RAY TRACING · GPU</span>
           )}
         </div>
 
         <div className="exploration-copy">
-          <p className="eyebrow"><span className="status-dot" /> AN INTERACTIVE COMPUTATIONAL LABORATORY</p>
-          <h1 id="exploration-title">Beyond the <span>event horizon.</span></h1>
+          <p className="eyebrow"><span className="status-dot" /> PHASE 02 / ADVANCED VISUAL EXPERIMENT</p>
+          <h2 id="exploration-title">Schwarzschild <span>ray tracing.</span></h2>
           <p className="exploration-description">
-            Enter a navigable 3D scene around a non-rotating black hole. Orbit the camera, move through the stellar environment, and inspect the key Schwarzschild regions.
+            Inspect a non-rotating black hole through a live 3D renderer. Camera-derived light rays are integrated through Schwarzschild spacetime to reveal the capture shadow and gravitationally lensed background.
           </p>
-          <a className="exploration-cta" href="#explore">
-            Explore the concepts <span aria-hidden="true">↓</span>
+          <a className="exploration-cta" href="#photon-sphere-experiment">
+            Open the next experiment <span aria-hidden="true">↓</span>
           </a>
         </div>
 
@@ -219,16 +208,7 @@ export default function BlackHoleExploration() {
             onClick={() => setAutoRotate((current) => !current)}
           >
             <span aria-hidden="true">{autoRotate ? "Ⅱ" : "▶"}</span>
-            {autoRotate ? "Pause orbit" : "Auto orbit"}
-          </button>
-          <button
-            type="button"
-            className={showMarkers ? "scene-control is-active" : "scene-control"}
-            aria-pressed={showMarkers}
-            onClick={() => setShowMarkers((current) => !current)}
-          >
-            <span aria-hidden="true">◎</span>
-            {showMarkers ? "Hide orbits" : "Show orbits"}
+            {autoRotate ? "Pause camera orbit" : "Auto camera orbit"}
           </button>
           <button
             type="button"
@@ -283,7 +263,7 @@ export default function BlackHoleExploration() {
       </div>
 
       <p className="scene-disclaimer">
-        REAL-TIME 3D + SCHWARZSCHILD RAY TRACING · A GPU pass numerically integrates the Schwarzschild null-geodesic orbit equation with RK4 for light rays near the black hole, producing a curved background, capture shadow, and lensed disk images. Disk brightness includes simplified gravitational-redshift and relativistic Doppler weighting. The emitting gas pattern is procedural: this is not a GRMHD plasma simulation, and the model does not include black-hole spin (Kerr spacetime).
+        REAL-TIME 3D + SCHWARZSCHILD RAY TRACING · A GPU pass numerically integrates the Schwarzschild null-geodesic orbit equation with RK4 for camera rays, producing a lensed background, capture shadow, and disk intersections. Disk brightness includes simplified gravitational-redshift and relativistic Doppler weighting. The emitting gas pattern is procedural: this is not a GRMHD plasma simulation, and the model does not include black-hole spin (Kerr spacetime).
       </p>
     </section>
   );
