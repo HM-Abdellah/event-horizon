@@ -16,7 +16,7 @@ These are references for design decisions, not templates to copy. Existing React
 
 ## Experience principles
 
-1. **The phenomenon is the hero.** A real-time 3D black-hole scene leads the first viewport; copy and controls sit around it instead of competing for equal attention.
+1. **The observation is the hero.** The first viewport uses the real Event Horizon Telescope observation of M87*, with clear visible image credit. It is a cinematic introduction, not the simulation interface.
 2. **One clear visual signature.** Deep negative space, a large typographic statement, sparse scientific HUD elements, and a warm/cool contrast.
 3. **Progressive disclosure.** The first screen invites exploration. Model controls and explanatory region details sit in a compact instrument panel directly below the scene.
 4. **Motion has a job.** Camera movement communicates orientation; selection highlights a reference region; transitions provide hierarchy. No decorative animation is allowed to obscure controls or content.
@@ -48,16 +48,16 @@ Cyan and amber have distinct jobs. Amber is not used as a generic glow, and cyan
 ## Composition
 
 ### Opening scene
-- Floating glass-like navigation over the scene; it must not obscure content or focus order.
-- Full-width dark 3D environment with a subtle HUD grid and carefully controlled vignette.
-- Hero copy anchored left on desktop, with the black-hole scene biased right.
-- On narrow screens, the copy moves above the visual centre and the black hole is framed below it.
-- One primary action leads to the next learning section.
-- A discreet model label names the Schwarzschild conceptual view; never claim the scene is a physical ray-tracing result.
+- Floating navigation sits above a dark cinematic composition without obscuring content or focus order.
+- Hero copy is anchored left on desktop; the M87* observation is placed right with a restrained vignette.
+- On narrow screens, copy comes first and the observation follows in a dedicated row.
+- One primary action enters the laboratory.
+- The image credit remains visible next to the image. The page labels it as a real observation, not a generated simulation.
 
-### Instrument panel
-- Scene controls form one coherent group below the stage.
-- Region selection and detail share one surface, with the selected state clearly indicated.
+### Laboratory simulation panel
+- The 3D ray-tracing simulation lives below the educational sections, inside the dedicated laboratory.
+- Camera, lensing, zoom, and reset controls form one coherent group below the scene.
+- Region selection updates the explanatory text panel but does not draw orbit rings or wireframe spheres over the image.
 - Controls retain minimum 44px hit areas where practical and visible keyboard focus.
 - The panel uses a single dark material, thin border, and consistent radius.
 
@@ -79,7 +79,7 @@ Cyan and amber have distinct jobs. Amber is not used as a generic glow, and cyan
 
 ## Rendering and scientific honesty
 
-The primary experience uses **Three.js r188 with WebGL 2** for the navigable scene: real meshes, a perspective camera, depth-buffered geometry, 3D star-field cues, and orbit controls. A camera-derived GPU pass now integrates Schwarzschild null-geodesic paths, classifies capture and escape, detects equatorial disk crossings, and composites a lensed background and disk image over the 3D scene.
+The laboratory's visual experiment uses **Three.js r188 with WebGL 2** for the navigable scene: real meshes, a perspective camera, depth-buffered geometry, 3D star-field cues, and orbit controls. A camera-derived GPU pass integrates Schwarzschild null-geodesic paths, classifies capture and escape, detects equatorial disk crossings, and composites a lensed background and disk image over the 3D scene.
 
 The renderer is a **Schwarzschild ray-tracing visualization**, not a complete general-relativistic astrophysics simulation:
 - Event horizon: 1.0 Schwarzschild radius.
