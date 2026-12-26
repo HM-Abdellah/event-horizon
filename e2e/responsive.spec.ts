@@ -196,11 +196,11 @@ test("updates Schwarzschild outputs when the mass changes", async ({ page }) => 
   await massInput.fill("20");
 
   await expect(
-    page.locator("#laboratory").getByLabel("Schwarzschild radius in kilometres"),
+    page.locator("#schwarzschild-explorer").getByLabel("Schwarzschild radius in kilometres"),
   ).toContainText("59.07");
 
   await expect(
-    page.locator("#laboratory").getByLabel("Photon-sphere radius in kilometres"),
+    page.locator("#schwarzschild-explorer").getByLabel("Photon-sphere radius in kilometres"),
   ).toContainText("88.6");
 });
 
@@ -217,7 +217,7 @@ test("rejects an out-of-range mass without showing stale results", async ({ page
   ).toBeVisible();
 
   await expect(
-    page.locator("#laboratory").getByLabel("Schwarzschild radius in kilometres"),
+    page.locator("#schwarzschild-explorer").getByLabel("Schwarzschild radius in kilometres"),
   ).toHaveText("—km");
 });
 
