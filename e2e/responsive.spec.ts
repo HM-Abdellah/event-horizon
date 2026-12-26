@@ -475,7 +475,7 @@ test("connects anatomy concepts to the matching laboratory experiments", async (
   await page.goto("/");
 
   const transition = page.getByRole("region", {
-    name: "From black-hole anatomy to laboratory experiments",
+    name: /you know the structure\. now test the physics/i,
   });
   await expect(transition.getByRole("heading", { name: /you know the structure/i })).toBeVisible();
   await expect(transition.getByRole("link", { name: /open schwarzschild explorer/i })).toHaveAttribute("href", "#schwarzschild-explorer");
