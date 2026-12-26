@@ -18,12 +18,12 @@ for (const viewport of responsiveViewports) {
     await page.goto("/");
 
     await expect(
-      page.getByRole("heading", { name: /beyond the event horizon/i }),
+      page.getByRole("heading", { name: /a window into extreme gravity/i }),
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: /explore the concepts/i }),
+      page.getByRole("link", { name: /enter the laboratory/i }),
     ).toBeVisible();
-    const rendererReady = page.getByText(/three\.js \/ webgl 2 · real-time 3d/i);
+    const rendererReady = page.locator("#black-hole-simulation").getByText(/three\.js \/ webgl 2 · real-time 3d/i);
     const rendererUnavailable = page.getByRole("status", {
       name: /3d graphics unavailable/i,
     });
@@ -65,15 +65,15 @@ for (const viewport of responsiveViewports) {
   });
 }
 
-test("keeps mobile hero copy above a dedicated 3D scene viewport", async ({ page }) => {
+test("keeps the decorative observation hero separate from the laboratory simulation on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/");
 
   await expect(
-    page.getByRole("heading", { name: /beyond the event horizon/i }),
+    page.getByRole("heading", { name: /a window into extreme gravity/i }),
   ).toBeVisible();
   await expect(
-    page.locator(".scene-viewport canvas[data-renderer=\"three-webgl2\"]"),
+    page.locator("#black-hole-simulation .scene-viewport canvas[data-renderer=\"three-webgl2\"]"),
   ).toBeVisible();
 
   const copy = page.locator(".exploration-copy");
@@ -100,7 +100,7 @@ test("keeps mobile hero copy above a dedicated 3D scene viewport", async ({ page
     expect(layout.scenePosition, `mobile scene must take part in layout at ${width}px`).toBe("relative");
     expect(
       copyBounds!.y + copyBounds!.height + 8,
-      `hero copy overlaps the 3D scene at ${width}px`,
+      `hero copy overlaps the observation image at ${width}px`,
     ).toBeLessThanOrEqual(sceneBounds!.y);
     expect(
       copyBounds!.y,
@@ -113,7 +113,7 @@ test("keeps mobile hero copy above a dedicated 3D scene viewport", async ({ page
   }
 });
 
-test("compiles and runs the Schwarzschild GPU ray-tracing pass", async ({ page }) => {
+test("compiles and runs the Schwarzschild GPU ray-tracing pass inside the laboratory", async ({ page }) => {
   const shaderErrors: string[] = [];
   const runtimeErrors: string[] = [];
 
@@ -127,10 +127,10 @@ test("compiles and runs the Schwarzschild GPU ray-tracing pass", async ({ page }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
-  const canvas = page.locator(".scene-viewport canvas[data-renderer=\"three-webgl2\"]");
+  const canvas = page.locator("#black-hole-simulation .scene-viewport canvas[data-renderer=\"three-webgl2\"]");
   await expect(canvas).toBeVisible();
   await expect(canvas).toHaveAttribute("data-lensing", "schwarzschild-null-geodesic-rk4");
-  await expect(page.getByRole("button", { name: "Lensing ON" })).toBeVisible();
+  await expect(page.locator("#black-hole-simulation").getByRole("button", { name: "Lensing ON" })).toBeVisible();
 
   // Allow the first WebGL frames and lazy shader compilation to complete.
   await page.waitForTimeout(1200);
@@ -287,9 +287,9 @@ test("lets visitors explore scene controls and select a Schwarzschild region", a
   await page.getByRole("button", { name: "Lensing OFF" }).click();
   await expect(page.getByRole("button", { name: "Lensing ON" })).toHaveAttribute("aria-pressed", "true");
 
-  await expect(page.getByRole("button", { name: "Pause orbit" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Pause camera orbit" })).toBeVisible();
   await page.getByRole("button", { name: "Pause orbit" }).click();
-  await expect(page.getByRole("button", { name: "Auto orbit" })).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("button", { name: "Auto camera orbit" })).toHaveAttribute("aria-pressed", "false");
 
   await page.getByRole("button", { name: "EVENT HORIZON" }).click();
   await expect(
@@ -301,11 +301,11 @@ test("lets visitors explore scene controls and select a Schwarzschild region", a
   await page.getByRole("button", { name: "Hide orbits" }).click();
   await expect(page.getByRole("button", { name: "Show orbits" })).toHaveAttribute("aria-pressed", "false");
 
-  const zoom = page.getByRole("slider", { name: "Scene zoom" });
+  const zoom = page.locator("#black-hole-simulation").getByRole("slider", { name: "Scene zoom" });
   await zoom.focus();
   await zoom.press("ArrowRight");
   await expect(zoom).toHaveValue("1.01");
 
-  await page.getByRole("button", { name: /reset view/i }).click();
+  await simulation.getByRole("button", { name: /reset view/i }).click();
   await expect(zoom).toHaveValue("1");
 });
