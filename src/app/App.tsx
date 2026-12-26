@@ -2,6 +2,7 @@ import BlackHoleHero from "../features/black-hole-hero/BlackHoleHero";
 import ObservatoryBridge from "../features/observatory-bridge/ObservatoryBridge";
 import BlackHoleExploration from "../features/black-hole-exploration/BlackHoleExploration";
 import BlackHoleAnatomy from "../features/black-hole-anatomy/BlackHoleAnatomy";
+import AnatomyLabTransition from "../features/anatomy-lab-transition/AnatomyLabTransition";
 import BlackHoleIntroduction from "../features/black-hole-introduction/BlackHoleIntroduction";
 import SchwarzschildExplorer from "../features/experiments/schwarzschild/SchwarzschildExplorer";
 import PhotonSphereExperiment from "../features/experiments/photon-sphere/PhotonSphereExperiment";
@@ -126,6 +127,7 @@ export default function App() {
 
       <BlackHoleIntroduction />
       <BlackHoleAnatomy />
+      <AnatomyLabTransition />
 
       <section
         className="laboratory-section"
