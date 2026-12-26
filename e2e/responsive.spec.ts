@@ -113,6 +113,32 @@ test("keeps mobile hero copy above a dedicated 3D scene viewport", async ({ page
   }
 });
 
+test("compiles and runs the Schwarzschild GPU ray-tracing pass", async ({ page }) => {
+  const shaderErrors: string[] = [];
+  const runtimeErrors: string[] = [];
+
+  page.on("console", (message) => {
+    if (message.type() === "error" && /WebGLProgram|Shader Error|GLSL/i.test(message.text())) {
+      shaderErrors.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => runtimeErrors.push(error.message));
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const canvas = page.locator(".scene-viewport canvas[data-renderer=\"three-webgl2\"]");
+  await expect(canvas).toBeVisible();
+  await expect(canvas).toHaveAttribute("data-lensing", "schwarzschild-null-geodesic-rk4");
+  await expect(page.getByRole("button", { name: "Lensing ON" })).toBeVisible();
+
+  // Allow the first WebGL frames and lazy shader compilation to complete.
+  await page.waitForTimeout(1200);
+
+  expect(shaderErrors, "the ray-tracing shader must compile without GLSL errors").toEqual([]);
+  expect(runtimeErrors, "the scene must not raise runtime exceptions").toEqual([]);
+});
+
 test("provides a visible keyboard skip link to the main content", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");
