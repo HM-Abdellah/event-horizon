@@ -19,10 +19,44 @@
   position: absolute;
   z-index: -1;
   inset: 0;
+  overflow: hidden;
   background:
     radial-gradient(ellipse at 78% 48%, rgb(226 131 66 / 10%), transparent 32%),
     linear-gradient(180deg, transparent 74%, #05070b 100%);
   pointer-events: none;
+}
+
+.hero-atmosphere::before,
+.hero-atmosphere::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.hero-atmosphere::before {
+  opacity: .48;
+  background-image:
+    radial-gradient(1px 1px at 9% 18%, rgb(220 233 248 / 72%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 17% 72%, rgb(220 233 248 / 48%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 28% 38%, rgb(220 233 248 / 56%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 42% 13%, rgb(220 233 248 / 42%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 53% 83%, rgb(220 233 248 / 55%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 68% 23%, rgb(220 233 248 / 40%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 87% 68%, rgb(220 233 248 / 52%) 50%, transparent 100%),
+    radial-gradient(1px 1px at 94% 34%, rgb(220 233 248 / 62%) 50%, transparent 100%);
+  background-repeat: no-repeat;
+}
+
+.hero-atmosphere::after {
+  opacity: .32;
+  background: radial-gradient(
+    ellipse at 76% 48%,
+    rgb(215 113 66 / 18%) 0%,
+    rgb(126 65 48 / 7%) 34%,
+    transparent 66%
+  );
+  animation: hero-atmosphere-drift 18s ease-in-out infinite alternate;
 }
 
 .hero-content {
@@ -30,6 +64,7 @@
   z-index: 2;
   max-width: 560px;
   padding-bottom: 28px;
+  animation: hero-content-arrive .9s cubic-bezier(.2, .7, .2, 1) both;
 }
 
 .hero-eyebrow {
@@ -107,6 +142,26 @@
   background: radial-gradient(ellipse, rgb(71 30 20 / 20%), transparent 68%);
 }
 
+.hero-observation-frame::before {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(232 127 73 / 23%) 0%,
+    rgb(171 84 53 / 10%) 38%,
+    transparent 70%
+  );
+  content: "";
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.94);
+  animation: hero-corona-breathe 13s ease-in-out infinite alternate;
+}
+
 .hero-observation-frame::after {
   position: absolute;
   inset: 0;
@@ -118,6 +173,8 @@
 }
 
 .hero-observation img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   max-height: min(680px, 69svh);
@@ -125,6 +182,7 @@
   object-fit: contain;
   filter: contrast(1.08) saturate(1.08);
   mix-blend-mode: screen;
+  animation: hero-image-arrive 1.1s cubic-bezier(.2, .7, .2, 1) .08s both;
 }
 
 .hero-observation figcaption {
@@ -158,6 +216,7 @@
   color: rgb(188 201 217 / 45%);
   font: 8px var(--mono);
   letter-spacing: .13em;
+  animation: hero-footline-arrive .8s ease-out .32s both;
 }
 
 @media (max-width: 900px) {
@@ -273,6 +332,38 @@
   }
 }
 
+@keyframes hero-atmosphere-drift {
+  from { opacity: .2; transform: translate3d(-1.2%, 0, 0) scale(1); }
+  to { opacity: .42; transform: translate3d(1.2%, -1%, 0) scale(1.035); }
+}
+
+@keyframes hero-corona-breathe {
+  from { opacity: .48; transform: translate(-50%, -50%) scale(.92); }
+  to { opacity: .9; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+@keyframes hero-content-arrive {
+  from { opacity: 0; transform: translate3d(0, 13px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes hero-image-arrive {
+  from { opacity: 0; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes hero-footline-arrive {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-cta { transition: none; }
+  .hero-atmosphere::after,
+  .hero-observation-frame::before,
+  .hero-content,
+  .hero-observation img,
+  .hero-footline {
+    animation: none;
+  }
 }
