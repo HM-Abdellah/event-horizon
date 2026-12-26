@@ -57,6 +57,47 @@ for (const viewport of responsiveViewports) {
   });
 }
 
+test("adds a restrained cinematic atmosphere without extra rendering layers", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const hero = page.locator("#overview");
+  const atmosphere = await hero.locator(".hero-atmosphere").evaluate((element) => ({
+    dots: getComputedStyle(element, "::before").backgroundImage,
+    pointerEvents: getComputedStyle(element, "::before").pointerEvents,
+    drift: getComputedStyle(element, "::after").animationName,
+  }));
+  const imageEffects = await hero.locator(".hero-observation-frame").evaluate((element) => ({
+    corona: getComputedStyle(element, "::before").animationName,
+    vignetteZ: getComputedStyle(element, "::after").zIndex,
+  }));
+
+  expect(atmosphere.dots).toContain("radial-gradient");
+  expect(atmosphere.pointerEvents).toBe("none");
+  expect(atmosphere.drift).toBe("hero-atmosphere-drift");
+  expect(imageEffects.corona).toBe("hero-corona-breathe");
+  expect(imageEffects.vignetteZ).toBe("2");
+  await expect(hero.locator("canvas")).toHaveCount(0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const reducedMotion = await hero.evaluate((element) => ({
+    atmosphere: getComputedStyle(element.querySelector(".hero-atmosphere")!, "::after").animationName,
+    corona: getComputedStyle(element.querySelector(".hero-observation-frame")!, "::before").animationName,
+    content: getComputedStyle(element.querySelector(".hero-content")!).animationName,
+    image: getComputedStyle(element.querySelector(".hero-observation img")!).animationName,
+    footline: getComputedStyle(element.querySelector(".hero-footline")!).animationName,
+  }));
+
+  expect(reducedMotion).toEqual({
+    atmosphere: "none",
+    corona: "none",
+    content: "none",
+    image: "none",
+    footline: "none",
+  });
+});
+
 test("keeps the decorative observation hero separate from the interactive laboratory", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
