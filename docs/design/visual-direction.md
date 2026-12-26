@@ -1,7 +1,7 @@
 # Visual Direction
 
 **Direction:** Cinematic Observatory — a research instrument with the atmosphere of deep space.  
-**Status:** WebGL 2 / Three.js scene implemented in the current branch; automated and manual acceptance pending.
+**Status:** Base WebGL 2 / Three.js observatory is deployed; the Schwarzschild ray-tracing and strict mobile-layout upgrade is in automated validation.
 
 ## Product feeling
 
@@ -79,22 +79,25 @@ Cyan and amber have distinct jobs. Amber is not used as a generic glow, and cyan
 
 ## Rendering and scientific honesty
 
-The primary experience now uses **Three.js r188 with WebGL 2**. It creates actual 3D meshes, a perspective camera, depth-buffered geometry, a star field distributed in 3D space, and an interactive orbit camera. The accretion disk has actual 3D thickness, a procedural GPU shader, and a particle layer.
+The primary experience uses **Three.js r188 with WebGL 2** for the navigable scene: real meshes, a perspective camera, depth-buffered geometry, 3D star-field cues, and orbit controls. A camera-derived GPU pass now integrates Schwarzschild null-geodesic paths, classifies capture and escape, detects equatorial disk crossings, and composites a lensed background and disk image over the 3D scene.
 
-This is a genuine 3D real-time graphics scene, but it is **not yet a general-relativistic visual simulation**:
+The renderer is a **Schwarzschild ray-tracing visualization**, not a complete general-relativistic astrophysics simulation:
 - Event horizon: 1.0 Schwarzschild radius.
 - Photon sphere: 1.5 Schwarzschild radii.
 - ISCO for massive test particles: 3.0 Schwarzschild radii.
-- Accretion-disk reference ring: 3.8 Schwarzschild radii, illustrative only.
-- The disk shader, particles, lighting, and motion are art direction, not a hydrodynamic accretion-disk model.
-- No null-geodesic solver, gravitational lensing, relativistic ray tracing, or physically modelled photon paths are active in this renderer.
+- The prescribed disk is a thin emitting annulus with a simplified Newtonian zero-torque radial emissivity.
+- Gravitational redshift and Doppler-brightness factors are simplified approximations, not full relativistic radiative transfer.
+- Disk filaments, hot spots, stars, and nebula are procedural; no hydrodynamics or GRMHD is solved.
+- Kerr spin, frame dragging, magnetic fields, and self-consistent plasma physics are not included.
+- A separate TypeScript Scientific Core solver tests capture, scattering, strong bending, and the critical orbit. The GPU step policy still requires more convergence and device validation.
 
 Only values produced by documented Scientific Core models may be presented as computed results. Visual shader values must not masquerade as scientific measurements.
 
 ## Deferred direction
 
-- A validated Schwarzschild null-geodesic integrator and gravitational lensing renderer, with convergence tests, coordinate definitions, error bounds, and comparison against known limiting cases.
-- Later, a GPU ray-marching / ray-tracing implementation for stronger gravitational-lensing imagery, only after the physics model is validated.
-- Relativistic disk appearance and Doppler beaming, separated from hydrodynamics and clearly scoped.
-- Kerr geometry only after the Schwarzschild rendering path is validated.
-- GPU optimizations based on measured device performance, especially Android thermal and memory behaviour.
+- Broader GPU-vs-reference convergence tests near the critical impact parameter and across observer inclinations.
+- A better documented relativistic disk transfer model and physical emission profile.
+- Additional simulation controls for observer inclination, disk parameters, and time progression.
+- Kerr spacetime only after the Schwarzschild renderer and its validation suite are mature.
+- GRMHD or imported simulation data only when a real physical data pipeline is available.
+- GPU optimization based on measured Android and desktop frame time, memory, and thermal behaviour.

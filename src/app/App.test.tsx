@@ -46,7 +46,7 @@ describe("App", () => {
     render(<App />);
 
     expect(
-      screen.getByText(/Three.js renders actual 3D meshes/i),
+      screen.getByText(/GPU pass numerically integrates the Schwarzschild null-geodesic orbit equation/i),
     ).toBeTruthy();
   });
 });

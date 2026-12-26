@@ -1,6 +1,6 @@
 # Interactive 3D Black-Hole Exploration
 
-**Status:** Three.js / WebGL 2 implementation created; automated and manual acceptance pending.  
+**Status:** Three.js / WebGL 2 is deployed; Schwarzschild ray-tracing upgrade is in development.  
 **Product role:** The primary interactive entry point for EVENT HORIZON.
 
 ## Experience goal
@@ -39,15 +39,18 @@ The selected reference model is a non-rotating Schwarzschild black hole:
 
 ## Scientific and visual boundaries
 
-This is a genuine real-time 3D graphics scene. Three.js renders 3D geometry with depth and an actual camera. However:
-- The disk shader, particle distribution, lighting, and motion are illustrative art direction.
-- The disk is not a hydrodynamic or magnetohydrodynamic accretion-flow simulation.
-- No null-geodesic solver is connected to the renderer yet.
-- The scene does not yet compute gravitational lensing, relativistic photon paths, or ray-traced images.
-- Reference-radius markers are not physical particle trajectories.
-- The scene must not be described as a complete black-hole physics simulation.
+This is a real-time 3D Schwarzschild ray-tracing visualization, not a complete astrophysical simulation.
 
-The next scientific rendering milestone is a separately validated Schwarzschild null-geodesic integrator. It must define coordinates and initial conditions, quantify numerical error, test convergence, and compare against known capture/scattering and weak-field limits before its rays are visualized.
+- A GPU shader integrates the Schwarzschild null-orbit equation backward from the camera using adaptive-step RK4.
+- Rays are classified by their numerical path: capture, escape, or near-critical winding around the photon sphere.
+- The rendered image includes the capture shadow, a procedurally sampled lensed star field, and disk intersections along curved rays.
+- Disk intensity includes simplified gravitational redshift and relativistic Doppler weighting.
+- The disk radial emissivity follows a simplified Newtonian zero-torque thin-disk profile; turbulent filaments and hot spots are procedural.
+- The emitting gas pattern is not produced by solving fluid or plasma equations.
+- No GRMHD, full radiative-transfer calculation, Kerr spin, or magnetic-field evolution is included.
+- Reference-radius markers remain educational overlays, not material trajectories.
+
+An independent TypeScript reference solver is unit-tested for capture below the critical impact parameter, escape above it, strong bending, and the critical orbit. The GPU integrator mirrors the same orbit equation; shader image quality and mobile performance still require real-device acceptance. The scene must not be described as a complete black-hole physics simulation.
 
 ## Accessibility and lifecycle
 
@@ -61,8 +64,9 @@ The next scientific rendering milestone is a separately validated Schwarzschild 
 
 ## Acceptance still required
 
-- TypeScript, ESLint, dependency audit, unit/component tests, production build, and Playwright CI.
-- Browser verification that WebGL 2 actually initializes under Chromium with software rendering.
-- Manual phone and desktop inspection, with particular attention to Android GPU performance, temperature, memory, camera gestures, and orientation changes.
+- TypeScript, ESLint, dependency audit, scientific unit tests, component tests, production build, and Playwright CI.
+- Confirm the ray-tracing shader compiles and runs in WebGL 2 under Chromium.
+- Manual phone and desktop inspection, especially Android GPU performance, memory, temperature, touch gestures, and orientation changes.
+- Verify that the mobile title and 3D viewport remain in separate layout rows at narrow widths.
 - Keyboard-only and reduced-motion checks.
 - No full accessibility-conformance claim until screen-reader testing is performed.

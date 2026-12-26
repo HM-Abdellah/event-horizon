@@ -56,7 +56,7 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 
 ## Phase 1.3 — True 3D WebGL Observatory
 
-**Status: Three.js / WebGL 2 renderer implemented in a feature branch; CI and manual device acceptance pending.** See [the 3D exploration specification](experience/3d-black-hole-exploration.md).
+**Status: Base Three.js / WebGL 2 renderer deployed.** A Schwarzschild ray-tracing and strict mobile-layout upgrade is under automated validation in a feature branch. See [the 3D exploration specification](experience/3d-black-hole-exploration.md).
 
 - [x] Replace the Canvas 2D perspective projection with a real Three.js scene graph and WebGL 2 renderer.
 - [x] Add a perspective camera and interactive orbit controls for mouse, touch, zoom, and keyboard.
@@ -68,7 +68,7 @@ This roadmap describes intended product capabilities, not fixed delivery dates. 
 - [ ] Manually inspect WebGL 2 rendering, memory use, frame rate, heat, and touch interaction on a real Android phone and desktop.
 - [ ] Complete keyboard-only and reduced-motion verification.
 
-**Next scientific milestone:** implement and validate Schwarzschild null-geodesic integration and gravitational-lensing visualization. This is separate from the 3D renderer and must not be claimed until numerically validated.
+**Current scientific milestone:** validate the Schwarzschild GPU ray-tracing pass against the independent TypeScript reference integrator, expand numerical convergence tests, and complete real-device Android/desktop acceptance. GRMHD, radiative transfer, and Kerr spacetime remain future research milestones.
 
 ## Phase 2 — Interactive Physics Laboratory
 
