@@ -20,9 +20,8 @@ for (const viewport of responsiveViewports) {
     await expect(
       page.getByRole("heading", { name: /a window into extreme gravity/i }),
     ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: /enter the laboratory/i }),
-    ).toBeVisible();
+    const hero = page.locator("#overview");
+    await expect(hero.getByRole("link", { name: /enter the laboratory/i })).toBeVisible();
 
     const rendererReady = page.locator("#black-hole-simulation")
       .getByText(/three\.js \/ webgl 2 · real-time 3d/i);
