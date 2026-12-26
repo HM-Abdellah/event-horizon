@@ -78,7 +78,7 @@ Turbulent filaments, hot spots, the background nebula, and stars are procedural 
 
 ## 6. GPU rendering architecture
 
-The ray-tracing fragment shader renders to a reduced-resolution transparent WebGL render target. The result is linearly upscaled and composited over the Three.js scene. This caps the per-frame fragment workload and makes a lower step budget possible on narrow viewports. A UI control can disable the ray-tracing composite to compare the underlying geometric scene.
+The ray-tracing fragment shader renders to a reduced-resolution transparent WebGL render target. Desktop targets are capped at 560 × 315 pixels; narrow viewports use a more aggressive 320 × 240 cap and a lower step budget. The result is linearly upscaled and composited over the Three.js scene. This reduces per-frame fragment workload but also softens fine image detail on phones. A UI control can disable the ray-tracing composite to compare the underlying geometric scene.
 
 The GPU pass and the Three.js reference meshes serve different purposes:
 - The GPU pass generates the ray-traced image: curved background directions, capture shadow, and disk emission seen along traced rays.
