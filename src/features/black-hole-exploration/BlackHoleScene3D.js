@@ -2,13 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createSchwarzschildRayTracingPass } from "./SchwarzschildRayTracing.js";
 
-const RADII = Object.freeze({ horizon: 1, photonSphere: 1.5, isco: 3, disk: 3.8 });
-const COLORS = Object.freeze({
-  horizon: 0xe4a36a,
-  "photon-sphere": 0x72d8e5,
-  isco: 0xb4c3d4,
-  disk: 0xe4a36a,
-});
+const HORIZON_RADIUS = 1;
 const DISK_INNER = 3.08;
 const DISK_OUTER = 6.15;
 
@@ -253,7 +247,7 @@ export function createBlackHoleScene(container, options = {}) {
   const world = new THREE.Group();
   scene.add(world);
   const horizon = new THREE.Mesh(
-    new THREE.SphereGeometry(RADII.horizon, 80, 56),
+    new THREE.SphereGeometry(HORIZON_RADIUS, 80, 56),
     new THREE.MeshBasicMaterial({ color: 0x010205 }),
   );
   horizon.name = "Schwarzschild event horizon";
