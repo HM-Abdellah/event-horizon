@@ -10,7 +10,7 @@ const responsiveViewports = [
 ];
 
 for (const viewport of responsiveViewports) {
-  test(`renders without horizontal overflow on ${viewport.label}`, async ({ page }) => {
+  test(\`renders without horizontal overflow on \${viewport.label}\`, async ({ page }) => {
     await page.setViewportSize({
       width: viewport.width,
       height: viewport.height,
@@ -23,35 +23,27 @@ for (const viewport of responsiveViewports) {
     await expect(
       page.getByRole("link", { name: /enter the laboratory/i }),
     ).toBeVisible();
-    const rendererReady = page.locator("#black-hole-simulation").getByText(/three\.js \/ webgl 2 · real-time 3d/i);
-    const rendererUnavailable = page.getByRole("status", {
-      name: /3d graphics unavailable/i,
-    });
+
+    const rendererReady = page.locator("#black-hole-simulation")
+      .getByText(/three\\.js \\/ webgl 2 · real-time 3d/i);
+    const rendererUnavailable = page.locator("#black-hole-simulation")
+      .getByRole("status", { name: /3d graphics unavailable/i });
     await expect(rendererReady.or(rendererUnavailable)).toBeVisible({ timeout: 20_000 });
 
     if (await rendererUnavailable.isVisible()) {
       const details = await rendererUnavailable.innerText();
-      throw new Error(`WebGL 2 failed to initialize at ${viewport.width}px: ${details}`);
+      throw new Error(\`WebGL 2 failed to initialize at \${viewport.width}px: \${details}\`);
     }
 
     await expect(rendererReady).toBeVisible();
 
-    const navigation = page.getByRole("navigation", {
-      name: "Main navigation",
-    });
+    const navigation = page.getByRole("navigation", { name: "Main navigation" });
     await expect(navigation).toBeVisible();
-    await expect(
-      navigation.getByRole("link", { name: "Learn" }),
-    ).toBeVisible();
-    await expect(
-      navigation.getByRole("link", { name: "Laboratory" }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: "Photon Sphere Experiment" }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: "Weak-Field Gravitational Lensing" }),
-    ).toBeVisible();
+    await expect(navigation.getByRole("link", { name: "Learn" })).toBeVisible();
+    await expect(navigation.getByRole("link", { name: "Laboratory" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Schwarzschild Explorer" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Photon Sphere Experiment" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Weak-Field Gravitational Lensing" })).toBeVisible();
 
     const dimensions = await page.evaluate(() => ({
       viewportWidth: document.documentElement.clientWidth,
@@ -60,24 +52,33 @@ for (const viewport of responsiveViewports) {
 
     expect(
       dimensions.documentWidth,
-      `unexpected horizontal overflow at ${viewport.width}px`,
+      \`unexpected horizontal overflow at \${viewport.width}px\`,
     ).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
   });
 }
 
-test("keeps the decorative observation hero separate from the laboratory simulation on mobile", async ({ page }) => {
+test("keeps the decorative observation hero separate from the interactive laboratory", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const hero = page.locator("#overview");
+  await expect(hero.getByRole("heading", { name: /a window into extreme gravity/i })).toBeVisible();
+  await expect(hero.getByRole("img", { name: /event horizon telescope observation of m87/i })).toBeVisible();
+  await expect(hero.getByRole("link", { name: /enter the laboratory/i })).toHaveAttribute("href", "#laboratory");
+  await expect(hero.locator(".scene-viewport")).toHaveCount(0);
+  await expect(hero.locator("canvas[data-renderer='three-webgl2']")).toHaveCount(0);
+
+  const simulation = page.locator("#black-hole-simulation");
+  await expect(simulation.locator(".scene-viewport canvas[data-renderer='three-webgl2']")).toBeVisible();
+});
+
+test("keeps the laboratory simulation title above its 3D viewport on narrow screens", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/");
 
-  await expect(
-    page.getByRole("heading", { name: /a window into extreme gravity/i }),
-  ).toBeVisible();
-  await expect(
-    page.locator("#black-hole-simulation .scene-viewport canvas[data-renderer=\"three-webgl2\"]"),
-  ).toBeVisible();
-
-  const copy = page.locator(".exploration-copy");
-  const scene = page.locator(".scene-viewport");
+  const simulation = page.locator("#black-hole-simulation");
+  const copy = simulation.locator(".exploration-copy");
+  const scene = simulation.locator(".scene-viewport");
 
   for (const width of [320, 360, 390, 430]) {
     await page.setViewportSize({ width, height: 844 });
@@ -87,28 +88,22 @@ test("keeps the decorative observation hero separate from the laboratory simulat
 
     const copyBounds = await copy.boundingBox();
     const sceneBounds = await scene.boundingBox();
-    const headerBounds = await page.locator(".site-header").boundingBox();
-    const layout = await page.locator(".exploration-stage").evaluate((element) => ({
+    const layout = await simulation.locator(".exploration-stage").evaluate((element) => ({
       display: getComputedStyle(element).display,
       scenePosition: getComputedStyle(element.querySelector(".scene-viewport")!).position,
     }));
 
-    expect(copyBounds, `hero copy should be measurable at ${width}px`).not.toBeNull();
-    expect(sceneBounds, `scene viewport should be measurable at ${width}px`).not.toBeNull();
-    expect(headerBounds, `mobile header should be measurable at ${width}px`).not.toBeNull();
-    expect(layout.display, `mobile stage must use grid at ${width}px`).toBe("grid");
-    expect(layout.scenePosition, `mobile scene must take part in layout at ${width}px`).toBe("relative");
+    expect(copyBounds, \`simulation heading should be measurable at \${width}px\`).not.toBeNull();
+    expect(sceneBounds, \`simulation viewport should be measurable at \${width}px\`).not.toBeNull();
+    expect(layout.display, \`simulation stage must use grid at \${width}px\`).toBe("grid");
+    expect(layout.scenePosition, \`simulation canvas must take part in layout at \${width}px\`).toBe("relative");
     expect(
       copyBounds!.y + copyBounds!.height + 8,
-      `hero copy overlaps the observation image at ${width}px`,
+      \`simulation heading overlaps the 3D viewport at \${width}px\`,
     ).toBeLessThanOrEqual(sceneBounds!.y);
     expect(
-      copyBounds!.y,
-      `hero copy is hidden under the mobile navigation at ${width}px`,
-    ).toBeGreaterThan(headerBounds!.y + headerBounds!.height + 12);
-    expect(
       sceneBounds!.height,
-      `3D scene viewport is too short at ${width}px`,
+      \`3D simulation viewport is too short at \${width}px\`,
     ).toBeGreaterThanOrEqual(320);
   }
 });
@@ -127,10 +122,11 @@ test("compiles and runs the Schwarzschild GPU ray-tracing pass inside the labora
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
-  const canvas = page.locator("#black-hole-simulation .scene-viewport canvas[data-renderer=\"three-webgl2\"]");
+  const simulation = page.locator("#black-hole-simulation");
+  const canvas = simulation.locator(".scene-viewport canvas[data-renderer='three-webgl2']");
   await expect(canvas).toBeVisible();
   await expect(canvas).toHaveAttribute("data-lensing", "schwarzschild-null-geodesic-rk4");
-  await expect(page.locator("#black-hole-simulation").getByRole("button", { name: "Lensing ON" })).toBeVisible();
+  await expect(simulation.getByRole("button", { name: "Lensing ON" })).toBeVisible();
 
   // Allow the first WebGL frames and lazy shader compilation to complete.
   await page.waitForTimeout(1200);
@@ -204,9 +200,7 @@ test("updates Schwarzschild outputs when the mass changes", async ({ page }) => 
   ).toContainText("59.07");
 
   await expect(
-    page
-      .locator("#laboratory")
-      .getByLabel("Photon-sphere radius in kilometres"),
+    page.locator("#laboratory").getByLabel("Photon-sphere radius in kilometres"),
   ).toContainText("88.6");
 });
 
@@ -269,11 +263,12 @@ test("updates the weak-field lensing estimate and approximation guidance", async
   ).toContainText("Outside conservative reference range");
 });
 
-test("lets visitors explore scene controls and select a Schwarzschild region", async ({ page }) => {
+test("lets visitors operate the ray-tracing simulation without edit-mode orbit guides", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
-  const canvas = page.locator(".scene-viewport canvas[data-renderer=\"three-webgl2\"]");
+  const simulation = page.locator("#black-hole-simulation");
+  const canvas = simulation.locator(".scene-viewport canvas[data-renderer='three-webgl2']");
   await expect(canvas).toBeVisible();
   await expect(canvas).toHaveAttribute("data-lensing", "schwarzschild-null-geodesic-rk4");
   await canvas.focus();
@@ -281,27 +276,24 @@ test("lets visitors explore scene controls and select a Schwarzschild region", a
   await canvas.press("ArrowRight");
   await canvas.press("Home");
 
-  await expect(page.getByRole("button", { name: "Lensing ON" })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Lensing ON" }).click();
-  await expect(page.getByRole("button", { name: "Lensing OFF" })).toHaveAttribute("aria-pressed", "false");
-  await page.getByRole("button", { name: "Lensing OFF" }).click();
-  await expect(page.getByRole("button", { name: "Lensing ON" })).toHaveAttribute("aria-pressed", "true");
+  await expect(simulation.getByRole("button", { name: "Lensing ON" })).toHaveAttribute("aria-pressed", "true");
+  await simulation.getByRole("button", { name: "Lensing ON" }).click();
+  await expect(simulation.getByRole("button", { name: "Lensing OFF" })).toHaveAttribute("aria-pressed", "false");
+  await simulation.getByRole("button", { name: "Lensing OFF" }).click();
+  await expect(simulation.getByRole("button", { name: "Lensing ON" })).toHaveAttribute("aria-pressed", "true");
 
-  await expect(page.getByRole("button", { name: "Pause camera orbit" })).toBeVisible();
-  await page.getByRole("button", { name: "Pause orbit" }).click();
-  await expect(page.getByRole("button", { name: "Auto camera orbit" })).toHaveAttribute("aria-pressed", "false");
+  await expect(simulation.getByRole("button", { name: "Pause camera orbit" })).toBeVisible();
+  await simulation.getByRole("button", { name: "Pause camera orbit" }).click();
+  await expect(simulation.getByRole("button", { name: "Auto camera orbit" })).toHaveAttribute("aria-pressed", "false");
 
-  await page.getByRole("button", { name: "EVENT HORIZON" }).click();
+  await simulation.getByRole("button", { name: "EVENT HORIZON" }).click();
   await expect(
-    page.getByRole("region", { name: /beyond the event horizon/i })
-      .getByRole("heading", { name: "Event horizon", exact: true }),
+    simulation.getByRole("heading", { name: "Event horizon", exact: true }),
   ).toBeVisible();
-  await expect(page.getByText("1.0 rₛ")).toBeVisible();
+  await expect(simulation.getByText("1.0 rₛ")).toBeVisible();
+  await expect(simulation.getByRole("button", { name: /show orbits|hide orbits/i })).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Hide orbits" }).click();
-  await expect(page.getByRole("button", { name: "Show orbits" })).toHaveAttribute("aria-pressed", "false");
-
-  const zoom = page.locator("#black-hole-simulation").getByRole("slider", { name: "Scene zoom" });
+  const zoom = simulation.getByRole("slider", { name: "Scene zoom" });
   await zoom.focus();
   await zoom.press("ArrowRight");
   await expect(zoom).toHaveValue("1.01");
