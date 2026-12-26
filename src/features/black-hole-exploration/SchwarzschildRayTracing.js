@@ -293,7 +293,7 @@ export function createSchwarzschildRayTracingPass(camera, scene) {
     uMaxSteps: { value: 1024 },
   };
 
-  const material = new THREE.ShaderMaterial({
+  const rayMaterial = new THREE.ShaderMaterial({
     uniforms,
     vertexShader: VERTEX_SHADER,
     fragmentShader: FRAGMENT_SHADER,
@@ -304,21 +304,64 @@ export function createSchwarzschildRayTracingPass(camera, scene) {
     side: THREE.DoubleSide,
   });
 
-  const plane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
-  plane.name = "Schwarzschild null-geodesic ray tracing pass";
-  plane.frustumCulled = false;
-  plane.renderOrder = 1000;
+  // Trace at reduced resolution, then linearly upscale the image over the 3D
+  // scene. This caps fragment workload on desktop and mobile GPUs.
+  const rayTarget = new THREE.WebGLRenderTarget(1, 1, {
+    format: THREE.RGBAFormat,
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    depthBuffer: false,
+    stencilBuffer: false,
+    generateMipmaps: false,
+  });
+  rayTarget.texture.generateMipmaps = false;
 
+  const rayScene = new THREE.Scene();
+  const rayCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+  rayCamera.position.z = 1;
+  const rayPlane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), rayMaterial);
+  rayPlane.frustumCulled = false;
+  rayScene.add(rayPlane);
+
+  const compositeMaterial = new THREE.ShaderMaterial({
+    uniforms: { uRayTexture: { value: rayTarget.texture } },
+    vertexShader: VERTEX_SHADER,
+    fragmentShader: `
+      varying vec2 vUv;
+      uniform sampler2D uRayTexture;
+      void main() {
+        gl_FragColor = texture2D(uRayTexture, vUv);
+      }
+    `,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+    toneMapped: false,
+  });
+
+  const compositePlane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), compositeMaterial);
+  compositePlane.name = "Schwarzschild ray-traced image composite";
+  compositePlane.frustumCulled = false;
+  compositePlane.renderOrder = 1000;
   const planeDistance = 0.5;
-  plane.position.set(0, 0, -planeDistance);
-  camera.add(plane);
+  compositePlane.position.set(0, 0, -planeDistance);
+  camera.add(compositePlane);
   scene.add(camera);
 
-  function resize(width, height) {
+  function resize(width, height, pixelRatio = 1) {
     const aspect = width / Math.max(height, 1);
     uniforms.uAspect.value = aspect;
-    uniforms.uMaxSteps.value = width < 640 ? 800 : 1024;
-    plane.scale.set(
+    uniforms.uMaxSteps.value = width < 640 ? 512 : 1024;
+
+    // Keep aspect ratio while limiting the offscreen image to 560 × 315.
+    const requestedScale = (width < 640 ? 0.65 : 0.4) * pixelRatio;
+    const scale = Math.min(requestedScale, 560 / width, 315 / Math.max(height, 1));
+    rayTarget.setSize(
+      Math.max(1, Math.round(width * scale)),
+      Math.max(1, Math.round(height * scale)),
+    );
+
+    compositePlane.scale.set(
       planeDistance * uniforms.uTanHalfFov.value * aspect,
       planeDistance * uniforms.uTanHalfFov.value,
       1,
@@ -338,13 +381,28 @@ export function createSchwarzschildRayTracingPass(camera, scene) {
   return {
     resize,
     update,
+    render(renderer) {
+      const previousTarget = renderer.getRenderTarget();
+      const previousClearColor = renderer.getClearColor(new THREE.Color());
+      const previousClearAlpha = renderer.getClearAlpha();
+
+      renderer.setRenderTarget(rayTarget);
+      renderer.setClearColor(0x000000, 0);
+      renderer.clear(true, true, true);
+      renderer.render(rayScene, rayCamera);
+      renderer.setRenderTarget(previousTarget);
+      renderer.setClearColor(previousClearColor, previousClearAlpha);
+    },
     setEnabled(enabled) {
       uniforms.uEnabled.value = enabled ? 1 : 0;
     },
     dispose() {
-      camera.remove(plane);
-      plane.geometry.dispose();
-      material.dispose();
+      camera.remove(compositePlane);
+      compositePlane.geometry.dispose();
+      compositeMaterial.dispose();
+      rayPlane.geometry.dispose();
+      rayMaterial.dispose();
+      rayTarget.dispose();
     },
     diagnostics: Object.freeze({
       solver: "Schwarzschild null-geodesic RK4",
