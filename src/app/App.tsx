@@ -1,4 +1,5 @@
 import BlackHoleHero from "../features/black-hole-hero/BlackHoleHero";
+import ObservatoryBridge from "../features/observatory-bridge/ObservatoryBridge";
 import BlackHoleExploration from "../features/black-hole-exploration/BlackHoleExploration";
 import BlackHoleAnatomy from "../features/black-hole-anatomy/BlackHoleAnatomy";
 import BlackHoleIntroduction from "../features/black-hole-introduction/BlackHoleIntroduction";
@@ -96,6 +97,7 @@ export default function App() {
       </header>
 
       <BlackHoleHero />
+      <ObservatoryBridge />
 
       <section className="intro-section" id="explore">
         <div className="section-heading">
