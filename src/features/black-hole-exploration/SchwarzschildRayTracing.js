@@ -341,6 +341,8 @@ export function createSchwarzschildRayTracingPass(camera, scene) {
 
   const compositePlane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), compositeMaterial);
   compositePlane.name = "Schwarzschild ray-traced image composite";
+  compositePlane.visible = true;
+  let enabled = true;
   compositePlane.frustumCulled = false;
   compositePlane.renderOrder = 1000;
   const planeDistance = 0.5;
@@ -382,19 +384,26 @@ export function createSchwarzschildRayTracingPass(camera, scene) {
     resize,
     update,
     render(renderer) {
+      if (!enabled) return;
+
       const previousTarget = renderer.getRenderTarget();
       const previousClearColor = renderer.getClearColor(new THREE.Color());
       const previousClearAlpha = renderer.getClearAlpha();
 
-      renderer.setRenderTarget(rayTarget);
-      renderer.setClearColor(0x000000, 0);
-      renderer.clear(true, true, true);
-      renderer.render(rayScene, rayCamera);
-      renderer.setRenderTarget(previousTarget);
-      renderer.setClearColor(previousClearColor, previousClearAlpha);
+      try {
+        renderer.setRenderTarget(rayTarget);
+        renderer.setClearColor(0x000000, 0);
+        renderer.clear(true, true, true);
+        renderer.render(rayScene, rayCamera);
+      } finally {
+        renderer.setRenderTarget(previousTarget);
+        renderer.setClearColor(previousClearColor, previousClearAlpha);
+      }
     },
-    setEnabled(enabled) {
+    setEnabled(nextEnabled) {
+      enabled = Boolean(nextEnabled);
       uniforms.uEnabled.value = enabled ? 1 : 0;
+      compositePlane.visible = enabled;
     },
     dispose() {
       camera.remove(compositePlane);
