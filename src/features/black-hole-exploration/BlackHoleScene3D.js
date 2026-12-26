@@ -428,7 +428,7 @@ export function createBlackHoleScene(container, options = {}) {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    rayTracingPass.resize(width, height);
+    rayTracingPass.resize(width, height, pixelRatio);
     setTargetOffset(width >= 760 ? -1.8 : 0);
   };
 
@@ -440,6 +440,7 @@ export function createBlackHoleScene(container, options = {}) {
     diskGroup.userData.surfaceMaterial.uniforms.uTime.value = time / 1000;
     controls.update(delta);
     rayTracingPass.update(time, diskGroup.rotation.y);
+    rayTracingPass.render(renderer);
     renderer.render(scene, camera);
   });
 
