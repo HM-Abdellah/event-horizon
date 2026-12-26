@@ -426,3 +426,41 @@ test("keeps the observatory journey readable and connected across screen sizes",
   }
 });
 
+test("lets visitors inspect evidence channels and keeps the analysis panel responsive", async ({ page }) => {
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+
+    const introduction = page.locator("#introduction");
+    const panel = introduction.getByRole("region", { name: "Selected evidence analysis" });
+    const stellarOrbits = introduction.getByRole("button", {
+      name: "Inspect Stellar orbits evidence",
+    });
+    const surroundingMatter = introduction.getByRole("button", {
+      name: "Inspect Hot surrounding matter evidence",
+    });
+
+    await expect(stellarOrbits).toHaveAttribute("aria-pressed", "true");
+    await expect(panel).toContainText("Track a star’s position across the sky");
+
+    await surroundingMatter.focus();
+    await surroundingMatter.press("Enter");
+    await expect(surroundingMatter).toHaveAttribute("aria-pressed", "true");
+    await expect(stellarOrbits).toHaveAttribute("aria-pressed", "false");
+    await expect(panel).toContainText("Hot gas alone does not prove");
+
+    const layout = await panel.evaluate((element) => {
+      const bounds = element.getBoundingClientRect();
+      return {
+        left: bounds.left,
+        right: bounds.right,
+        viewportWidth: document.documentElement.clientWidth,
+        documentWidth: document.documentElement.scrollWidth,
+      };
+    });
+
+    expect(layout.left).toBeGreaterThanOrEqual(0);
+    expect(layout.right).toBeLessThanOrEqual(layout.viewportWidth + 1);
+    expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth + 1);
+  }
+});
