@@ -358,9 +358,17 @@ export function createSchwarzschildRayTracingPass(camera, scene) {
     uniforms.uMaxSteps.value = width < 640 ? 512 : 1024;
     uniforms.uStepScale.value = width < 640 ? 1.6 : 1;
 
-    // Keep aspect ratio while limiting the offscreen image to 560 × 315.
-    const requestedScale = (width < 640 ? 0.65 : 0.4) * pixelRatio;
-    const scale = Math.min(requestedScale, 560 / width, 315 / Math.max(height, 1));
+    // Keep aspect ratio and cap the mobile target more aggressively to
+    // preserve frame time on phone GPUs.
+    const isNarrowViewport = width < 640;
+    const targetMaxWidth = isNarrowViewport ? 320 : 560;
+    const targetMaxHeight = isNarrowViewport ? 240 : 315;
+    const requestedScale = (isNarrowViewport ? 0.45 : 0.4) * pixelRatio;
+    const scale = Math.min(
+      requestedScale,
+      targetMaxWidth / width,
+      targetMaxHeight / Math.max(height, 1),
+    );
     rayTarget.setSize(
       Math.max(1, Math.round(width * scale)),
       Math.max(1, Math.round(height * scale)),
