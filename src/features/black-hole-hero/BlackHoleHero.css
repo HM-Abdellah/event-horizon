@@ -175,29 +175,102 @@
   .black-hole-hero {
     min-height: 0;
     grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-    padding: 164px 22px 84px;
+    grid-template-rows: auto auto;
+    gap: 10px;
+    padding: 124px 22px 84px;
   }
-  .hero-content { padding: 0; }
-  .hero-eyebrow { margin-bottom: 18px; font-size: 8px; }
-  .hero-content h1 { font-size: clamp(54px, 12vw, 76px); }
-  .hero-description { max-width: 500px; margin-top: 17px; font-size: 13px; }
-  .hero-cta { min-height: 46px; margin-top: 22px; }
-  .hero-observation-frame { min-height: 0; margin: 0 -12px; }
-  .hero-observation img { max-height: none; width: 100%; }
-  .hero-observation figcaption { margin: -2px 7px 0; font-size: 7px; }
+  /* Lead with the real observation on phones, then place the copy beneath it.
+     This makes the image feel intentional instead of like a shrunken desktop column. */
+  .hero-observation {
+    grid-row: 1;
+    width: 100%;
+    margin: 0;
+    transform: none;
+  }
+  .hero-observation-frame {
+    display: block;
+    height: clamp(220px, 38svh, 310px);
+    min-height: 0;
+    margin: 0 -22px;
+    background: radial-gradient(ellipse, rgb(71 30 20 / 22%), transparent 70%);
+  }
+  .hero-observation-frame::after {
+    background:
+      linear-gradient(90deg, #05070b 0%, transparent 12%, transparent 88%, #05070b 100%),
+      linear-gradient(180deg, rgb(5 7 11 / 5%) 48%, #05070b 100%);
+  }
+  .hero-observation img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center;
+    filter: contrast(1.12) saturate(1.1);
+  }
+  .hero-observation figcaption {
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin: 8px 0 0;
+    font-size: 7px;
+    letter-spacing: .08em;
+  }
+  .hero-content {
+    grid-row: 2;
+    max-width: 520px;
+    padding: 0;
+    margin-top: 3px;
+  }
+  .hero-eyebrow {
+    margin-bottom: 14px;
+    font-size: 7.5px;
+    letter-spacing: .13em;
+  }
+  .hero-content h1 {
+    max-width: 100%;
+    font-size: clamp(40px, 10.8vw, 54px);
+    line-height: .98;
+    letter-spacing: -.07em;
+  }
+  .hero-description {
+    max-width: 460px;
+    margin-top: 14px;
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+  .hero-cta {
+    min-height: 44px;
+    gap: 18px;
+    margin-top: 19px;
+    padding: 0 17px;
+    font-size: 11px;
+  }
   .hero-footline {
     right: 22px;
     bottom: 20px;
     left: 22px;
-    font-size: 7px;
+    flex-wrap: wrap;
+    gap: 7px 12px;
+    padding-top: 10px;
+    font-size: 6.5px;
+    letter-spacing: .09em;
   }
 }
 
 @media (max-width: 360px) {
-  .black-hole-hero { padding-right: 18px; padding-left: 18px; }
-  .hero-content h1 { font-size: 50px; }
-  .hero-footline { right: 18px; left: 18px; }
+  .black-hole-hero { padding: 118px 18px 84px; }
+  .hero-observation-frame { height: clamp(205px, 36svh, 260px); margin-right: -18px; margin-left: -18px; }
+  .hero-eyebrow { font-size: 7px; gap: 8px; }
+  .hero-content h1 { font-size: clamp(36px, 10.8vw, 40px); }
+  .hero-description { font-size: 12px; }
+  .hero-footline {
+    right: 18px;
+    left: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 6px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
