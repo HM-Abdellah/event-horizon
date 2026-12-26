@@ -26,6 +26,16 @@ describe("App", () => {
     expect(document.querySelector("#overview .scene-viewport")).toBeNull();
   });
 
+  it("provides a three-stage observatory journey from observation to experiment", () => {
+    render(<App />);
+
+    const journey = screen.getByRole("region", { name: /your journey through the observatory/i });
+    expect(journey.querySelectorAll(".observatory-step")).toHaveLength(3);
+    expect(screen.getByRole("link", { name: /begin with evidence/i }).getAttribute("href")).toBe("#introduction");
+    expect(screen.getByRole("link", { name: /read the structure/i }).getAttribute("href")).toBe("#anatomy");
+    expect(screen.getByRole("link", { name: /test the models/i }).getAttribute("href")).toBe("#laboratory");
+  });
+
   it("keeps the interactive simulation and experiments inside the laboratory", () => {
     render(<App />);
 
