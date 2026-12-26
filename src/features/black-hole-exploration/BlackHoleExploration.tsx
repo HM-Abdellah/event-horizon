@@ -44,7 +44,7 @@ const REGIONS: Region[] = [
     name: "Accretion disk",
     shortName: "ACCRETION DISK",
     description:
-      "The disk is rendered through traced light paths. The image includes a radial temperature profile, turbulent emission structure, gravitational redshift, and a simplified relativistic Doppler-brightness factor. The gas dynamics remain procedural, not a full plasma simulation.",
+      "The disk image uses a simplified radial emissivity profile, procedural turbulent structure, gravitational redshift, and a simplified relativistic Doppler-brightness factor. The emitting gas dynamics are not solved; this is not a plasma simulation.",
     radius: 3.8,
     color: "#e4a36a",
   },
